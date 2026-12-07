@@ -192,12 +192,11 @@ def write_study_workbook(game, cfg, draws, train, test, tests_test, rows, best, 
 
     # ---- Draws: every draw, with year and format
     wd = wb.create_sheet("All Draws")
-    old_path = os.path.join(data_dir, "megamillions_old_format_2025.csv")
     allrows = [(d, w, b, "Current") for d, w, b in draws]
-    if game == "megamillions" and os.path.exists(old_path):
-        import csv
-        for r in csv.DictReader(open(old_path)):
-            allrows.append((dt.date.fromisoformat(r["date"]), [int(r[f"n{i}"]) for i in range(1, 6)], int(r["bonus"]), "Old (Mega Ball 1-25)"))
+    if game == "megamillions":
+        import lotto_data
+        for d, w, b in lotto_data.load_mm_old_format_2025(data_dir):
+            allrows.append((d, w, b, "Old (Mega Ball 1-25)"))
     allrows.sort(key=lambda x: x[0], reverse=True)
     header(wd, 1, ["Draw Date", "Year", "Day", "Ball 1", "Ball 2", "Ball 3", "Ball 4", "Ball 5", bn, "Sum of 5", "Format"])
     for i, (d, w, b, fmt) in enumerate(allrows, start=2):

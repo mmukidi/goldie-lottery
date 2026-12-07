@@ -1,0 +1,612 @@
+#!/usr/bin/env python3
+"""Canonical Powerball and Mega Millions history.
+
+One refresh (see update_data.py) pulls NY Open Data and writes:
+
+- data/powerball_draws.csv
+    Every kept Powerball draw since the 2015-10-07 matrix (whites 1-69, Powerball 1-26).
+- data/megamillions_draws.csv
+    Current Mega Millions matrix only, since 2025-04-08 (whites 1-70, Mega Ball 1-24).
+- data/megamillions_bonus25.csv
+    Older Mega Millions draws kept separate: 2017-10-31 through 2025-04-07
+    (whites 1-70, Mega Ball 1-25).
+- data/megamillions_old_format_2025.csv
+    Derived slice of the bonus-25 file (calendar 2025 only), rewritten on each refresh
+    so the study workbook's "old format" sheet stays in lockstep.
+
+Scripts should load through load_draws (current matrix, newest first) or load_history
+(full kept history, oldest first). The old long_*.csv copies are read once, if they
+are still on disk, as a gap-fill — they are not written back.
+
+Refresh is idempotent: draws are keyed by date, an existing date is never overwritten,
+rows outside the kept eras are ignored, and in-era rows that fail the ball checks are
+skipped and counted.
+"""
+import csv
+import datetime as dt
+import json
+import os
+import urllib.parse
+import urllib.request
+
+try:
+    from zoneinfo import ZoneInfo
+except Exception:
+    ZoneInfo = None
+
+FEED = "https://data.ny.gov/resource/{ds}.json"
+SALES_CUTOFF_HOUR_ET = 22
+DRAW_CLOCK = {"powerball": (22, 59), "megamillions": (23, 0)}
+CSV_HEADER = ["date", "n1", "n2", "n3", "n4", "n5", "bonus", "multiplier"]
+
+GAMES = {
+    "powerball": dict(
+        label="Powerball", dataset="d6yy-54nr", whites=69, bonus=26, bonus_name="Powerball",
+        weekdays={0, 2, 5}, draw_time="10:59 PM ET",
+        matrix_start=dt.date(2015, 10, 7), history_start=dt.date(2015, 10, 7),
+        ticket_cost=2),
+    "megamillions": dict(
+        label="Mega Millions", dataset="5xaw-6ayf", whites=70, bonus=24, bonus_name="Mega Ball",
+        weekdays={1, 4}, draw_time="11:00 PM ET",
+        # Bonus ball changed from 1-25 to 1-24 on the 2025-04-08 draw.
+        # Predictor math uses only this matrix. Older 1-25 draws live in a separate file.
+        matrix_start=dt.date(2025, 4, 8), history_start=dt.date(2017, 10, 31),
+        ticket_cost=5),
+}
+
+_ARCHIVE_TXT = {
+    "powerball": "history_powerball_2015_2024.txt",
+    "megamillions": "history_megamillions_2017_2024.txt",
+}
+
+
+def now_et():
+    if ZoneInfo:
+        try:
+            return dt.datetime.now(ZoneInfo("America/New_York"))
+        except Exception:
+            pass
+    return dt.datetime.now()
+
+
+def _as_et(now):
+    now = now or now_et()
+    if now.tzinfo is None or ZoneInfo is None:
+        return now
+    try:
+        return now.astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        return now
+
+
+def draws_path(game, data_dir):
+    return os.path.join(data_dir, f"{game}_draws.csv")
+
+
+def bonus25_path(data_dir):
+    return os.path.join(data_dir, "megamillions_bonus25.csv")
+
+
+def old_format_2025_path(data_dir):
+    return os.path.join(data_dir, "megamillions_old_format_2025.csv")
+
+
+def era_for(game, when):
+    """Return the matrix era for a draw date, or None if this repo does not keep it.
+
+    Powerball before 2015-10-07 (5/59 + 1/35) and Mega Millions before 2017-10-31
+    (5/75 + 1/15) are not stored. Numbers from those draws can fall inside today's
+    ranges by chance, so the date gate is required.
+    """
+    cfg = GAMES[game]
+    if when < cfg["history_start"]:
+        return None
+    if game == "megamillions" and when < cfg["matrix_start"]:
+        return {"name": "bonus25", "whites": 70, "bonus": 25, "current": False}
+    return {"name": "current", "whites": cfg["whites"], "bonus": cfg["bonus"], "current": True}
+
+
+def validate_draw(game, when, whites, bonus):
+    """Return (ok, reason). reason is 'current' or 'bonus25' when ok."""
+    era = era_for(game, when)
+    if era is None:
+        return False, "outside kept history"
+    if len(whites) != 5 or len(set(whites)) != 5:
+        return False, "whites must be 5 distinct numbers"
+    if any(n < 1 or n > era["whites"] for n in whites):
+        return False, f"white ball outside 1-{era['whites']}"
+    if bonus < 1 or bonus > era["bonus"]:
+        return False, f"bonus ball outside 1-{era['bonus']}"
+    return True, era["name"]
+
+
+def parse_feed_row(game, row):
+    """Convert one NY Open Data record to (date, sorted whites, bonus)."""
+    when = dt.date.fromisoformat(str(row["draw_date"])[:10])
+    nums = [int(x) for x in str(row["winning_numbers"]).split()]
+    if game == "powerball":
+        if len(nums) < 6:
+            raise ValueError("powerball row needs 6 numbers")
+        whites, bonus = nums[:5], nums[5]
+    else:
+        if len(nums) < 5 or row.get("mega_ball") in (None, ""):
+            raise ValueError("megamillions row needs 5 numbers and mega_ball")
+        whites, bonus = nums[:5], int(row["mega_ball"])
+    return when, sorted(whites), int(bonus)
+
+
+def feed_multiplier(row):
+    """Drawn Power Play / Megaplier when the feed has one. Not a prize adjustment."""
+    raw = row.get("multiplier") if isinstance(row, dict) else None
+    if raw in (None, ""):
+        return None
+    try:
+        value = int(str(raw).strip())
+    except ValueError:
+        return None
+    return value if value > 0 else None
+
+
+def _read_csv(path):
+    if not path or not os.path.exists(path):
+        return []
+    out = []
+    with open(path, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if not row.get("date"):
+                continue
+            try:
+                when = dt.date.fromisoformat(row["date"])
+                whites = [int(row[f"n{i}"]) for i in range(1, 6)]
+                bonus = int(row["bonus"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            mult = feed_multiplier(row)
+            out.append((when, whites, bonus, mult))
+    return out
+
+
+def _quad(draw):
+    """(date, whites, bonus, multiplier or None)."""
+    mult = draw[3] if len(draw) > 3 else None
+    return draw[0], list(draw[1]), int(draw[2]), mult
+
+
+def _format_csv(draws):
+    lines = [",".join(CSV_HEADER)]
+    for draw in sorted(draws, key=lambda row: row[0]):
+        when, whites, bonus, mult = _quad(draw)
+        mult_txt = "" if mult is None else str(mult)
+        lines.append(",".join([when.isoformat(), *[str(n) for n in whites], str(bonus), mult_txt]))
+    return "\n".join(lines) + "\n"
+
+
+def _write_if_changed(path, draws):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    text = _format_csv(draws)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() == text:
+                return False
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
+    return True
+
+
+def load_draws(game, data_dir):
+    """Current-matrix draws, newest first: (date, sorted whites, bonus)."""
+    out = []
+    for when, whites, bonus, _mult in _read_csv(draws_path(game, data_dir)):
+        era = era_for(game, when)
+        if era and era["current"]:
+            out.append((when, sorted(whites), bonus))
+    return sorted(out, key=lambda row: row[0], reverse=True)
+
+
+def load_details(game, data_dir):
+    """Current-matrix draws, newest first, including the feed multiplier when we have it."""
+    out = []
+    for when, whites, bonus, mult in _read_csv(draws_path(game, data_dir)):
+        era = era_for(game, when)
+        if era and era["current"]:
+            out.append({"date": when, "whites": sorted(whites), "bonus": bonus, "multiplier": mult})
+    return sorted(out, key=lambda row: row["date"], reverse=True)
+
+
+def load_history(game, data_dir):
+    """Full kept history, oldest first. Mega Millions includes the separate 1-25 era."""
+    rows = []
+    for when, whites, bonus, _mult in _read_csv(draws_path(game, data_dir)):
+        rows.append((when, sorted(whites), bonus))
+    if game == "megamillions":
+        for when, whites, bonus, _mult in _read_csv(bonus25_path(data_dir)):
+            rows.append((when, sorted(whites), bonus))
+    by_date = {}
+    for when, whites, bonus in rows:
+        by_date.setdefault(when, (when, whites, bonus))
+    return [by_date[key] for key in sorted(by_date)]
+
+
+def load_mm_old_format_2025(data_dir):
+    """2025 Mega Millions draws from before the 2025-04-08 matrix change."""
+    start = dt.date(2025, 1, 1)
+    end = GAMES["megamillions"]["matrix_start"]
+    return [row for row in load_history("megamillions", data_dir) if start <= row[0] < end]
+
+
+def save_draws(game, data_dir, draws):
+    """Rewrite the current-matrix file. Non-current rows in `draws` are dropped."""
+    current = []
+    for when, whites, bonus in draws:
+        era = era_for(game, when)
+        if era and era["current"]:
+            current.append((when, sorted(whites), int(bonus)))
+    _write_if_changed(draws_path(game, data_dir), current)
+
+
+def parse_draw_text(game, text):
+    parsed = []
+    if "[" in text and "{" in text:
+        try:
+            blob = json.loads(text[text.index("["):text.rindex("]") + 1])
+            for row in blob:
+                try:
+                    parsed.append(parse_feed_row(game, row))
+                except (KeyError, TypeError, ValueError):
+                    continue
+        except (json.JSONDecodeError, ValueError):
+            parsed = []
+    if parsed:
+        return parsed
+    for line in text.splitlines():
+        parts = line.replace("|", " ").replace(",", " ").split()
+        if len(parts) != 7:
+            continue
+        try:
+            when = dt.date.fromisoformat(parts[0])
+            nums = [int(x) for x in parts[1:]]
+        except ValueError:
+            continue
+        parsed.append((when, sorted(nums[:5]), nums[5]))
+    return parsed
+
+
+def _archive_draws(game, data_dir):
+    found = []
+    long_path = os.path.join(data_dir, f"long_{game}.csv")
+    found.extend(_read_csv(long_path))
+    if game == "megamillions":
+        found.extend(_read_csv(old_format_2025_path(data_dir)))
+    txt = os.path.join(data_dir, _ARCHIVE_TXT[game])
+    if os.path.exists(txt):
+        with open(txt, encoding="utf-8") as fh:
+            found.extend(parse_draw_text(game, fh.read()))
+    return found
+
+
+def _consider(store, draw, source, stats, count_new):
+    when, whites, bonus, mult = _quad(draw)
+    whites = sorted(whites)
+    ok, reason = validate_draw(store["game"], when, whites, bonus)
+    if not ok:
+        if reason == "outside kept history":
+            stats["ignored"] += 1
+        else:
+            stats["bad"] += 1
+            if len(stats["examples"]) < 5:
+                stats["examples"].append(f"{when.isoformat()} {whites} + {bonus} ({reason})")
+        return
+    existing = store["by_date"].get(when)
+    if existing is not None:
+        if existing[1] != whites or existing[2] != bonus:
+            stats["conflicts"] += 1
+            if len(stats["conflict_examples"]) < 5:
+                stats["conflict_examples"].append(
+                    f"{when.isoformat()} kept {existing[1]}+{existing[2]}, rejected {whites}+{bonus} from {source}")
+            return
+        if existing[3] is None and mult is not None:
+            store["by_date"][when] = (when, whites, bonus, mult)
+            stats["multipliers"] += 1
+        return
+    store["by_date"][when] = (when, whites, bonus, mult)
+    if count_new:
+        stats[source] += 1
+
+
+def last_expected_draw(game, now=None):
+    """Most recent draw date that should already have happened, in ET."""
+    now = _as_et(now)
+    cfg = GAMES[game]
+    hour, minute = DRAW_CLOCK[game]
+    today = now.date()
+    if today.weekday() in cfg["weekdays"]:
+        draw_at = dt.datetime(today.year, today.month, today.day, hour, minute)
+        clock = now.replace(tzinfo=None) if now.tzinfo else now
+        if clock >= draw_at:
+            return today
+    day = today - dt.timedelta(days=1)
+    while day.weekday() not in cfg["weekdays"]:
+        day -= dt.timedelta(days=1)
+    return day
+
+
+def staleness(game, latest, now=None):
+    expected = last_expected_draw(game, now)
+    if latest is None:
+        return expected, None
+    behind = (expected - latest).days
+    return expected, max(0, behind)
+
+
+def _message(game, stats, latest, now, feed_error):
+    cfg = GAMES[game]
+    if feed_error:
+        text = f"could not reach the lottery feed ({feed_error}); using saved data"
+    elif stats["feed"] or stats["archive"]:
+        parts = []
+        if stats["feed"]:
+            parts.append(f"{stats['feed']} from the feed")
+        if stats["archive"]:
+            parts.append(f"{stats['archive']} from local archives")
+        text = f"added {stats['feed'] + stats['archive']} draw(s) ({', '.join(parts)})"
+    else:
+        text = "already up to date"
+    if stats["multipliers"]:
+        text += f"; filled {stats['multipliers']} multiplier value(s) from the feed"
+    if latest is not None:
+        expected, behind = staleness(game, latest, now)
+        if behind:
+            clock = f"{behind} day(s) behind the last expected draw {expected.isoformat()}"
+        else:
+            clock = f"current through the last expected draw {expected.isoformat()}"
+        text += f", latest {latest.isoformat()} ({clock})"
+    else:
+        text += f"; no {cfg['label']} draws stored"
+    if stats["bad"]:
+        text += f"; skipped {stats['bad']} bad row(s)"
+        if stats["examples"]:
+            text += " e.g. " + "; ".join(stats["examples"])
+    if stats["conflicts"]:
+        text += f"; {stats['conflicts']} conflicting row(s) left as already stored"
+    if stats["ignored"]:
+        text += f"; ignored {stats['ignored']} draw(s) from older number matrices"
+    return text
+
+
+def _empty_stats():
+    return {"feed": 0, "archive": 0, "bad": 0, "ignored": 0, "conflicts": 0, "multipliers": 0,
+            "examples": [], "conflict_examples": []}
+
+
+def refresh(data_dir, games=None, fetch=None, now=None):
+    """Merge archives and the NY feed into the canonical files.
+
+    `fetch(dataset) -> list[dict]` overrides the network call (tests pass a fake).
+    Returns a list of result dicts, one per game.
+    """
+    games = list(games or GAMES)
+    results = []
+    for game in games:
+        stats = _empty_stats()
+        store = {"game": game, "by_date": {}}
+        for draw in _read_csv(draws_path(game, data_dir)):
+            _consider(store, draw, "canonical", stats, count_new=False)
+        if game == "megamillions":
+            for draw in _read_csv(bonus25_path(data_dir)):
+                _consider(store, draw, "canonical", stats, count_new=False)
+        for draw in _archive_draws(game, data_dir):
+            _consider(store, draw, "archive", stats, count_new=True)
+        feed_error = None
+        try:
+            rows = _fetch_game(game) if fetch is None else fetch(GAMES[game]["dataset"])
+        except Exception as exc:
+            feed_error = f"{type(exc).__name__}: {exc}"
+            rows = []
+        for row in rows:
+            try:
+                parsed = (*parse_feed_row(game, row), feed_multiplier(row))
+            except (KeyError, TypeError, ValueError):
+                stats["bad"] += 1
+                if len(stats["examples"]) < 5:
+                    stats["examples"].append("unparseable feed row")
+                continue
+            _consider(store, parsed, "feed", stats, count_new=True)
+        _publish(game, data_dir, store["by_date"])
+        latest = max(store["by_date"]) if store["by_date"] else None
+        results.append({
+            "game": game,
+            "added": stats["feed"] + stats["archive"],
+            "added_feed": stats["feed"],
+            "added_archive": stats["archive"],
+            "bad": stats["bad"],
+            "ignored": stats["ignored"],
+            "conflicts": stats["conflicts"],
+            "latest": latest,
+            "failed": feed_error is not None,
+            "examples": list(stats["examples"]),
+            "conflict_examples": list(stats["conflict_examples"]),
+            "message": _message(game, stats, latest, now, feed_error),
+        })
+    return results
+
+
+def _publish(game, data_dir, by_date):
+    current, older = [], []
+    for when in sorted(by_date):
+        row = by_date[when]
+        era = era_for(game, when)
+        if era and era["current"]:
+            current.append(row)
+        elif era:
+            older.append(row)
+    _write_if_changed(draws_path(game, data_dir), current)
+    if game == "megamillions":
+        _write_if_changed(bonus25_path(data_dir), older)
+        start = dt.date(2025, 1, 1)
+        end = GAMES["megamillions"]["matrix_start"]
+        _write_if_changed(old_format_2025_path(data_dir), [row for row in older if start <= row[0] < end])
+
+
+def _fetch_game(game):
+    cfg = GAMES[game]
+    where = f"draw_date >= '{cfg['history_start'].isoformat()}T00:00:00'"
+    return fetch_all(cfg["dataset"], where)
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "lotto-predictor/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_all(dataset, where=None, page_size=1000):
+    rows, offset = [], 0
+    while True:
+        params = {"$order": "draw_date", "$limit": str(page_size), "$offset": str(offset)}
+        if where:
+            params["$where"] = where
+        url = FEED.format(ds=dataset) + "?" + urllib.parse.urlencode(params)
+        batch = fetch_json(url)
+        if not isinstance(batch, list):
+            raise RuntimeError(f"unexpected feed payload from {dataset}")
+        rows.extend(batch)
+        if len(batch) < page_size:
+            return rows
+        offset += page_size
+        if offset > 50000:
+            return rows
+
+
+def update_data(game, data_dir, fetch=None, now=None):
+    """Refresh one game. Returns (new_count, message), same shape as the old helper."""
+    result = refresh(data_dir, games=[game], fetch=fetch, now=now)[0]
+    return result["added"], result["message"]
+
+
+def add_draws(game, data_dir, parsed, current_only=True):
+    """Insert already-parsed draws. Existing dates are kept. Returns how many were added.
+
+    `--ingest` passes current_only=True so a file cannot sneak a 1-25 Mega Ball
+    into the current-matrix history.
+    """
+    stats = _empty_stats()
+    store = {"game": game, "by_date": {}}
+    for draw in _read_csv(draws_path(game, data_dir)):
+        _consider(store, draw, "canonical", stats, count_new=False)
+    if game == "megamillions":
+        for draw in _read_csv(bonus25_path(data_dir)):
+            _consider(store, draw, "canonical", stats, count_new=False)
+    before = set(store["by_date"])
+    for draw in parsed:
+        if current_only:
+            era = era_for(game, draw[0])
+            if era is None or not era["current"]:
+                continue
+        _consider(store, draw, "feed", stats, count_new=True)
+    added_dates = set(store["by_date"]) - before
+    if not added_dates:
+        return 0
+    _publish(game, data_dir, store["by_date"])
+    return len(added_dates)
+
+
+def jackpot_path(data_dir):
+    return os.path.join(data_dir, "jackpots.json")
+
+
+def _money_phrase(text):
+    import re
+    match = re.search(r"\$([0-9]+(?:\.[0-9]+)?)\s*(Million|Billion)", text or "", re.I)
+    if not match:
+        return None
+    value = float(match.group(1))
+    scale = 1_000_000_000 if match.group(2).lower().startswith("b") else 1_000_000
+    return int(round(value * scale))
+
+
+def parse_powerball_jackpot(page):
+    """Advertised annuity and cash value from the Powerball homepage."""
+    import re
+    estimated = re.search(r"Estimated Jackpot.*?game-jackpot-number[^>]*>\s*([^<]+)", page, re.I | re.S)
+    cash = re.search(r"Cash Value.*?game-jackpot-number[^>]*>\s*([^<]+)", page, re.I | re.S)
+    if not estimated:
+        raise ValueError("powerball page has no estimated jackpot")
+    annuity = _money_phrase(estimated.group(1))
+    if not annuity:
+        raise ValueError("could not read the powerball jackpot")
+    return {"annuity": annuity, "cash": _money_phrase(cash.group(1)) if cash else None, "source": "powerball.com"}
+
+
+def parse_megamillions_jackpot(payload):
+    """Next advertised annuity and cash value from the Mega Millions draw service."""
+    text = payload
+    if "<" in payload[:80]:
+        start, end = payload.find("{"), payload.rfind("}")
+        text = payload[start:end + 1]
+    data = json.loads(text)
+    jackpot = data.get("Jackpot") or {}
+    annuity = jackpot.get("NextPrizePool")
+    cash = jackpot.get("NextCashValue")
+    if not annuity:
+        raise ValueError("megamillions feed has no next prize pool")
+    return {
+        "annuity": int(round(float(annuity))),
+        "cash": int(round(float(cash))) if cash else None,
+        "source": "megamillions.com",
+    }
+
+
+def load_jackpots(data_dir):
+    path = jackpot_path(data_dir)
+    if not os.path.exists(path):
+        return {"games": {}, "errors": []}
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    data.setdefault("games", {})
+    data.setdefault("errors", [])
+    return data
+
+
+def _http_text(url):
+    import gzip
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read()
+        encoding = (resp.headers.get("Content-Encoding") or "").lower()
+    if encoding == "gzip" or raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", "replace")
+
+
+def refresh_jackpots(data_dir, fetch=None):
+    """Update data/jackpots.json. A game that fails to load keeps its previous figure."""
+    current = load_jackpots(data_dir)
+    games = dict(current.get("games") or {})
+    errors = []
+
+    def grab(game):
+        if fetch:
+            return fetch(game)
+        if game == "powerball":
+            return _http_text("https://www.powerball.com/")
+        return _http_text("https://www.megamillions.com/cmspages/utilservice.asmx/GetLatestDrawData")
+
+    for game, parser in (("powerball", parse_powerball_jackpot), ("megamillions", parse_megamillions_jackpot)):
+        try:
+            games[game] = parser(grab(game))
+        except Exception as exc:
+            errors.append(f"{game}: {type(exc).__name__}: {exc}")
+    payload = {"games": games, "errors": errors}
+    os.makedirs(data_dir, exist_ok=True)
+    with open(jackpot_path(data_dir), "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
+    return payload
+
+
+def logging_closed(target, now=None):
+    """True at and after 10 PM ET on the target draw date (the repo's sales cutoff)."""
+    now = _as_et(now)
+    cutoff = dt.datetime(target.year, target.month, target.day, SALES_CUTOFF_HOUR_ET, 0)
+    clock = now.replace(tzinfo=None) if getattr(now, "tzinfo", None) else now
+    return clock >= cutoff

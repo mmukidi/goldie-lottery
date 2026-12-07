@@ -1,37 +1,98 @@
 # goldie-lottery
 
-For-fun Powerball and Mega Millions predictor. It is a math experiment; no formula predicts lottery draws.
+For-fun Powerball and Mega Millions record. No formula predicts lottery draws.
 
-## Run
-```
-pip3 install openpyxl      # one time, for the Excel workbook
-python3 lotto_predictor.py # update data, learn, predict next draws, log and score guesses
+**Daily report:** [reports/daily.md](reports/daily.md)
+
+**Website:** [https://mmukidi.github.io/goldie-lottery/](https://mmukidi.github.io/goldie-lottery/) once GitHub Pages is enabled (see below).
+
+## Run the predictor
+
+```bash
+python3 lotto_predictor.py
 ```
 
-## Modes
+Python 3.9 or newer. The script itself is the standard library only. `pip install -r requirements.txt` adds the optional Excel workbook (`openpyxl`). Research scripts (`lotto_fusion.py`, `lotto_neural.py`, `lotto_patterns.py`) need `pip install -r requirements-research.txt`.
+
 | Command | What it does |
 |---|---|
-| `python3 lotto_predictor.py` | Downloads new draws, self-tunes, prints 6 guesses per game, updates the workbook |
-| `--remind` | Only acts if a draw is **tomorrow** (ET); prints a short reminder with the guesses |
-| `--review [K]` | Shows where the model went wrong on the last K draws and which signal ranked winners best |
-| `--audit [N]` | Honest out-of-sample test: does self-tuning beat the default on the last N draws? |
+| `python3 lotto_predictor.py` | Refreshes draws, self-tunes, prints guesses, logs them if the cutoff is still open |
+| `python3 update_data.py --log-picks` | Refresh, log, score, rewrite the daily report and the static site |
+| `--remind` | Only acts if a draw is tomorrow (ET) |
+| `--review [K]` | Where the model ranked the last K winning draws |
+| `--audit [N]` | Does self-tuning beat the default on the last N draws? |
 | `--backtest` | Walk-forward test of the five fixed strategies |
 | `--date YYYY-MM-DD` | What would it have guessed for that date? |
-| `--ingest GAME FILE` | Add draws from a text/JSON file (lines like `2026-10-17 03 28 36 40 66 02`) |
+| `--ingest GAME FILE` | Add current-matrix draws from a text or JSON file |
 | `--no-update`, `--no-learn`, `--no-workbook`, `--game`, `--days`, `--learn-window` | Options |
+| `lotto_fusion.py GAME --sync-long` | Kept so old commands still run. It no longer merges a second file; use `update_data.py` |
+
+`powerball_predictor.py` and `megamillions_predictor.py` are the same script locked to one game.
+
+## One draw history
+
+`update_data.py` is the only refresh. It pulls NY Open Data (Powerball `d6yy-54nr`, Mega Millions `5xaw-6ayf`), dedupes by draw date, and writes:
+
+| File | What it holds |
+|---|---|
+| `data/powerball_draws.csv` | Every kept Powerball draw since 2015-10-07 (whites 1–69, Powerball 1–26) |
+| `data/megamillions_draws.csv` | Current Mega Millions matrix since 2025-04-08 (whites 1–70, Mega Ball 1–24) |
+| `data/megamillions_bonus25.csv` | Older Mega Millions draws, kept separate: 2017-10-31 through 2025-04-07 (Mega Ball 1–25) |
+| `data/megamillions_old_format_2025.csv` | Regenerated 2025 slice of the bonus-25 file, for the study workbook |
+
+Draws from older matrices (Powerball before 2015-10-07, Mega Millions before 2017-10-31) are ignored even when their numbers happen to fall in today's ranges. A row inside a kept era with a ball out of range, or without five distinct whites, is skipped and counted. An existing date is never overwritten. If the feed includes a Power Play or Megaplier value, that multiplier is stored and shown; it is not applied to prizes.
+
+Running the refresh twice in a row does not change the files once they match the feed. It prints how far the latest stored draw is behind the last draw that should already have happened.
+
+Every script reads through that store: `load_draws` for the current matrix (predictor, windows, patterns, study, dashboard) and `load_history` for the full kept history (fusion and neural). The old `long_*.csv` copies are not written anymore.
+
+```bash
+python3 update_data.py --log-picks
+```
+
+## Log, score, report
+
+Guesses are appended to `data/picks_log.csv` only before **10:00 PM ET** on the draw date, which is the sales cutoff already used by the predictor, and only when that draw is not already in the file. One set per game per draw date. A later run does not add or edit those lines.
+
+After the refresh, new results are scored into `data/picks_scored.csv`: white matches, special-ball match, numbers hit and missed, prize tier, and the published base prize. Powerball is the $2 base chart (Power Play is extra and is not included). Mega Millions since 2025-04-08 is the $5 base chart. The $5 ticket's per-play multiplier is not in the draw feed, so it is not applied. Scoring a file twice does not add a second row.
+
+`reports/scorecard.md` is the long scorecard (averages against 25/69 and 25/70, special-ball rates against 1/26 and 1/24, prize versus cost, and a z-score). `reports/daily.md` is the short page, with Powerball and Mega Millions in separate sections. The website uses the same split as two tabs. Each game opens with the next draw: the advertised jackpot, how many lines to play, and how many upcoming drawings that budget covers. Under $100 million the cap is 1 line on the next drawing. From $100 million to $200 million it is 2 lines on that drawing. From $200 million to $500 million it is 2 lines on each of the next 2 drawings. At $500 million and above it is 3 lines on each of the next 3 drawings, and it stops there. Only the nearest draw's lines are logged. Later drawings stay in the budget and get their numbers the morning of that draw. The rest of each section is the latest result, how the logged lines did, the last 10 draws, the scorecard against random, what we missed, and what the adaptive tuner would do. The tuner still adopts a weight only at z >= 2.5. A copy of each day's page is kept at `reports/archive/YYYY-MM-DD.md`.
+
+## Schedule
+
+GitHub Actions runs `.github/workflows/refresh-draws.yml` every day at 12:00 UTC (7:00 AM EST / 8:00 AM EDT), and whenever someone starts it with "Run workflow". That is after the evening draws and before the 10:00 PM ET cutoff. The job refreshes both games, logs the next draw if it is not logged yet, scores new results, rewrites the reports, commits them to the default branch when they changed, and deploys the site.
+
+The commit is made as `github-actions[bot]` with the message `Refresh Powerball and Mega Millions draws and daily report`. The workflow uses the built-in `GITHUB_TOKEN` only (`contents: write` to push, `pages: write` and `id-token: write` to deploy). There are no other secrets.
+
+### What to turn on once
+
+1. **Settings → Actions → General → Workflow permissions → Read and write permissions.** The workflow asks for write, and the repository setting is the ceiling. Leave "Allow GitHub Actions to create and approve pull requests" off; this job pushes to the default branch instead.
+2. **The default branch must accept that push.** If branch protection or a ruleset requires a pull request or a review, add a bypass for `github-actions[bot]` or the push will be rejected and the site will not update.
+3. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Save. The first successful scheduled or manual run then publishes [https://mmukidi.github.io/goldie-lottery/](https://mmukidi.github.io/goldie-lottery/). The `github-pages` environment is created by that source setting. No custom domain and no extra token.
+4. Actions must be enabled for the repository. No repository secrets are required.
+
+Until Pages is set to GitHub Actions, the deploy step fails even though the data commit can succeed. After it is set, each scheduled run and each manual run deploys the site.
+
+Pull requests and pushes only run the unit tests. They do not refresh data or deploy.
+
+## Website
+
+The site is static HTML and CSS generated by `lotto_site.py` from the committed reports. It shows the latest draws (with a multiplier when the feed had one), each saved line with hits marked, the next draw's picks and the 10:00 PM ET cutoff, the last 10 draws, the scorecard against random, what we missed, what to try next, the honesty note, and links to earlier days. It does not load fonts, scripts, or analytics.
+
+Locally, after `python3 update_data.py --log-picks`:
+
+```bash
+python3 -m http.server 8765 --directory site
+```
 
 ## How it learns
-Every run replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that
-actually won (50% = no better than random), and searches a small grid of weights / hot-streak speeds. A new setting is
-adopted only if it beats the default by z >= 2.5; otherwise the default stays. This protects against chasing luck.
-Lottery draws are random, so expect the result to stay near the 50% random line.
+
+Every predictor run replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that won (50% is no better than random), and searches a small grid of weights. A new setting is adopted only if it beats the default by z >= 2.5. Otherwise the default stays. Lottery draws are random, so expect the result to stay near 50%.
 
 ## Files
-- `data/*_draws.csv`: draw history (new draws are appended from the NY Open Data feed).
-- `data/picks_log.csv`: every guess recorded before its draw, scored on later runs.
-- `data/learning_log.csv`: what the tuner chose each run and how close the winners ranked.
-- `output/lottery_workbook.xlsx`: regenerated each run (git-ignored).
 
-## Daily reminder
-A Claude scheduled task checks every morning and sends a push notification the day before each draw
-(Powerball Mon/Wed/Sat, Mega Millions Tue/Fri).
+- `data/picks_log.csv`: guesses recorded before the draw. Not edited afterward.
+- `data/picks_scored.csv`: those lines after the result is in.
+- `data/learning_log.csv`: written when you run the predictor with learning on. The scheduled job records the same kind of note in the daily report instead.
+- `reports/daily.md`, `reports/scorecard.md`: regenerated each refresh.
+- `output/`: Excel and other generated files, git-ignored. `site/` is too; Actions rebuilds it on each deploy.

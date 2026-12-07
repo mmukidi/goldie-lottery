@@ -1,0 +1,7 @@
+# lotto_fusion.py, lotto_neural.py, lotto_patterns.py, and the dashboard's
+# optional fusion block. The core predictor does not import these.
+-r requirements.txt
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.3
+statsmodels>=0.14

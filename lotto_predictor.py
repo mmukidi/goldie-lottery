@@ -20,150 +20,52 @@ Usage
   python lotto_predictor.py --backtest      # walk-forward test of every strategy
   python lotto_predictor.py --days 365      # history window (default 365 days)
 
-Run it regularly (e.g. after each draw). Examples:
-  Linux/macOS cron (runs 7 AM daily):   0 7 * * *  cd /path/to/lotto_kit && python3 lotto_predictor.py
-  Windows Task Scheduler: action = python.exe, arguments = lotto_predictor.py, start in = this folder.
+Run it regularly (e.g. after each draw). The repo workflow does that; see README.
+  A local cron still works, for example at 7 AM:
+  0 7 * * *  cd /path/to/lotto_kit && python3 update_data.py --log-picks
 
 Requires Python 3.9+. The Excel workbook needs:  pip install openpyxl
 This is a for-fun math experiment. Every combination has identical odds; no formula
 predicts lottery draws.
 """
-import argparse, csv, itertools, json, math, os, random, statistics, sys, urllib.parse, urllib.request
+import argparse, csv, itertools, math, os, random, statistics, sys
 import datetime as dt
 from collections import Counter
 
-try:
-    from zoneinfo import ZoneInfo
-except Exception:          # very old Python / missing tzdata
-    ZoneInfo = None
+import lotto_data
+from lotto_data import (
+    FEED, GAMES, SALES_CUTOFF_HOUR_ET, add_draws, load_draws, now_et, parse_draw_text,
+    parse_feed_row, save_draws, update_data,
+)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# --------------------------------------------------------------------------- games
-GAMES = {
-    "powerball": dict(
-        label="Powerball", dataset="d6yy-54nr", whites=69, bonus=26, bonus_name="Powerball",
-        weekdays={0, 2, 5}, draw_time="10:59 PM ET", matrix_start=dt.date(2015, 10, 7)),
-    "megamillions": dict(
-        label="Mega Millions", dataset="5xaw-6ayf", whites=70, bonus=24, bonus_name="Mega Ball",
-        weekdays={1, 4}, draw_time="11:00 PM ET",
-        # Mega Millions changed its number matrix in April 2025 (bonus ball 1-25 -> 1-24).
-        # Draws before this date are ignored so every game uses the current format.
-        matrix_start=dt.date(2025, 4, 8)),
-}
-SALES_CUTOFF_HOUR_ET = 22   # after this hour we target the following draw
-FEED = "https://data.ny.gov/resource/{ds}.json"
 
-# --------------------------------------------------------------------------- data files
 def data_path(game, data_dir):
-    return os.path.join(data_dir, f"{game}_draws.csv")
+    return lotto_data.draws_path(game, data_dir)
 
-def load_draws(game, data_dir):
-    """Returns list of (date, [5 whites sorted], bonus), newest first."""
-    p = data_path(game, data_dir)
-    out = []
-    if os.path.exists(p):
-        with open(p, newline="") as f:
-            for r in csv.DictReader(f):
-                out.append((dt.date.fromisoformat(r["date"]),
-                            sorted(int(r[f"n{i}"]) for i in range(1, 6)), int(r["bonus"])))
-    return sorted(out, key=lambda x: x[0], reverse=True)
-
-def save_draws(game, data_dir, draws):
-    os.makedirs(data_dir, exist_ok=True)
-    with open(data_path(game, data_dir), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["date", "n1", "n2", "n3", "n4", "n5", "bonus"])
-        for d, whites, b in sorted(draws, key=lambda x: x[0]):
-            w.writerow([d.isoformat(), *whites, b])
-
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "lotto-predictor/1.0"})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-def parse_feed_row(game, row):
-    """Convert one feed record to (date, whites, bonus)."""
-    d = dt.date.fromisoformat(row["draw_date"][:10])
-    nums = [int(x) for x in row["winning_numbers"].split()]
-    if game == "powerball":
-        whites, bonus = nums[:5], nums[5]
-    else:
-        whites, bonus = nums[:5], int(row["mega_ball"])
-    return d, sorted(whites), bonus
-
-def update_data(game, data_dir):
-    """Download draws newer than what we have. Returns (new_count, message)."""
-    cfg = GAMES[game]
-    have = load_draws(game, data_dir)
-    since = have[0][0] if have else cfg["matrix_start"] - dt.timedelta(days=1)
-    q = urllib.parse.urlencode({"$where": f"draw_date > '{since.isoformat()}'",
-                                "$order": "draw_date", "$limit": "2000"})
-    try:
-        rows = fetch_json(FEED.format(ds=cfg["dataset"]) + "?" + q)
-    except Exception as e:
-        return 0, f"could not reach the lottery feed ({type(e).__name__}: {e}); using saved data"
-    known = {d for d, _, _ in have}
-    new = []
-    for r in rows:
-        try:
-            d, w, b = parse_feed_row(game, r)
-        except Exception:
-            continue
-        if d not in known and d >= cfg["matrix_start"]:
-            new.append((d, w, b)); known.add(d)
-    if new:
-        save_draws(game, data_dir, have + new)
-    return len(new), (f"added {len(new)} new draw(s), latest {max(d for d, _, _ in new)}" if new
-                      else "already up to date")
 
 def ingest_file(game, path, data_dir):
     """Add draws from a text file. Accepts the feed's JSON, or lines like
-    'YYYY-MM-DD 03 34 37 42 46 20' (five white balls then the bonus ball). Returns count added."""
-    cfg = GAMES[game]
-    text = open(path, encoding="utf-8").read()
-    parsed = []
-    if "[" in text and "{" in text:
-        try:
-            for r in json.loads(text[text.index("["): text.rindex("]") + 1]):
-                try: parsed.append(parse_feed_row(game, r))
-                except Exception: pass
-        except Exception:
-            pass
-    if not parsed:
-        for line in text.splitlines():
-            t = line.replace("|", " ").replace(",", " ").split()
-            if len(t) == 7:
-                try:
-                    d = dt.date.fromisoformat(t[0]); nums = [int(x) for x in t[1:]]
-                except Exception:
-                    continue
-                parsed.append((d, sorted(nums[:5]), nums[5]))
-    have = load_draws(game, data_dir); known = {d for d, _, _ in have}; new = []
-    for d, w, b in parsed:
-        ok_ = len(set(w)) == 5 and all(1 <= x <= cfg["whites"] for x in w) and 1 <= b <= cfg["bonus"]
-        if ok_ and d not in known and d >= cfg["matrix_start"]:
-            new.append((d, w, b)); known.add(d)
-    if new: save_draws(game, data_dir, have + new)
-    return len(new)
+    'YYYY-MM-DD 03 34 37 42 46 20' (five white balls then the bonus ball). Returns count added.
+
+    Only the current number matrix is accepted (Powerball since 2015-10-07, Mega Millions since 2025-04-08).
+    """
+    with open(path, encoding="utf-8") as fh:
+        parsed = parse_draw_text(game, fh.read())
+    return add_draws(game, data_dir, parsed, current_only=True)
 
 # --------------------------------------------------------------------------- dates
-def now_et():
-    if ZoneInfo:
-        try:
-            return dt.datetime.now(ZoneInfo("America/New_York"))
-        except Exception:
-            pass
-    return dt.datetime.now()
-
 def next_draw_date(game, start_date):
     d = start_date
     while d.weekday() not in GAMES[game]["weekdays"]:
         d += dt.timedelta(days=1)
     return d
 
-def default_start():
-    n = now_et()
-    return n.date() + dt.timedelta(days=1) if n.hour >= SALES_CUTOFF_HOUR_ET else n.date()
+def default_start(now=None):
+    n = now_et() if now is None else lotto_data._as_et(now)
+    clock = n.replace(tzinfo=None) if getattr(n, "tzinfo", None) else n
+    return clock.date() + dt.timedelta(days=1) if clock.hour >= SALES_CUTOFF_HOUR_ET else clock.date()
 
 # --------------------------------------------------------------------------- scoring helpers
 def zscores(d):
@@ -709,9 +611,6 @@ def main(argv=None):
             return 0
         games = due
     log_path = os.path.join(a.data_dir, "picks_log.csv")
-    log = load_log(log_path)
-    logged = {(r["game"], r["target_date"], r["strategy"]) for r in log}
-    new_log = []
     window_start = None
     for g in games:
         cfg = GAMES[g]
@@ -726,7 +625,11 @@ def main(argv=None):
             note = learn_note(tuned)
         picks = []
         for name, f in strategies:
-            combo, bonus = f(H, cfg); picks.append((name, combo, bonus))
+            combo, bonus = f(H, cfg)
+            if not combo:
+                print(f"  {name}: no combination passed the shape filters")
+                continue
+            picks.append((name, combo, bonus))
         dates = [d for d, _, _ in all_draws[g] if wstart <= d < target]
         preds[g] = dict(target=target, picks=picks, n=len(H), start=min(dates), last=max(dates), learn_note=note)
         if tuned and not a.no_log:
@@ -741,15 +644,20 @@ def main(argv=None):
             print(f"  Actual result for {target}: {' '.join(f'{x:02d}' for x in actual[0])} + {actual[1]:02d}")
             for name, combo, bonus in picks:
                 print(f"    {name:34s} white matches {len(set(combo) & set(actual[0]))}, {cfg['bonus_name']} {'hit' if bonus == actual[1] else 'miss'}")
-        if not a.no_log and not actual:        # lock in guesses before the draw only
-            for name, combo, bonus in picks:
-                key = (g, target.isoformat(), name)
-                if key not in logged:
-                    new_log.append(dict(game=g, target_date=target.isoformat(), strategy=name,
-                                        whites=" ".join(map(str, combo)), bonus=bonus,
-                                        generated_at=dt.datetime.now().isoformat(timespec="seconds")))
-    if new_log:
-        append_log(log_path, new_log); print(f"\nLogged {len(new_log)} new guess(es) to {log_path}")
+        if not a.no_log and picks:
+            import lotto_score
+            rows = [dict(game=g, target_date=target.isoformat(), strategy=name,
+                         whites=" ".join(str(n) for n in combo), bonus=bonus,
+                         generated_at=dt.datetime.now().isoformat(timespec="seconds"),
+                         version=lotto_score.LOG_VERSION,
+                         weights=lotto_score.format_weights(name, tuned)) for name, combo, bonus in picks]
+            added, status = lotto_score.commit_pick_set(log_path, rows, now=now_et(), actual_known=actual is not None)
+            if added:
+                print(f"\nLogged {added} new guess(es) to {log_path}")
+            elif status == "exists":
+                print(f"\n[{cfg['label']}] picks for {target.isoformat()} are already logged; left unchanged")
+            elif status == "cutoff":
+                print(f"\n[{cfg['label']}] sales cutoff has passed for {target.isoformat()}; not logging")
 
     scored = scored_log(load_log(log_path), all_draws)
     done = [s for s in scored if s["actual"]]
