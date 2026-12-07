@@ -1,0 +1,3 @@
+# The predictor, the refresh, the scorecard, and the static site use only the
+# Python standard library. This file is the optional Excel workbook dependency.
+openpyxl>=3.1

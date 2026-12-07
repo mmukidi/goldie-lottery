@@ -22,11 +22,10 @@ warnings.filterwarnings("ignore")
 WHITES = {"powerball": 69, "megamillions": 70}
 
 def load_long(game, data_dir):
-    import csv
-    rows = list(csv.DictReader(open(os.path.join(data_dir, f"long_{game}.csv"))))
-    d = [dt.date.fromisoformat(r["date"]) for r in rows]
-    W = [[int(r[f"n{i}"]) for i in range(1, 6)] for r in rows]; B = [int(r["bonus"]) for r in rows]
-    return d, W, B
+    """Full kept history, oldest first. Same file the predictor refreshes."""
+    import lotto_data
+    draws = lotto_data.load_history(game, data_dir)
+    return [d for d, _, _ in draws], [w for _, w, _ in draws], [b for _, _, b in draws]
 
 def to_X(W, N):
     X = np.zeros((len(W), N), np.float32)
@@ -183,17 +182,8 @@ def random_history(T, N, rng, bonus_n):
     return W, [int(rng.integers(1, bonus_n + 1)) for _ in range(T)]
 
 def sync_long(game, data_dir):
-    """Merge the auto-updated data/<game>_draws.csv into data/long_<game>.csv. Returns number of draws added."""
-    import csv
-    p = os.path.join(data_dir, f"long_{game}.csv"); cur = {r["date"]: r for r in csv.DictReader(open(p))}
-    n0 = len(cur); src = os.path.join(data_dir, f"{game}_draws.csv")
-    if os.path.exists(src):
-        for r in csv.DictReader(open(src)):
-            cur.setdefault(r["date"], {"date": r["date"], **{f"n{i}": r[f"n{i}"] for i in range(1, 6)}, "bonus": r["bonus"]})
-    with open(p, "w", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["date", "n1", "n2", "n3", "n4", "n5", "bonus"])
-        for d in sorted(cur): w.writerow([d] + [cur[d][f"n{i}"] for i in range(1, 6)] + [cur[d]["bonus"]])
-    return len(cur) - n0
+    """Retired. Draw history is one canonical file per era, refreshed by update_data.py."""
+    return 0
 
 def next_picks(game, data_dir, target=None, look=400):
     """Fused picks for the next draw (equal vote of all 42 experts, and the track-record-weighted version) + evidence line."""
@@ -214,10 +204,12 @@ def next_picks(game, data_dir, target=None, look=400):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("game", choices=list(WHITES)); ap.add_argument("--nulls", type=int, default=2)
-    ap.add_argument("--sync-long", action="store_true", help="merge newly downloaded draws into the long-history file")
+    ap.add_argument("--sync-long", action="store_true", help="no longer merges a separate file; history is refreshed by update_data.py")
     ap.add_argument("--picks", action="store_true", help="print fused picks + evidence for the next draw and exit")
     ap.add_argument("--data-dir", default="data"); ap.add_argument("--out", default="output"); a = ap.parse_args()
-    if a.sync_long: print(f"[{a.game}] long history: added {sync_long(a.game, a.data_dir)} new draw(s)")
+    if a.sync_long:
+        sync_long(a.game, a.data_dir)
+        print(f"[{a.game}] draw history is canonical now; run update_data.py to refresh it (nothing to merge).")
     if a.picks:
         tgt, eq, wz, z, nw = next_picks(a.game, a.data_dir)
         print(f"FUSION {a.game} for {tgt}: equal-vote {' '.join(f'{x:02d}' for x in eq)} | track-record-weighted {' '.join(f'{x:02d}' for x in wz)} "

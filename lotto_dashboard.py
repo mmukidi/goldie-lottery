@@ -20,16 +20,23 @@ def build(data_dir, fusion=True, days=365, last=50):
         N, NB = cfg["whites"], cfg["bonus"]
         picks = {}
         for name, f in L.STRATEGIES:
-            c, b = f(H, cfg); picks[name] = (sorted(c), b)
-        main_name = L.STRATEGIES[0][0]; main, mb = picks[main_name]
+            c, b = f(H, cfg)
+            if not c:
+                print(f"[{cfg['label']}] {name} produced no combo")
+                continue
+            picks[name] = (sorted(c), b)
+        main_name = L.STRATEGIES[0][0]
+        if main_name not in picks:
+            print(f"[{cfg['label']}] no formula combo; skipping game")
+            continue
+        main, mb = picks[main_name]
         W = [w for w, _ in H]; B = [[b] for _, b in H]
         zf, zd, zh = L.score_components(W, N); zfb, zdb, zhb = L.score_components(B, NB)
         fz = None
         if fusion:
             try:
                 import lotto_fusion as LF
-                if os.path.exists(os.path.join(data_dir, f"long_{g}.csv")):
-                    LF.sync_long(g, data_dir); tgt, eq, wz, z, nw = LF.next_picks(g, data_dir, target); fz = (eq, wz, z, nw)
+                tgt, eq, wz, z, nw = LF.next_picks(g, data_dir, target); fz = (eq, wz, z, nw)
             except Exception as e:
                 print("fusion skipped:", e)
         sums = sorted(sum(w) for w in W); lo, hi = L.sum_band(H)
@@ -37,8 +44,11 @@ def build(data_dir, fusion=True, days=365, last=50):
                    odds=292201338 if g == "powerball" else 290472336, window_draws=len(H), window_start=wstart.isoformat(), pool=N, bonus_pool=NB,
                    p1=main[0], p2=main[1], p3=main[2], p4=main[3], p5=main[4], bonus=mb, total=sum(main), odd=sum(x % 2 for x in main), low=sum(x <= N // 2 for x in main),
                    consec=sum(1 for i in range(4) if main[i + 1] - main[i] == 1), band_lo=lo, band_hi=hi, median_sum=statistics.median(sums))
-        for key, (nm, (c, b)) in zip(["balanced", "overdue", "hot", "pairs"], [(n, picks[n]) for n, _ in L.STRATEGIES[1:]]):
-            row[key] = " ".join(f"{x:02d}" for x in c) + f" + {b:02d}"; row[key + "_name"] = nm
+        for key, name in zip(["balanced", "overdue", "hot", "pairs"], [n for n, _ in L.STRATEGIES[1:]]):
+            if name not in picks:
+                continue
+            c, b = picks[name]
+            row[key] = " ".join(f"{x:02d}" for x in c) + f" + {b:02d}"; row[key + "_name"] = name
         if fz:
             row["fusion"] = " ".join(f"{x:02d}" for x in fz[0]); row["fusion_weighted"] = " ".join(f"{x:02d}" for x in fz[1]); row["fusion_z"] = round(fz[2], 2); row["fusion_trusted"] = fz[3]
         games.append(row)
