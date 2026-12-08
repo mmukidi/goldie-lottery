@@ -277,6 +277,156 @@ def make_adaptive(tuned):
         return combo, max(ss, key=ss.get)
     return s_adaptive
 
+# Lines played on the same draw claim numbers in this order. Adaptive is first
+# because the spending cap buys it before any other line, so it keeps the pick
+# it would have made alone. Formula is the same family and takes its next-best
+# combo. Balanced, overdue, hot, and pairs follow, each with its own objective.
+JOINT_PRIORITY = [
+    ADAPTIVE_NAME,
+    "Formula (frequency + due + hot)",
+    "Balanced profile",
+    "Overdue gaps",
+    "Hot streak (fast decay)",
+    "Pair affinity",
+]
+
+def _passes(combo, lo, hi, pool, level):
+    """Shape filters, loosened one constraint at a time. Level 5 is any 5 distinct numbers."""
+    c = sorted(combo)
+    if len(set(c)) != 5:
+        return False
+    if level >= 5:
+        return True
+    if level < 4 and not (lo <= sum(c) <= hi):
+        return False
+    if level < 3 and sum(x % 2 for x in c) not in (2, 3):
+        return False
+    if level < 2 and sum(x <= pool // 2 for x in c) not in (2, 3):
+        return False
+    if level < 1 and sum(1 for a, b in zip(c, c[1:]) if b - a == 1) > 1:
+        return False
+    return True
+
+def _best_in(cands, value, lo, hi, pool, level):
+    best, bv = None, -1e18
+    if len(cands) < 5:
+        return None
+    for combo in itertools.combinations(cands, 5):
+        if not _passes(combo, lo, hi, pool, level):
+            continue
+        v = value(combo)
+        if best is None or v > bv:
+            best, bv = tuple(sorted(combo)), v
+    return best
+
+def _select_whites(scores, value, limit, lo, hi, pool, blocked):
+    """Best remaining combo. Filters loosen before a white ball may repeat."""
+    ranked = sorted(scores, key=lambda n: (-scores[n], n))
+    unused = [n for n in ranked if n not in blocked]
+    for level in range(6):
+        width = limit if level == 0 else min(len(unused), max(limit, 12) + level * 4)
+        width = min(len(unused), max(width, 5), 26)
+        found = _best_in(unused[:width], value, lo, hi, pool, level)
+        if found:
+            return found
+    chosen = []
+    for n in unused + ranked:
+        if n in chosen:
+            continue
+        chosen.append(n)
+        if len(chosen) == 5:
+            return tuple(sorted(chosen))
+    while len(chosen) < 5:
+        chosen.append(chosen[-1] if chosen else 1)
+    return tuple(sorted(chosen[:5]))
+
+def _select_bonus(scores, blocked, high_tie=False):
+    ranked = sorted(scores, key=lambda n: (-scores[n], -n if high_tie else n))
+    for n in ranked:
+        if n not in blocked:
+            return n
+    return ranked[0]
+
+def _formula_profile(H, cfg, white_params, bonus_params):
+    ws = score_pool([w for w, _ in H], cfg["whites"], *white_params)
+    ss = score_pool([[b] for _, b in H], cfg["bonus"], *bonus_params)
+    return ws, (lambda combo: ss), (lambda c: sum(ws[x] for x in c)), 18, False
+
+def _balanced_profile(H, cfg):
+    freq = Counter(x for w, _ in H for x in w)
+    ws = {n: freq.get(n, 0) for n in range(1, cfg["whites"] + 1)}
+    med = statistics.median(sum(w) for w, _ in H)
+    def value(c):
+        dec = len({(x - 1) // 10 for x in c})
+        return 3 * dec - abs(sum(c) - med) / 10 + 0.1 * sum(freq.get(x, 0) for x in c)
+    pbf = Counter(b for _, b in H)
+    mid = set(range(round(cfg["bonus"] * 0.3), round(cfg["bonus"] * 0.75)))
+    ss = {n: pbf.get(n, 0) + (1000 if n in mid else 0) for n in range(1, cfg["bonus"] + 1)}
+    return ws, (lambda combo: ss), value, 24, False
+
+def _overdue_profile(H, cfg):
+    g = gaps(H, cfg["whites"], False)
+    gp = gaps(H, cfg["bonus"], True)
+    return g, (lambda combo: gp), (lambda c: sum(g[x] for x in c)), 16, False
+
+def _hot_profile(H, cfg):
+    ws = ew_scores(H, cfg["whites"], 8, False)
+    ps = ew_scores(H, cfg["bonus"], 8, True)
+    return ws, (lambda combo: ps), (lambda c: sum(ws[x] for x in c)), 18, False
+
+def _pairs_profile(H, cfg):
+    pairs = Counter(p for w, _ in H for p in itertools.combinations(w, 2))
+    freq = Counter(x for w, _ in H for x in w)
+    ws = {n: freq.get(n, 0) for n in range(1, cfg["whites"] + 1)}
+    def value(c):
+        ordered = tuple(sorted(c))
+        return (sum(pairs.get(p, 0) for p in itertools.combinations(ordered, 2))
+                + 0.05 * sum(freq.get(x, 0) for x in c))
+    def bonus_scores(combo):
+        pw = Counter()
+        wanted = set(combo)
+        for w, b in H:
+            pw[b] += len(set(w) & wanted) ** 2
+        return {n: pw.get(n, 0) for n in range(1, cfg["bonus"] + 1)}
+    return ws, bonus_scores, value, 22, True
+
+def _profile(name, H, cfg, tuned):
+    if name in (ADAPTIVE_NAME, "Formula (frequency + due + hot)"):
+        if name == ADAPTIVE_NAME and tuned:
+            return _formula_profile(H, cfg, tuned["whites"]["params"], tuned["bonus"]["params"])
+        return _formula_profile(H, cfg, DEFAULT_PARAMS, DEFAULT_PARAMS)
+    if name == "Balanced profile":
+        return _balanced_profile(H, cfg)
+    if name == "Overdue gaps":
+        return _overdue_profile(H, cfg)
+    if name == "Hot streak (fast decay)":
+        return _hot_profile(H, cfg)
+    if name == "Pair affinity":
+        return _pairs_profile(H, cfg)
+    raise KeyError(name)
+
+def joint_lines(H, cfg, names, tuned=None):
+    """One line per name, spread across the pool.
+
+    Whites are not shared, and each line gets a different bonus ball, as long
+    as the pool allows it. A strategy keeps its own ranking and takes the best
+    combo still available. Shape filters loosen before any number is repeated.
+    Backtests do not call this.
+    """
+    lo, hi = sum_band(H)
+    order = [name for name in JOINT_PRIORITY if name in names]
+    order.extend(name for name in names if name not in order)
+    used_w, used_b = set(), set()
+    picked = {}
+    for name in order:
+        ws, bonus_of, value, limit, high_tie = _profile(name, H, cfg, tuned)
+        combo = _select_whites(ws, value, limit, lo, hi, cfg["whites"], used_w)
+        bonus = _select_bonus(bonus_of(combo), used_b, high_tie)
+        picked[name] = (list(combo), int(bonus))
+        used_w.update(combo)
+        used_b.add(bonus)
+    return [(name, picked[name][0], picked[name][1]) for name in names]
+
 def learn_note(tuned):
     w, b = tuned["whites"], tuned["bonus"]
     def one(x, label):
@@ -623,13 +773,7 @@ def main(argv=None):
             tuned = tune(all_draws[g], cfg, target, a.days, a.learn_window)
             strategies.append((ADAPTIVE_NAME, make_adaptive(tuned)))
             note = learn_note(tuned)
-        picks = []
-        for name, f in strategies:
-            combo, bonus = f(H, cfg)
-            if not combo:
-                print(f"  {name}: no combination passed the shape filters")
-                continue
-            picks.append((name, combo, bonus))
+        picks = joint_lines(H, cfg, [name for name, _ in strategies], tuned)
         dates = [d for d, _, _ in all_draws[g] if wstart <= d < target]
         preds[g] = dict(target=target, picks=picks, n=len(H), start=min(dates), last=max(dates), learn_note=note)
         if tuned and not a.no_log:

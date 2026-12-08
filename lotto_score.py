@@ -21,7 +21,7 @@ from collections import Counter
 import lotto_data
 from lotto_data import GAMES, load_draws, load_history, logging_closed, now_et
 
-LOG_VERSION = "1"
+LOG_VERSION = "2"
 PICK_FIELDS = ["game", "target_date", "strategy", "whites", "bonus", "generated_at", "version", "weights"]
 SCORED_FIELDS = [
     "game", "target_date", "strategy", "whites", "bonus",
@@ -300,23 +300,14 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
             tuned = predictor.tune(draws, cfg, target, days, learn_window)
             strategies.append((predictor.ADAPTIVE_NAME, predictor.make_adaptive(tuned)))
             notes[game] = predictor.learn_note(tuned)
-        rows, missing = [], []
-        for name, fn in strategies:
-            combo, bonus = fn(history, cfg)
-            if not combo:
-                missing.append(name)
-                continue
+        rows = []
+        for name, combo, bonus in predictor.joint_lines(history, cfg, [n for n, _ in strategies], tuned):
             rows.append({
                 "game": game, "target_date": target.isoformat(), "strategy": name,
                 "whites": " ".join(str(n) for n in sorted(combo)), "bonus": bonus,
                 "generated_at": _stamp(now), "version": LOG_VERSION,
                 "weights": format_weights(name, tuned),
             })
-        if missing or len(rows) != len(strategies):
-            messages.append(
-                f"[{cfg['label']}] not logging {target.isoformat()}: no combo for {', '.join(missing) or 'a strategy'}")
-            notes.pop(game, None)
-            continue
         added, status = commit_pick_set(log_file, rows, now=now, actual_known=known)
         messages.append(f"[{cfg['label']}] logged {added} line(s) for {target.isoformat()} ({status})")
     return messages, notes

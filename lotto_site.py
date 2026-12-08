@@ -97,6 +97,9 @@ footer { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .plan .pot { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 4px; }
 .plan .cash { color: #cbd5e1; margin: 0 0 8px; }
 .plan .ball { color: #1c1917; }
+.when-past { display: none; }
+.plan.stale .when-upcoming { display: none; }
+.plan.stale .when-past { display: block; }
 .plan .note, .plan .meta { color: #e2e8f0; }
 .plan .pick { border-top-color: #334155; }
 @media (max-width: 520px) {
@@ -163,7 +166,15 @@ def _panel(payload, game):
     recent = _one(payload["recent"], game)
     plan = upcoming.get("plan") or {}
     chunks = []
-    chunks.append('<section class="plan"><h2>Next draw</h2>')
+    draw_at = _e(upcoming.get("draw_at") or "")
+    following = _e(upcoming.get("following_pretty") or "")
+    chunks.append(
+        f'<section class="plan" data-draw="{draw_at}" data-following="{following}">'
+        f'<h2 class="when-upcoming">Next draw</h2>'
+        f'<h2 class="when-past">That draw has already happened</h2>'
+        f'<p class="when-past note">Next drawing: {following}. '
+        f'Lines for it are saved on the next refresh, before the 10:00 PM ET cutoff. '
+        f'The numbers below were logged for the draw that passed.</p>')
     if not upcoming:
         chunks.append("<p>No upcoming draw.</p></section>")
     else:
@@ -196,6 +207,7 @@ def _panel(payload, game):
                 "<p class=\"note\">Only the first date is logged tonight. Later dates keep the same line count. "
                 "Their numbers are written the morning of that draw, after the results in between are in.</p>")
         chunks.append(f'<p class="note">{_e(lotto_report.SPEND_NOTE)}</p>')
+        chunks.append(f'<p class="note">{_e(lotto_report.DIVERSIFY_NOTE)}</p>')
         if not plan.get("play"):
             chunks.append("<p>No lines are logged for the next draw yet.</p>")
         else:
@@ -357,6 +369,15 @@ def render_report(payload, root=""):
 {body}
 <footer>Draw results from NY Open Data. Jackpots from powerball.com and megamillions.com. No account, no tracking. For fun only.</footer>
 </div>
+<script>
+(function () {{
+  var nodes = document.querySelectorAll("[data-draw]");
+  for (var i = 0; i < nodes.length; i++) {{
+    var when = Date.parse(nodes[i].getAttribute("data-draw"));
+    if (when && Date.now() >= when) nodes[i].classList.add("stale");
+  }}
+}})();
+</script>
 </body>
 </html>
 """
