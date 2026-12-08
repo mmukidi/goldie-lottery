@@ -11,7 +11,5 @@
       "source": "megamillions.com"
     }
   },
-  "errors": [
-    "powerball: ValueError: powerball page has no estimated jackpot"
-  ]
+  "errors": []
 }
