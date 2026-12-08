@@ -1,0 +1,1287 @@
+{
+  "updated": "Tuesday, December 8, 2026, 5:43 PM ET",
+  "updated_display": "Tuesday, December 8, 2026, 5:43 PM ET",
+  "date": "2026-12-08",
+  "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.",
+  "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
+  "latest": [
+    {
+      "game": "powerball",
+      "label": "Powerball",
+      "bonus_name": "Powerball",
+      "date": "2026-12-07",
+      "pretty": "Monday, December 7, 2026",
+      "whites": [
+        3,
+        6,
+        19,
+        60,
+        69
+      ],
+      "bonus": 19,
+      "multiplier": 3,
+      "multiplier_name": "Power Play"
+    },
+    {
+      "game": "megamillions",
+      "label": "Mega Millions",
+      "bonus_name": "Mega Ball",
+      "date": "2026-12-04",
+      "pretty": "Friday, December 4, 2026",
+      "whites": [
+        10,
+        17,
+        23,
+        33,
+        49
+      ],
+      "bonus": 13,
+      "multiplier": null,
+      "multiplier_name": null
+    }
+  ],
+  "results": [
+    {
+      "game": "powerball",
+      "label": "Powerball",
+      "bonus_name": "Powerball",
+      "date": "2026-12-07",
+      "pretty": "Monday, December 7, 2026",
+      "whites": [
+        3,
+        6,
+        19,
+        60,
+        69
+      ],
+      "bonus": 19,
+      "lines": [
+        {
+          "strategy": "Formula (frequency + due + hot)",
+          "whites": [
+            4,
+            21,
+            44,
+            57,
+            58
+          ],
+          "bonus": 23,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "04 21 44 57 58",
+          "bonus_marked": "23"
+        },
+        {
+          "strategy": "Balanced profile",
+          "whites": [
+            3,
+            18,
+            36,
+            57,
+            64
+          ],
+          "bonus": 14,
+          "white_matches": 1,
+          "special_match": false,
+          "hit_whites": [
+            3
+          ],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "**03** 18 36 57 64",
+          "bonus_marked": "14"
+        },
+        {
+          "strategy": "Overdue gaps",
+          "whites": [
+            10,
+            20,
+            30,
+            59,
+            63
+          ],
+          "bonus": 26,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "10 20 30 59 63",
+          "bonus_marked": "26"
+        },
+        {
+          "strategy": "Hot streak (fast decay)",
+          "whites": [
+            1,
+            34,
+            44,
+            51,
+            68
+          ],
+          "bonus": 23,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "01 34 44 51 68",
+          "bonus_marked": "23"
+        },
+        {
+          "strategy": "Pair affinity",
+          "whites": [
+            14,
+            16,
+            21,
+            55,
+            64
+          ],
+          "bonus": 12,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "14 16 21 55 64",
+          "bonus_marked": "12"
+        },
+        {
+          "strategy": "Adaptive (self-tuning)",
+          "whites": [
+            4,
+            21,
+            44,
+            57,
+            58
+          ],
+          "bonus": 23,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "04 21 44 57 58",
+          "bonus_marked": "23"
+        }
+      ]
+    },
+    {
+      "game": "megamillions",
+      "label": "Mega Millions",
+      "bonus_name": "Mega Ball",
+      "date": "2026-12-04",
+      "pretty": "Friday, December 4, 2026",
+      "whites": [
+        10,
+        17,
+        23,
+        33,
+        49
+      ],
+      "bonus": 13,
+      "lines": []
+    }
+  ],
+  "upcoming": [
+    {
+      "game": "powerball",
+      "label": "Powerball",
+      "bonus_name": "Powerball",
+      "date": "2026-12-09",
+      "pretty": "Wednesday, December 9, 2026",
+      "draw_time": "10:59 PM ET",
+      "cutoff": "10:00 PM ET",
+      "lines": [
+        {
+          "strategy": "Formula (frequency + due + hot)",
+          "whites": [
+            3,
+            21,
+            42,
+            44,
+            58
+          ],
+          "bonus": 23,
+          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
+        },
+        {
+          "strategy": "Balanced profile",
+          "whites": [
+            3,
+            18,
+            36,
+            57,
+            64
+          ],
+          "bonus": 14,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Overdue gaps",
+          "whites": [
+            10,
+            20,
+            30,
+            59,
+            63
+          ],
+          "bonus": 26,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Hot streak (fast decay)",
+          "whites": [
+            1,
+            3,
+            44,
+            51,
+            68
+          ],
+          "bonus": 19,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Pair affinity",
+          "whites": [
+            14,
+            18,
+            21,
+            51,
+            56
+          ],
+          "bonus": 14,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Adaptive (self-tuning)",
+          "whites": [
+            3,
+            21,
+            42,
+            44,
+            58
+          ],
+          "bonus": 23,
+          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0"
+        }
+      ],
+      "plan": {
+        "annuity": 126000000,
+        "cash": 53000000,
+        "annuity_label": "$126 million",
+        "cash_label": "$53 million",
+        "drawings": 1,
+        "lines_per_drawing": 2,
+        "known": true,
+        "price": 2,
+        "tonight": 4,
+        "total": 4,
+        "dates": [
+          "2026-12-09"
+        ],
+        "date_labels": [
+          "Wednesday, December 9, 2026"
+        ],
+        "play": [
+          {
+            "strategy": "Adaptive (self-tuning)",
+            "whites": [
+              3,
+              21,
+              42,
+              44,
+              58
+            ],
+            "bonus": 23,
+            "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0"
+          },
+          {
+            "strategy": "Formula (frequency + due + hot)",
+            "whites": [
+              3,
+              21,
+              42,
+              44,
+              58
+            ],
+            "bonus": 23,
+            "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
+          }
+        ],
+        "source": "powerball.com"
+      }
+    },
+    {
+      "game": "megamillions",
+      "label": "Mega Millions",
+      "bonus_name": "Mega Ball",
+      "date": "2026-12-08",
+      "pretty": "Tuesday, December 8, 2026",
+      "draw_time": "11:00 PM ET",
+      "cutoff": "10:00 PM ET",
+      "lines": [
+        {
+          "strategy": "Formula (frequency + due + hot)",
+          "whites": [
+            10,
+            30,
+            33,
+            48,
+            49
+          ],
+          "bonus": 12,
+          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
+        },
+        {
+          "strategy": "Balanced profile",
+          "whites": [
+            13,
+            30,
+            36,
+            49,
+            51
+          ],
+          "bonus": 12,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Overdue gaps",
+          "whites": [
+            1,
+            20,
+            39,
+            60,
+            69
+          ],
+          "bonus": 9,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Hot streak (fast decay)",
+          "whites": [
+            10,
+            31,
+            33,
+            48,
+            49
+          ],
+          "bonus": 21,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Pair affinity",
+          "whites": [
+            10,
+            34,
+            48,
+            49,
+            59
+          ],
+          "bonus": 12,
+          "weights": "fixed"
+        },
+        {
+          "strategy": "Adaptive (self-tuning)",
+          "whites": [
+            10,
+            20,
+            39,
+            49,
+            69
+          ],
+          "bonus": 12,
+          "weights": "w=0.25/0.50/0.25/h8;b=0.45/0.25/0.30/h20;adopted_w=1;adopted_b=0"
+        }
+      ],
+      "plan": {
+        "annuity": 781000000,
+        "cash": 328000000,
+        "annuity_label": "$781 million",
+        "cash_label": "$328 million",
+        "drawings": 3,
+        "lines_per_drawing": 3,
+        "known": true,
+        "price": 5,
+        "tonight": 15,
+        "total": 45,
+        "dates": [
+          "2026-12-08",
+          "2026-12-11",
+          "2026-12-15"
+        ],
+        "date_labels": [
+          "Tuesday, December 8, 2026",
+          "Friday, December 11, 2026",
+          "Tuesday, December 15, 2026"
+        ],
+        "play": [
+          {
+            "strategy": "Adaptive (self-tuning)",
+            "whites": [
+              10,
+              20,
+              39,
+              49,
+              69
+            ],
+            "bonus": 12,
+            "weights": "w=0.25/0.50/0.25/h8;b=0.45/0.25/0.30/h20;adopted_w=1;adopted_b=0"
+          },
+          {
+            "strategy": "Formula (frequency + due + hot)",
+            "whites": [
+              10,
+              30,
+              33,
+              48,
+              49
+            ],
+            "bonus": 12,
+            "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
+          },
+          {
+            "strategy": "Balanced profile",
+            "whites": [
+              13,
+              30,
+              36,
+              49,
+              51
+            ],
+            "bonus": 12,
+            "weights": "fixed"
+          }
+        ],
+        "source": "megamillions.com"
+      }
+    }
+  ],
+  "recent": [
+    {
+      "game": "powerball",
+      "label": "Powerball",
+      "bonus_name": "Powerball",
+      "rows": [
+        {
+          "date": "2026-12-07",
+          "short": "Dec 7, 2026",
+          "whites": [
+            3,
+            6,
+            19,
+            60,
+            69
+          ],
+          "bonus": 19,
+          "multiplier": 3,
+          "best": {
+            "strategies": [
+              "Balanced profile"
+            ],
+            "white_matches": 1,
+            "special_match": false,
+            "prize_tier": "none",
+            "base_prize": 0
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "short": "Dec 5, 2026",
+          "whites": [
+            3,
+            8,
+            36,
+            38,
+            44
+          ],
+          "bonus": 7,
+          "multiplier": 2,
+          "best": null
+        },
+        {
+          "date": "2026-12-02",
+          "short": "Dec 2, 2026",
+          "whites": [
+            1,
+            28,
+            34,
+            39,
+            44
+          ],
+          "bonus": 16,
+          "multiplier": 4,
+          "best": null
+        },
+        {
+          "date": "2026-11-30",
+          "short": "Nov 30, 2026",
+          "whites": [
+            1,
+            4,
+            32,
+            51,
+            68
+          ],
+          "bonus": 23,
+          "multiplier": 2,
+          "best": null
+        },
+        {
+          "date": "2026-11-28",
+          "short": "Nov 28, 2026",
+          "whites": [
+            1,
+            25,
+            38,
+            44,
+            67
+          ],
+          "bonus": 2,
+          "multiplier": 3,
+          "best": null
+        },
+        {
+          "date": "2026-11-25",
+          "short": "Nov 25, 2026",
+          "whites": [
+            23,
+            43,
+            57,
+            58,
+            68
+          ],
+          "bonus": 12,
+          "multiplier": 3,
+          "best": null
+        },
+        {
+          "date": "2026-11-23",
+          "short": "Nov 23, 2026",
+          "whites": [
+            7,
+            9,
+            27,
+            40,
+            58
+          ],
+          "bonus": 19,
+          "multiplier": 2,
+          "best": null
+        },
+        {
+          "date": "2026-11-21",
+          "short": "Nov 21, 2026",
+          "whites": [
+            5,
+            29,
+            33,
+            36,
+            45
+          ],
+          "bonus": 22,
+          "multiplier": 2,
+          "best": null
+        },
+        {
+          "date": "2026-11-18",
+          "short": "Nov 18, 2026",
+          "whites": [
+            18,
+            31,
+            43,
+            51,
+            62
+          ],
+          "bonus": 12,
+          "multiplier": 2,
+          "best": null
+        },
+        {
+          "date": "2026-11-16",
+          "short": "Nov 16, 2026",
+          "whites": [
+            17,
+            35,
+            48,
+            60,
+            69
+          ],
+          "bonus": 17,
+          "multiplier": 2,
+          "best": null
+        }
+      ]
+    },
+    {
+      "game": "megamillions",
+      "label": "Mega Millions",
+      "bonus_name": "Mega Ball",
+      "rows": [
+        {
+          "date": "2026-12-04",
+          "short": "Dec 4, 2026",
+          "whites": [
+            10,
+            17,
+            23,
+            33,
+            49
+          ],
+          "bonus": 13,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-12-01",
+          "short": "Dec 1, 2026",
+          "whites": [
+            11,
+            26,
+            29,
+            31,
+            52
+          ],
+          "bonus": 10,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-27",
+          "short": "Nov 27, 2026",
+          "whites": [
+            8,
+            16,
+            18,
+            33,
+            48
+          ],
+          "bonus": 19,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-24",
+          "short": "Nov 24, 2026",
+          "whites": [
+            38,
+            42,
+            44,
+            45,
+            62
+          ],
+          "bonus": 16,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-20",
+          "short": "Nov 20, 2026",
+          "whites": [
+            32,
+            35,
+            48,
+            58,
+            61
+          ],
+          "bonus": 21,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-17",
+          "short": "Nov 17, 2026",
+          "whites": [
+            3,
+            10,
+            19,
+            28,
+            33
+          ],
+          "bonus": 21,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-13",
+          "short": "Nov 13, 2026",
+          "whites": [
+            10,
+            22,
+            33,
+            49,
+            57
+          ],
+          "bonus": 18,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-10",
+          "short": "Nov 10, 2026",
+          "whites": [
+            2,
+            18,
+            25,
+            30,
+            65
+          ],
+          "bonus": 22,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-06",
+          "short": "Nov 6, 2026",
+          "whites": [
+            27,
+            34,
+            44,
+            53,
+            64
+          ],
+          "bonus": 1,
+          "multiplier": null,
+          "best": null
+        },
+        {
+          "date": "2026-11-03",
+          "short": "Nov 3, 2026",
+          "whites": [
+            4,
+            24,
+            31,
+            62,
+            70
+          ],
+          "bonus": 3,
+          "multiplier": null,
+          "best": null
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "draws": 2,
+      "avg_whites": 0,
+      "random_whites": 0.3623,
+      "z_whites": -0.9111,
+      "ci_whites": [
+        -0.7794,
+        0.7794
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.2828,
+      "ci_special": [
+        -0.2665,
+        0.2665
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 4,
+      "best": {
+        "date": "2026-10-17",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Formula (frequency + due + hot)"
+    },
+    {
+      "draws": 2,
+      "avg_whites": 0.5,
+      "random_whites": 0.3623,
+      "z_whites": 0.3462,
+      "ci_whites": [
+        -0.2794,
+        1.2794
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.2828,
+      "ci_special": [
+        -0.2665,
+        0.2665
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 4,
+      "best": {
+        "date": "2026-12-07",
+        "whites": 1,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Balanced profile"
+    },
+    {
+      "draws": 2,
+      "avg_whites": 0,
+      "random_whites": 0.3623,
+      "z_whites": -0.9111,
+      "ci_whites": [
+        -0.7794,
+        0.7794
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.2828,
+      "ci_special": [
+        -0.2665,
+        0.2665
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 4,
+      "best": {
+        "date": "2026-10-17",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Overdue gaps"
+    },
+    {
+      "draws": 2,
+      "avg_whites": 0,
+      "random_whites": 0.3623,
+      "z_whites": -0.9111,
+      "ci_whites": [
+        -0.7794,
+        0.7794
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.2828,
+      "ci_special": [
+        -0.2665,
+        0.2665
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 4,
+      "best": {
+        "date": "2026-10-17",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Hot streak (fast decay)"
+    },
+    {
+      "draws": 2,
+      "avg_whites": 0,
+      "random_whites": 0.3623,
+      "z_whites": -0.9111,
+      "ci_whites": [
+        -0.7794,
+        0.7794
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.2828,
+      "ci_special": [
+        -0.2665,
+        0.2665
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 4,
+      "best": {
+        "date": "2026-10-17",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Pair affinity"
+    },
+    {
+      "draws": 1,
+      "avg_whites": 0,
+      "random_whites": 0.3623,
+      "z_whites": -0.6442,
+      "ci_whites": [
+        -1.1023,
+        1.1023
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.2,
+      "ci_special": [
+        -0.3769,
+        0.3769
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 2,
+      "best": {
+        "date": "2026-12-07",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Adaptive (self-tuning)"
+    },
+    {
+      "draws": 1,
+      "avg_whites": 0,
+      "random_whites": 0.3571,
+      "z_whites": -0.639,
+      "ci_whites": [
+        -1.0955,
+        1.0955
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0417,
+      "z_special": -0.2085,
+      "ci_special": [
+        -0.3917,
+        0.3917
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 5,
+      "best": {
+        "date": "2026-10-20",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "megamillions",
+      "strategy": "Formula (frequency + due + hot)"
+    },
+    {
+      "draws": 1,
+      "avg_whites": 0,
+      "random_whites": 0.3571,
+      "z_whites": -0.639,
+      "ci_whites": [
+        -1.0955,
+        1.0955
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0417,
+      "z_special": -0.2085,
+      "ci_special": [
+        -0.3917,
+        0.3917
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 5,
+      "best": {
+        "date": "2026-10-20",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "megamillions",
+      "strategy": "Balanced profile"
+    },
+    {
+      "draws": 1,
+      "avg_whites": 1,
+      "random_whites": 0.3571,
+      "z_whites": 1.1501,
+      "ci_whites": [
+        -0.0955,
+        2.0955
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0417,
+      "z_special": -0.2085,
+      "ci_special": [
+        -0.3917,
+        0.3917
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 5,
+      "best": {
+        "date": "2026-10-20",
+        "whites": 1,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "megamillions",
+      "strategy": "Overdue gaps"
+    },
+    {
+      "draws": 1,
+      "avg_whites": 0,
+      "random_whites": 0.3571,
+      "z_whites": -0.639,
+      "ci_whites": [
+        -1.0955,
+        1.0955
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0417,
+      "z_special": -0.2085,
+      "ci_special": [
+        -0.3917,
+        0.3917
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 5,
+      "best": {
+        "date": "2026-10-20",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "megamillions",
+      "strategy": "Hot streak (fast decay)"
+    },
+    {
+      "draws": 1,
+      "avg_whites": 0,
+      "random_whites": 0.3571,
+      "z_whites": -0.639,
+      "ci_whites": [
+        -1.0955,
+        1.0955
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0417,
+      "z_special": -0.2085,
+      "ci_special": [
+        -0.3917,
+        0.3917
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 5,
+      "best": {
+        "date": "2026-10-20",
+        "whites": 0,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "megamillions",
+      "strategy": "Pair affinity"
+    }
+  ],
+  "max_abs_z": 1.1501,
+  "z_bar": 2.5,
+  "missed": [
+    {
+      "game": "powerball",
+      "date": "2026-12-07",
+      "winning_whites": [
+        3,
+        6,
+        19,
+        60,
+        69
+      ],
+      "winning_bonus": 19,
+      "closest": [
+        "Balanced profile"
+      ],
+      "closest_whites": 1,
+      "closest_special": 0,
+      "unpicked_whites": [
+        6,
+        19,
+        60,
+        69
+      ],
+      "special_unpicked": true,
+      "placements": [
+        {
+          "number": 3,
+          "bucket": "hot",
+          "half": "low",
+          "decade": "0s",
+          "z_freq": 1.5,
+          "z_due": -1.15,
+          "z_hot": 1.12,
+          "formula_rank": 11,
+          "pool": 69,
+          "picked_by_any": true
+        },
+        {
+          "number": 6,
+          "bucket": "overdue",
+          "half": "low",
+          "decade": "0s",
+          "z_freq": 0.22,
+          "z_due": 1.58,
+          "z_hot": -1.11,
+          "formula_rank": 26,
+          "pool": 69,
+          "picked_by_any": false
+        },
+        {
+          "number": 19,
+          "bucket": "mid-frequency",
+          "half": "low",
+          "decade": "10s",
+          "z_freq": -0.1,
+          "z_due": 0.61,
+          "z_hot": -0.42,
+          "formula_rank": 30,
+          "pool": 69,
+          "picked_by_any": false
+        },
+        {
+          "number": 60,
+          "bucket": "mid-frequency",
+          "half": "high",
+          "decade": "50s",
+          "z_freq": 0.22,
+          "z_due": -0.37,
+          "z_hot": -0.32,
+          "formula_rank": 35,
+          "pool": 69,
+          "picked_by_any": false
+        },
+        {
+          "number": 69,
+          "bucket": "cold",
+          "half": "high",
+          "decade": "60s",
+          "z_freq": -1.06,
+          "z_due": -0.37,
+          "z_hot": -0.32,
+          "formula_rank": 61,
+          "pool": 69,
+          "picked_by_any": false
+        }
+      ],
+      "special": {
+        "number": 19,
+        "picked_by_any": false
+      }
+    },
+    {
+      "game": "megamillions",
+      "date": "2026-10-20",
+      "winning_whites": [
+        13,
+        28,
+        33,
+        35,
+        48
+      ],
+      "winning_bonus": 3,
+      "closest": [
+        "Overdue gaps"
+      ],
+      "closest_whites": 1,
+      "closest_special": 0,
+      "unpicked_whites": [
+        13,
+        33,
+        35,
+        48
+      ],
+      "special_unpicked": true,
+      "placements": [
+        {
+          "number": 13,
+          "bucket": "frequent",
+          "half": "low",
+          "decade": "10s",
+          "z_freq": 1.04,
+          "z_due": -0.42,
+          "z_hot": 0.14,
+          "formula_rank": 19,
+          "pool": 70,
+          "picked_by_any": false
+        },
+        {
+          "number": 28,
+          "bucket": "overdue",
+          "half": "low",
+          "decade": "20s",
+          "z_freq": -2.59,
+          "z_due": 4.23,
+          "z_hot": -2.1,
+          "formula_rank": 62,
+          "pool": 70,
+          "picked_by_any": true
+        },
+        {
+          "number": 33,
+          "bucket": "cold",
+          "half": "low",
+          "decade": "30s",
+          "z_freq": -0.98,
+          "z_due": -0.15,
+          "z_hot": -0.83,
+          "formula_rank": 61,
+          "pool": 70,
+          "picked_by_any": false
+        },
+        {
+          "number": 35,
+          "bucket": "overdue",
+          "half": "low",
+          "decade": "30s",
+          "z_freq": -0.98,
+          "z_due": 1.58,
+          "z_hot": -1.14,
+          "formula_rank": 49,
+          "pool": 70,
+          "picked_by_any": false
+        },
+        {
+          "number": 48,
+          "bucket": "hot",
+          "half": "high",
+          "decade": "40s",
+          "z_freq": 1.04,
+          "z_due": 0.31,
+          "z_hot": 1.24,
+          "formula_rank": 7,
+          "pool": 70,
+          "picked_by_any": false
+        }
+      ],
+      "special": {
+        "number": 3,
+        "picked_by_any": false
+      }
+    }
+  ],
+  "tuner": {
+    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.3, needs 2.5); winners ranked in top 50.9% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 52.5% on average; random = 50%",
+    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.0% vs 51.6% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.9, needs 2.5); winners ranked in top 49.1% on average; random = 50%"
+  },
+  "site_url": "https://mmukidi.github.io/goldie-lottery/"
+}

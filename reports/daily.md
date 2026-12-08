@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Monday, December 7, 2026, 7:54 PM ET
+Last updated: Tuesday, December 8, 2026, 5:43 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -12,47 +12,70 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 ### Next draw
 
-Monday, December 7, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
+Wednesday, December 9, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$110 million**. Cash value about $46.3 million.
+Advertised jackpot **$126 million**. Cash value about $53 million.
 
 **Play 2 lines on the next drawing.** Tonight is $4. The full cap, if you follow every date below, is $4.
 
-Dates in this cap: Monday, December 7, 2026.
+Dates in this cap: Wednesday, December 9, 2026.
 
 The ladder uses the advertised annuity jackpot, which is the number in the headlines. The cash value is what a lump-sum prize is closer to, and it is lower. Under $100 million: 1 line on the next drawing. $100 million up to $200 million: 2 lines on that drawing. $200 million up to $500 million: 2 lines on each of the next 2 drawings. $500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots.
 
 Lines inside the cap:
 
-**Adaptive (self-tuning)** — 04 21 44 57 58 + 23
+**Adaptive (self-tuning)** — 03 21 42 44 58 + 23
 
-**Formula (frequency + due + hot)** — 04 21 44 57 58 + 23
+**Formula (frequency + due + hot)** — 03 21 42 44 58 + 23
 
 Every saved line for this draw:
 
-- Formula (frequency + due + hot): 04 21 44 57 58 + 23
+- Formula (frequency + due + hot): 03 21 42 44 58 + 23
 - Balanced profile: 03 18 36 57 64 + 14
 - Overdue gaps: 10 20 30 59 63 + 26
-- Hot streak (fast decay): 01 34 44 51 68 + 23
-- Pair affinity: 14 16 21 55 64 + 12
-- Adaptive (self-tuning): 04 21 44 57 58 + 23
+- Hot streak (fast decay): 01 03 44 51 68 + 19
+- Pair affinity: 14 18 21 51 56 + 14
+- Adaptive (self-tuning): 03 21 42 44 58 + 23
 
 ### Latest winning draw
 
-Saturday, December 5, 2026: **03 08 36 38 44** + Powerball **07**
+Monday, December 7, 2026: **03 06 19 60 69** + Powerball **19**
 
-Power Play **2×** was drawn. Prizes below use the base amount only; this multiplier is not applied.
+Power Play **3×** was drawn. Prizes below use the base amount only; this multiplier is not applied.
 
 ### How our picks did
 
-Winning Saturday, December 5, 2026: 03 08 36 38 44 + Powerball 07
+Winning Monday, December 7, 2026: 03 06 19 60 69 + Powerball 19
 
-No lines were logged before this draw.
+**Formula (frequency + due + hot)** — 0 white(s), special miss, $0 (none)
+
+04 21 44 57 58 + 23
+
+**Balanced profile** — 1 white(s), special miss, $0 (none)
+
+**03** 18 36 57 64 + 14
+
+**Overdue gaps** — 0 white(s), special miss, $0 (none)
+
+10 20 30 59 63 + 26
+
+**Hot streak (fast decay)** — 0 white(s), special miss, $0 (none)
+
+01 34 44 51 68 + 23
+
+**Pair affinity** — 0 white(s), special miss, $0 (none)
+
+14 16 21 55 64 + 12
+
+**Adaptive (self-tuning)** — 0 white(s), special miss, $0 (none)
+
+04 21 44 57 58 + 23
 
 ### Recent history
 
 Last 10 draws. Best line is the logged strategy with the most white matches; a special-ball hit breaks a tie.
 
+- **Dec 7, 2026** — 03 06 19 60 69 + 19, 3×. Best: Balanced profile, 1 white(s), special miss, $0 (none).
 - **Dec 5, 2026** — 03 08 36 38 44 + 07, 2×. No logged lines.
 - **Dec 2, 2026** — 01 28 34 39 44 + 16, 4×. No logged lines.
 - **Nov 30, 2026** — 01 04 32 51 68 + 23, 2×. No logged lines.
@@ -62,34 +85,34 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 - **Nov 21, 2026** — 05 29 33 36 45 + 22, 2×. No logged lines.
 - **Nov 18, 2026** — 18 31 43 51 62 + 12, 2×. No logged lines.
 - **Nov 16, 2026** — 17 35 48 60 69 + 17, 2×. No logged lines.
-- **Nov 14, 2026** — 09 44 49 51 68 + 04, 2×. No logged lines.
 
 ### Scorecard vs random
 
-- **Formula (frequency + due + hot)** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 3.9% (z -0.20); $0 vs $2 cost over 1 draw(s).
-- **Balanced profile** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 3.9% (z -0.20); $0 vs $2 cost over 1 draw(s).
-- **Overdue gaps** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 3.9% (z -0.20); $0 vs $2 cost over 1 draw(s).
-- **Hot streak (fast decay)** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 3.9% (z -0.20); $0 vs $2 cost over 1 draw(s).
-- **Pair affinity** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 3.9% (z -0.20); $0 vs $2 cost over 1 draw(s).
+- **Formula (frequency + due + hot)** — whites 0.00 vs 0.36 random (z -0.91); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+- **Balanced profile** — whites 0.50 vs 0.36 random (z +0.35); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+- **Overdue gaps** — whites 0.00 vs 0.36 random (z -0.91); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+- **Hot streak (fast decay)** — whites 0.00 vs 0.36 random (z -0.91); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+- **Pair affinity** — whites 0.00 vs 0.36 random (z -0.91); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+- **Adaptive (self-tuning)** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 3.9% (z -0.20); $0 vs $2 cost over 1 draw(s).
 
 ### What we missed
 
-Winning numbers on 2026-10-17: 12 13 24 32 35 + Powerball 11.
-Closest logged line(s) at 0 white(s), special miss: Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity.
-Winning whites no strategy picked: **12 13 24 32 35**.
-No logged line had Powerball 11.
+Winning numbers on 2026-12-07: 03 06 19 60 69 + Powerball 19.
+Closest logged line(s) at 1 white(s), special miss: Balanced profile.
+Winning whites no strategy picked: **06 19 60 69**.
+No logged line had Powerball 19.
 
-- **12** — overdue, low half, 10s, formula rank #62, not picked.
-- **13** — cold, low half, 10s, formula rank #63, not picked.
-- **24** — mid-frequency, low half, 20s, formula rank #44, not picked.
-- **32** — mid-frequency, low half, 30s, formula rank #52, not picked.
-- **35** — overdue, high half, 30s, formula rank #58, not picked.
+- **03** — hot, low half, 0s, formula rank #11, picked.
+- **06** — overdue, low half, 0s, formula rank #26, not picked.
+- **19** — mid-frequency, low half, 10s, formula rank #30, not picked.
+- **60** — mid-frequency, high half, 50s, formula rank #35, not picked.
+- **69** — cold, high half, 60s, formula rank #61, not picked.
 
 ### What to try next time
 
 Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward replay beats the default by z >= 2.5. Logged hits are not an extra training set.
 
-white balls: no setting beat the default by a reliable margin (best looked like z=2.0, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=2.0, needs 2.5); winners ranked in top 52.7% on average; random = 50%
+white balls: no setting beat the default by a reliable margin (best looked like z=2.3, needs 2.5); winners ranked in top 50.9% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 52.5% on average; random = 50%
 
 Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.
 

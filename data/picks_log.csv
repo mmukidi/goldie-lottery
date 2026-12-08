@@ -21,3 +21,9 @@ megamillions,2026-12-08,Overdue gaps,1 20 39 60 69,9,2026-12-06T19:40:01,1,fixed
 megamillions,2026-12-08,Hot streak (fast decay),10 31 33 48 49,21,2026-12-06T19:40:01,1,fixed
 megamillions,2026-12-08,Pair affinity,10 34 48 49 59,12,2026-12-06T19:40:01,1,fixed
 megamillions,2026-12-08,Adaptive (self-tuning),10 20 39 49 69,12,2026-12-06T19:40:01,1,w=0.25/0.50/0.25/h8;b=0.45/0.25/0.30/h20;adopted_w=1;adopted_b=0
+powerball,2026-12-09,Formula (frequency + due + hot),3 21 42 44 58,23,2026-12-08T17:43:04,1,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20
+powerball,2026-12-09,Balanced profile,3 18 36 57 64,14,2026-12-08T17:43:04,1,fixed
+powerball,2026-12-09,Overdue gaps,10 20 30 59 63,26,2026-12-08T17:43:04,1,fixed
+powerball,2026-12-09,Hot streak (fast decay),1 3 44 51 68,19,2026-12-08T17:43:04,1,fixed
+powerball,2026-12-09,Pair affinity,14 18 21 51 56,14,2026-12-08T17:43:04,1,fixed
+powerball,2026-12-09,Adaptive (self-tuning),3 21 42 44 58,23,2026-12-08T17:43:04,1,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0
