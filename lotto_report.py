@@ -9,6 +9,7 @@ import json
 import os
 
 import lotto_data
+import lotto_heat
 import lotto_score
 from lotto_data import GAMES, load_details
 from lotto_score import read_picks, score_line
@@ -215,7 +216,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
     picks = read_picks(lotto_score.picks_path(data_dir))
     import lotto_predictor as predictor
     start = predictor.default_start(clock)
-    latest, results, upcoming, recent = [], [], [], []
+    latest, results, upcoming, recent, heat = [], [], [], [], []
     for game, cfg in GAMES.items():
         details = load_details(game, data_dir)
         if details:
@@ -252,8 +253,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
                 "weights": row.get("weights") or "",
             } for row in logged],
         })
-        rows = []
-        for draw in details[:10]:
+        def _pack(draw):
             scored = _lines_for(picks, game, draw["date"], draw["whites"], draw["bonus"])
             best = _best_logged([{
                 "strategy": line["strategy"],
@@ -262,13 +262,38 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
                 "prize_tier": line["prize_tier"],
                 "base_prize": line["base_prize"],
             } for line in scored])
-            rows.append({
-                "date": draw["date"].isoformat(), "short": _short_date(draw["date"]),
+            return {
+                "date": draw["date"].isoformat(),
+                "short": _short_date(draw["date"]),
+                "pretty": _pretty_date(draw["date"]),
                 "whites": draw["whites"], "bonus": draw["bonus"],
                 "multiplier": draw["multiplier"],
                 "best": best,
-            })
-        recent.append({"game": game, "label": cfg["label"], "bonus_name": cfg["bonus_name"], "rows": rows})
+                "lines": scored,
+                "logged": bool(scored),
+            }
+
+        rows = [_pack(draw) for draw in details[:10]]
+        logged_dates = [dt.date.fromisoformat(row["target_date"]) for row in picks if row["game"] == game]
+        first_logged = min(logged_dates) if logged_dates else None
+        if first_logged:
+            pool = [draw for draw in details if draw["date"] >= first_logged][:60]
+        else:
+            pool = details[:12]
+        compare = [_pack(draw) for draw in pool]
+        recent.append({
+            "game": game, "label": cfg["label"], "bonus_name": cfg["bonus_name"],
+            "rows": rows, "compare": compare,
+            "logging_started": first_logged.isoformat() if first_logged else None,
+        })
+        as_of = clock.date()
+        heat.append({
+            "game": game, "label": cfg["label"], "bonus_name": cfg["bonus_name"],
+            "whites": lotto_heat.number_heat(
+                [(draw["date"], draw["whites"]) for draw in details], cfg["whites"], 5, as_of),
+            "bonus": lotto_heat.number_heat(
+                [(draw["date"], [draw["bonus"]]) for draw in details], cfg["bonus"], 1, as_of),
+        })
     jackpots = jackpots or {}
     for block in upcoming:
         pot = jackpots.get(block["game"]) or {}
@@ -307,6 +332,8 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         "results": results,
         "upcoming": upcoming,
         "recent": recent,
+        "heat": heat,
+        "freshness": scorecard.get("data") or [],
         "summary": summary,
         "max_abs_z": scorecard.get("max_abs_z"),
         "z_bar": scorecard.get("z_bar", lotto_score.Z_BAR),
@@ -325,6 +352,32 @@ def _clock_display(clock):
 
 def _index(rows):
     return {row["game"]: row for row in rows}
+
+
+def _heat_md(game, payload):
+    block = next((row for row in payload.get("heat") or [] if row.get("game") == game), None)
+    if not block:
+        return []
+    whites = block["whites"]
+    reds = [f"{row['number']:02d}" for row in whites["numbers"] if row["tier"] == "red_hot"]
+    shown = ", ".join(reds[:18])
+    extra = f" and {len(reds) - 18} more" if len(reds) > 18 else ""
+    lines = [
+        "### 1-year number notes",
+        "",
+        (
+            f"{whites['draws']} winning draw(s) from {whites['start']} through {whites['end']}. "
+            f"A typical white ball shows up about {whites['expected']:.1f} time(s). "
+            f"{whites['rules_text']} {lotto_heat.HEAT_NOTE}"
+        ),
+        "",
+    ]
+    if reds:
+        lines.append(f"Red hot white balls: {shown}{extra}.")
+    else:
+        lines.append("No white ball reached the red-hot bar in this window.")
+    lines.append("")
+    return lines
 
 
 def _game_md(game, payload):
@@ -445,6 +498,7 @@ def _game_md(game, payload):
                 f"(z {row['z_special']:+.2f}); {_money(row['prize_dollars'])} vs {_money(row['cost_dollars'])} cost "
                 f"over {row['draws']} draw(s).")
     lines.append("")
+    lines.extend(_heat_md(game, payload))
     lines.extend(["### What we missed", ""])
     missed = [block for block in payload["missed"] if block["game"] == game]
     if not missed:
@@ -491,8 +545,9 @@ def render_daily_md(payload):
         "",
         f"[Website]({payload['site_url']}) · [Full scorecard](scorecard.md)",
         "",
-        "Powerball and Mega Millions are separate sections. On the website they are separate tabs. "
-        "Each one opens with the next draw and a spending cap based on the advertised jackpot.",
+        "Powerball and Mega Millions are separate sections. The website opens with both games together, "
+        "then a tab for each: past draws beside the logged lines, and a one-year hot and cold tally. "
+        "Each section here opens with the next draw and a spending cap based on the advertised jackpot.",
         "",
         payload["honesty"],
         "",

@@ -514,39 +514,116 @@ def jackpot_path(data_dir):
     return os.path.join(data_dir, "jackpots.json")
 
 
+# powerball.com often answers with brotli even when the client asked for gzip.
+# The next-drawing fragment is the same card the homepage fills in by script.
+POWERBALL_HOME_URL = "https://www.powerball.com/"
+POWERBALL_NEXT_URL = "https://www.powerball.com/v1/gameapi/next-drawing?gamecode=powerball&language=en"
+POWERBALL_JACKPOT_URLS = (POWERBALL_HOME_URL, POWERBALL_NEXT_URL)
+MEGA_JACKPOT_URL = "https://www.megamillions.com/cmspages/utilservice.asmx/GetLatestDrawData"
+_HTTP_HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "gzip",
+}
+
+
 def _money_phrase(text):
+    """Dollars from '$20 Million', '$8.4M', '$1.2 billion', or '$20,000,000'."""
     import re
-    match = re.search(r"\$([0-9]+(?:\.[0-9]+)?)\s*(Million|Billion)", text or "", re.I)
-    if not match:
+    if not text:
         return None
-    value = float(match.group(1))
-    scale = 1_000_000_000 if match.group(2).lower().startswith("b") else 1_000_000
-    return int(round(value * scale))
+    match = re.search(r"\$\s*([0-9]+(?:\.[0-9]+)?)\s*(billion|million|b|m)\b", text, re.I)
+    if match:
+        value = float(match.group(1))
+        scale = 1_000_000_000 if match.group(2).lower().startswith("b") else 1_000_000
+        return int(round(value * scale))
+    match = re.search(r"\$\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{6,})", text)
+    if match:
+        return int(match.group(1).replace(",", ""))
+    return None
+
+
+def _labeled_amount(page, label):
+    """First dollar amount that follows `label`, tags stripped, before the next heading."""
+    import re
+    for match in re.finditer(re.escape(label), page or "", re.I):
+        window = page[match.end():match.end() + 900]
+        window = re.split(
+            r"Estimated Jackpot|Cash Value|Winning Numbers|Winners|Next Drawing",
+            window, maxsplit=1, flags=re.I)[0]
+        window = re.sub(r"<[^>]+>", " ", window)
+        amount = _money_phrase(window)
+        if amount:
+            return amount
+    return None
 
 
 def parse_powerball_jackpot(page):
-    """Advertised annuity and cash value from the Powerball homepage."""
+    """Advertised annuity and cash value from a Powerball homepage or next-drawing card."""
     import re
-    estimated = re.search(r"Estimated Jackpot.*?game-jackpot-number[^>]*>\s*([^<]+)", page, re.I | re.S)
-    cash = re.search(r"Cash Value.*?game-jackpot-number[^>]*>\s*([^<]+)", page, re.I | re.S)
-    if not estimated:
-        raise ValueError("powerball page has no estimated jackpot")
-    annuity = _money_phrase(estimated.group(1))
+    card = page or ""
+    scoped = re.search(r'id=["\']next-drawing["\'](.*)$', card, re.I | re.S)
+    if scoped:
+        card = scoped.group(1)
+        end = re.search(r'id=["\']winners["\']', card, re.I)
+        if end:
+            card = card[:end.start()]
+    annuity = _labeled_amount(card, "Estimated Jackpot")
+    if annuity is None and card is not page:
+        annuity = _labeled_amount(page, "Estimated Jackpot")
     if not annuity:
-        raise ValueError("could not read the powerball jackpot")
-    return {"annuity": annuity, "cash": _money_phrase(cash.group(1)) if cash else None, "source": "powerball.com"}
+        raise ValueError("powerball page has no estimated jackpot")
+    cash = _labeled_amount(card, "Cash Value")
+    if cash is None and card is not page:
+        cash = _labeled_amount(page, "Cash Value")
+    return {"annuity": annuity, "cash": cash, "source": "powerball.com"}
+
+
+def powerball_jackpot_from_pages(pages):
+    """Use the first Powerball document that contains an estimated jackpot."""
+    last = None
+    for page in pages:
+        try:
+            return parse_powerball_jackpot(page)
+        except ValueError as exc:
+            last = exc
+    if last:
+        raise last
+    raise ValueError("powerball page has no estimated jackpot")
+
+
+def _jackpot_field(jackpot, *names):
+    for name in names:
+        if name in jackpot and jackpot[name] not in (None, ""):
+            return jackpot[name]
+    folded = {str(key).lower(): value for key, value in jackpot.items()}
+    for name in names:
+        value = folded.get(name.lower())
+        if value not in (None, ""):
+            return value
+    return None
 
 
 def parse_megamillions_jackpot(payload):
     """Next advertised annuity and cash value from the Mega Millions draw service."""
-    text = payload
-    if "<" in payload[:80]:
-        start, end = payload.find("{"), payload.rfind("}")
-        text = payload[start:end + 1]
-    data = json.loads(text)
-    jackpot = data.get("Jackpot") or {}
-    annuity = jackpot.get("NextPrizePool")
-    cash = jackpot.get("NextCashValue")
+    text = payload or ""
+    if "<" in text[:80]:
+        start, end = text.find("{"), text.rfind("}")
+        if start < 0 or end < start:
+            raise ValueError("megamillions feed has no next prize pool")
+        text = text[start:end + 1]
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("megamillions feed has no next prize pool") from exc
+    if not isinstance(data, dict):
+        raise ValueError("megamillions feed has no next prize pool")
+    jackpot = data.get("Jackpot") or data.get("jackpot") or {}
+    if not isinstance(jackpot, dict):
+        raise ValueError("megamillions feed has no next prize pool")
+    annuity = _jackpot_field(jackpot, "NextPrizePool")
+    cash = _jackpot_field(jackpot, "NextCashValue")
     if not annuity:
         raise ValueError("megamillions feed has no next prize pool")
     return {
@@ -567,15 +644,90 @@ def load_jackpots(data_dir):
     return data
 
 
-def _http_text(url):
+def _decompress_brotli(raw):
+    try:
+        import brotli
+    except ImportError as exc:
+        raise ValueError("brotli-compressed response could not be decoded") from exc
+    try:
+        return brotli.decompress(raw)
+    except Exception as exc:
+        raise ValueError("brotli-compressed response could not be decoded") from exc
+
+
+def _decode_http_body(raw, encoding):
+    """Turn a response body into text. Gzip is stdlib. Brotli needs the brotli package."""
     import gzip
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    encoding = (encoding or "").lower().strip()
+    if "gzip" in encoding or raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except Exception as exc:
+            raise ValueError("gzip response could not be decoded") from exc
+    elif encoding == "br" or encoding.startswith("br"):
+        raw = _decompress_brotli(raw)
+    text = raw.decode("utf-8", "replace")
+    if text.count("\ufffd") > 40 and "<" not in text[:800] and "{" not in text[:800]:
+        raise ValueError("response was not readable text")
+    return text
+
+
+def _http_text_once(url):
+    headers = dict(_HTTP_HEADERS)
+    if "gameapi" in url:
+        headers["X-Requested-With"] = "XMLHttpRequest"
+        headers["Referer"] = POWERBALL_HOME_URL
+        headers["Accept"] = "text/html, */*"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read()
-        encoding = (resp.headers.get("Content-Encoding") or "").lower()
-    if encoding == "gzip" or raw[:2] == b"\x1f\x8b":
-        raw = gzip.decompress(raw)
-    return raw.decode("utf-8", "replace")
+        encoding = resp.headers.get("Content-Encoding") or ""
+    return _decode_http_body(raw, encoding)
+
+
+def _http_text(url, attempts=4):
+    """GET url as text. Retry when the CDN sends a body we cannot decode yet."""
+    last = None
+    for _ in range(attempts):
+        try:
+            return _http_text_once(url)
+        except ValueError as exc:
+            last = exc
+    raise last
+
+
+def fetch_powerball_jackpot(get_text=None):
+    """Live Powerball annuity and cash. The homepage is tried first, then the next-drawing card."""
+    get_text = get_text or _http_text
+    errors = []
+    for url in POWERBALL_JACKPOT_URLS:
+        try:
+            page = get_text(url)
+        except Exception as exc:
+            errors.append(f"{type(exc).__name__}: {exc}")
+            continue
+        try:
+            return parse_powerball_jackpot(page)
+        except ValueError as exc:
+            errors.append(str(exc))
+    if any("no estimated jackpot" in item for item in errors):
+        raise ValueError("powerball page has no estimated jackpot")
+    detail = "; ".join(errors) if errors else "no response"
+    raise ValueError(f"powerball jackpot could not be loaded: {detail}")
+
+
+def fetch_megamillions_jackpot(get_text=None):
+    """Live Mega Millions next annuity and cash. A decode failure is retried; a bad payload is not."""
+    get_text = get_text or _http_text
+    last = None
+    for _ in range(3):
+        try:
+            body = get_text(MEGA_JACKPOT_URL)
+        except Exception as exc:
+            last = exc
+            continue
+        return parse_megamillions_jackpot(body)
+    raise last
 
 
 def refresh_jackpots(data_dir, fetch=None):
@@ -588,14 +740,23 @@ def refresh_jackpots(data_dir, fetch=None):
         if fetch:
             return fetch(game)
         if game == "powerball":
-            return _http_text("https://www.powerball.com/")
-        return _http_text("https://www.megamillions.com/cmspages/utilservice.asmx/GetLatestDrawData")
+            return None
+        return _http_text(MEGA_JACKPOT_URL)
 
-    for game, parser in (("powerball", parse_powerball_jackpot), ("megamillions", parse_megamillions_jackpot)):
-        try:
-            games[game] = parser(grab(game))
-        except Exception as exc:
-            errors.append(f"{game}: {type(exc).__name__}: {exc}")
+    try:
+        if fetch:
+            games["powerball"] = parse_powerball_jackpot(grab("powerball"))
+        else:
+            games["powerball"] = fetch_powerball_jackpot()
+    except Exception as exc:
+        errors.append(f"powerball: {type(exc).__name__}: {exc}")
+    try:
+        if fetch:
+            games["megamillions"] = parse_megamillions_jackpot(grab("megamillions"))
+        else:
+            games["megamillions"] = fetch_megamillions_jackpot()
+    except Exception as exc:
+        errors.append(f"megamillions: {type(exc).__name__}: {exc}")
     payload = {"games": games, "errors": errors}
     os.makedirs(data_dir, exist_ok=True)
     with open(jackpot_path(data_dir), "w", encoding="utf-8") as fh:

@@ -1,10 +1,10 @@
 # Daily report
 
-Last updated: Thursday, December 10, 2026, 11:31 PM ET
+Last updated: Friday, December 11, 2026, 12:00 AM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
-Powerball and Mega Millions are separate sections. On the website they are separate tabs. Each one opens with the next draw and a spending cap based on the advertised jackpot.
+Powerball and Mega Millions are separate sections. The website opens with both games together, then a tab for each: past draws beside the logged lines, and a one-year hot and cold tally. Each section here opens with the next draw and a spending cap based on the advertised jackpot.
 
 Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.
 
@@ -14,9 +14,9 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 Saturday, December 12, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$126 million**. Cash value about $53 million.
+Advertised jackpot **$20 million**. Cash value about $8.4 million.
 
-**Play 2 lines on the next drawing.** Tonight is $4. The full cap, if you follow every date below, is $4.
+**Play 1 line on the next drawing.** Tonight is $2. The full cap, if you follow every date below, is $2.
 
 Dates in this cap: Saturday, December 12, 2026.
 
@@ -27,8 +27,6 @@ Lines saved for the same draw do not share a white ball, and each line uses a di
 Lines inside the cap:
 
 **Adaptive (self-tuning)** — 03 18 44 57 58 + 23
-
-**Formula (frequency + due + hot)** — 04 21 42 51 56 + 14
 
 Every saved line for this draw:
 
@@ -96,6 +94,12 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 - **Hot streak (fast decay)** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
 - **Pair affinity** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
 - **Adaptive (self-tuning)** — whites 0.00 vs 0.36 random (z -0.91); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+
+### 1-year number notes
+
+156 winning draw(s) from 2025-12-11 through 2026-12-11. A typical white ball shows up about 11.3 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
+
+Red hot white balls: 03, 18, 58, 64.
 
 ### What we missed
 
@@ -202,6 +206,12 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 - **Hot streak (fast decay)** — whites 0.00 vs 0.36 random (z -0.90); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
 - **Pair affinity** — whites 0.00 vs 0.36 random (z -0.90); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
 - **Adaptive (self-tuning)** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 4.2% (z -0.21); $0 vs $5 cost over 1 draw(s).
+
+### 1-year number notes
+
+104 winning draw(s) from 2025-12-11 through 2026-12-11. A typical white ball shows up about 7.4 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
+
+Red hot white balls: 30, 49.
 
 ### What we missed
 

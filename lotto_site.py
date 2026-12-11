@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Static site for the daily report. Plain HTML and CSS, no network assets, no analytics.
+"""Static site for the daily report. HTML and CSS, one small inline script, no analytics.
 
     python lotto_site.py              # read reports/ and write site/
     python lotto_site.py --out /tmp/site
+
+The script only marks a next-draw card stale once that draw's clock time has passed.
+It does not load anything from the network.
 """
 import argparse
 import html
@@ -10,6 +13,7 @@ import json
 import os
 import sys
 
+import lotto_heat
 import lotto_report
 from lotto_data import GAMES
 
@@ -19,20 +23,31 @@ CSS = """
 :root {
   --ink: #1c1917;
   --muted: #57534e;
-  --paper: #f6f1e8;
+  --paper: #f3efe6;
   --card: #fffdf8;
   --line: #e6dccf;
-  --green: #0c7a43;
-  --pb: #c81e1e;
-  --mb: #e0a106;
-  --navy: #1e293b;
+  --green: #047857;
+  --pb: #d0121a;
+  --pb-deep: #7f1d1d;
+  --mb: #e6a700;
+  --mb-deep: #92400e;
+  --navy: #141b2d;
+  --redhot: #e11d2e;
+  --hot: #ea580c;
+  --warm: #ca8a04;
+  --cold: #64748b;
+  --cold-bg: #e7eef6;
+  --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
-  font: 17px/1.45 "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 420px at 10% -10%, rgba(208, 18, 26, 0.08), transparent 50%),
+    radial-gradient(900px 380px at 110% 0%, rgba(230, 167, 0, 0.16), transparent 46%),
+    var(--paper);
+  font: 16.5px/1.45 "Segoe UI", system-ui, sans-serif;
 }
 a { color: #9a3412; }
 header.top {
@@ -41,72 +56,196 @@ header.top {
   padding: 22px 16px 18px;
 }
 header.top a { color: #fde68a; }
-header.top h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 6px; }
-.stamp { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
-.wrap { max-width: 42rem; margin: 0 auto; padding: 12px 16px 56px; }
-.honesty, section {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 14px 14px 8px;
+header.top h1 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.03em; }
+header.top h1 a { color: white; text-decoration: none; }
+.stamp { margin: 0; color: #e2e8f0; font-size: 0.92rem; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 8px 16px 64px; }
+.honesty {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: 14px;
+  padding: 12px 14px;
   margin: 14px 0;
 }
-.honesty { background: #fff7ed; border-color: #fdba74; }
-h2 { font-size: 1.2rem; margin: 2px 0 10px; }
-h3 { font-size: 1.05rem; margin: 12px 0 4px; }
+h2 { font-size: 1.25rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+h3 { font-size: 1rem; margin: 0 0 4px; }
 p { margin: 0 0 10px; }
-.meta, .note { color: var(--muted); font-size: 0.95rem; }
+.meta, .note { color: var(--muted); font-size: 0.92rem; }
+.kicker { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.tabs > input, .switch > input, .heat > input { position: absolute; opacity: 0; pointer-events: none; }
+.tabbar, .subtabs, .sortbar { display: flex; gap: 8px; }
+.tabbar { position: sticky; top: 0; z-index: 4; background: rgba(243, 239, 230, 0.94); padding: 10px 0 8px; backdrop-filter: blur(8px); }
+.tabbar label, .subtabs label, .sortbar label {
+  flex: 1;
+  text-align: center;
+  padding: 11px 8px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: white;
+  font-weight: 750;
+  cursor: pointer;
+}
+.subtabs, .sortbar { margin: 0 0 12px; }
+.subtabs label, .sortbar label { flex: 0 1 auto; padding: 8px 12px; font-size: 0.92rem; }
+#tab-both:checked ~ .tabbar label[for="tab-both"] { background: var(--navy); color: white; border-color: var(--navy); }
+#tab-pb:checked ~ .tabbar label[for="tab-pb"] { background: var(--pb); color: white; border-color: var(--pb); }
+#tab-mm:checked ~ .tabbar label[for="tab-mm"] { background: var(--mb); color: #1c1917; border-color: var(--mb-deep); }
+.panels > .game { display: none; }
+#tab-both:checked ~ .panels .game-both,
+#tab-pb:checked ~ .panels .game-powerball,
+#tab-mm:checked ~ .panels .game-megamillions { display: block; }
+.overview { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.plan, .card, .draw, section.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.plan { padding: 16px 16px 8px; border-top: 6px solid var(--navy); }
+.plan.pb { border-top-color: var(--pb); }
+.plan.mm { border-top-color: var(--mb); }
+.plan .pot { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.04em; margin: 0; line-height: 1.05; }
+.plan.pb .pot { color: var(--pb); }
+.plan.mm .pot { color: var(--mb-deep); }
+.plan .cash { color: var(--muted); margin: 4px 0 8px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.pill { display: inline-block; background: #f5f5f4; border-radius: 999px; padding: 4px 10px; font-size: 0.86rem; font-weight: 650; }
+.soon { background: #ecfdf5; color: #065f46; }
+.warn { background: #fff7ed; border: 1px solid #fdba74; border-radius: 12px; padding: 8px 10px; }
+.when-past { display: none; }
+.plan.stale .when-upcoming { display: none; }
+.plan.stale .when-past { display: block; }
+.plan.stale { background: #fff7ed; }
 .balls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; }
 .ball {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.35rem;
-  height: 2.35rem;
-  padding: 0 0.15rem;
+  min-width: 2.45rem;
+  height: 2.45rem;
+  padding: 0 0.2rem;
   border-radius: 999px;
-  background: #fff;
+  background: white;
   border: 2px solid #d6d3d1;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
-.ball.powerball { background: var(--pb); border-color: #8f1212; color: white; }
-.ball.megaball { background: var(--mb); border-color: #a16207; color: #1c1917; }
-.ball.hit { background: var(--green); border-color: #085c32; color: white; }
+.ball.powerball { background: var(--pb); border-color: var(--pb-deep); color: white; }
+.ball.megaball { background: var(--mb); border-color: var(--mb-deep); color: #1c1917; }
+.ball.hit { background: var(--green); border-color: #065f46; color: white; }
 .ball.powerball.hit, .ball.megaball.hit { box-shadow: 0 0 0 3px var(--green); }
-.plus { color: var(--muted); font-weight: 700; padding: 0 2px; }
-.pick { border-top: 1px solid var(--line); padding: 10px 0 4px; }
-.pick h3 { margin-top: 0; }
-.row { padding: 8px 0; border-top: 1px solid var(--line); }
-.row:first-of-type { border-top: 0; }
+.ball.miss { background: #fafaf9; color: #a8a29e; border-style: dashed; border-color: #d6d3d1; }
+.ball.powerball.miss { background: white; color: #b91c1c; border-style: dashed; }
+.ball.megaball.miss { background: white; color: #a16207; border-style: dashed; }
+.plus { color: var(--muted); font-weight: 800; padding: 0 2px; }
+.pick { border-top: 1px dashed var(--line); padding: 10px 0 2px; }
+.pick.best { background: #f0fdf4; margin: 0 -8px; padding: 10px 8px 2px; border-radius: 12px; border-top: 0; }
+.badge { display: inline-block; margin-left: 6px; background: var(--green); color: white; border-radius: 999px; padding: 1px 8px; font-size: 0.75rem; font-weight: 750; }
+details.fold { margin: 8px 0 12px; }
+details.fold summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--navy);
+  padding: 8px 0;
+}
+.draw { padding: 12px 14px; margin: 0 0 12px; }
+.draw.quiet { background: #faf8f4; box-shadow: none; }
+.split { display: grid; gap: 8px 18px; }
+.col-label { font-size: 0.75rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.switch .pane, .heat .sheet { display: none; }
+#pb-results:checked ~ .pb-results, #mm-results:checked ~ .mm-results,
+#pb-heat:checked ~ .pb-heat, #mm-heat:checked ~ .mm-heat,
+#pbw-sort-heat:checked ~ .sort-heat, #pbb-sort-heat:checked ~ .sort-heat,
+#mmw-sort-heat:checked ~ .sort-heat, #mmb-sort-heat:checked ~ .sort-heat,
+#pbw-sort-num:checked ~ .sort-num, #pbb-sort-num:checked ~ .sort-num,
+#mmw-sort-num:checked ~ .sort-num, #mmb-sort-num:checked ~ .sort-num,
+#pbw-sort-gap:checked ~ .sort-gap, #pbb-sort-gap:checked ~ .sort-gap,
+#mmw-sort-gap:checked ~ .sort-gap, #mmb-sort-gap:checked ~ .sort-gap { display: block; }
+#pb-results:checked ~ .subtabs label[for="pb-results"],
+#mm-results:checked ~ .subtabs label[for="mm-results"],
+#pb-heat:checked ~ .subtabs label[for="pb-heat"],
+#mm-heat:checked ~ .subtabs label[for="mm-heat"],
+#pbw-sort-heat:checked ~ .sortbar label[for="pbw-sort-heat"],
+#pbb-sort-heat:checked ~ .sortbar label[for="pbb-sort-heat"],
+#mmw-sort-heat:checked ~ .sortbar label[for="mmw-sort-heat"],
+#mmb-sort-heat:checked ~ .sortbar label[for="mmb-sort-heat"],
+#pbw-sort-num:checked ~ .sortbar label[for="pbw-sort-num"],
+#pbb-sort-num:checked ~ .sortbar label[for="pbb-sort-num"],
+#mmw-sort-num:checked ~ .sortbar label[for="mmw-sort-num"],
+#mmb-sort-num:checked ~ .sortbar label[for="mmb-sort-num"],
+#pbw-sort-gap:checked ~ .sortbar label[for="pbw-sort-gap"],
+#pbb-sort-gap:checked ~ .sortbar label[for="pbb-sort-gap"],
+#mmw-sort-gap:checked ~ .sortbar label[for="mmw-sort-gap"],
+#mmb-sort-gap:checked ~ .sortbar label[for="mmb-sort-gap"] { background: var(--navy); color: white; border-color: var(--navy); }
+.tierbar { display: flex; width: 100%; min-height: 42px; border-radius: 12px; overflow: hidden; margin: 8px 0 14px; }
+.seg { min-height: 16px; }
+.seg.red_hot { background: var(--redhot); }
+.seg.hot { background: var(--hot); }
+.seg.warm { background: var(--warm); color: #1c1917; }
+.seg.cold { background: var(--cold); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; }
+.swatch { width: 0.85rem; height: 0.85rem; border-radius: 999px; display: inline-block; }
+.swatch.red_hot { background: var(--redhot); }
+.swatch.hot { background: var(--hot); }
+.swatch.warm { background: var(--warm); }
+.swatch.cold { background: var(--cold); }
+.heatgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.35rem, 1fr)); gap: 6px; margin: 6px 0 16px; }
+.hball {
+  display: flex; align-items: center; justify-content: center;
+  height: 2.35rem; border-radius: 999px; font-weight: 800; font-variant-numeric: tabular-nums;
+  border: 2px solid transparent;
+}
+.hball.red_hot { background: var(--redhot); color: white; }
+.hball.hot { background: var(--hot); color: white; }
+.hball.warm { background: #fde68a; color: #1c1917; border-color: #eab308; }
+.hball.cold { background: var(--cold-bg); color: #334155; border-color: #cbd5e1; }
+.hball.bonus.red_hot, .hball.bonus.hot { box-shadow: inset 0 0 0 2px white; }
+.tablewrap { overflow-x: auto; }
+table.nums { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 36rem; }
+table.nums th, table.nums td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.nums th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+table.nums td.num, table.nums th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tierpill { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 0.78rem; font-weight: 750; color: white; }
+.tierpill.red_hot { background: var(--redhot); }
+.tierpill.hot { background: var(--hot); }
+.tierpill.warm { background: var(--warm); color: #1c1917; }
+.tierpill.cold { background: var(--cold); }
+.meter { display: block; height: 8px; background: #e7e5e4; border-radius: 999px; min-width: 4.5rem; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--navy); border-radius: 999px; }
+.meter.red_hot i { background: var(--redhot); }
+.meter.hot i { background: var(--hot); }
+.meter.warm i { background: var(--warm); }
+.meter.cold i { background: var(--cold); }
+.block { padding: 14px 14px 8px; margin: 14px 0; }
+footer { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 ul.clean { padding-left: 1.1rem; margin: 0 0 10px; }
 ul.clean li { margin: 0 0 6px; }
-footer { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 .archive a { display: inline-block; margin: 0 10px 8px 0; }
-.tabs input { position: absolute; opacity: 0; pointer-events: none; }
-.tabbar { display: flex; gap: 8px; position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 10px 0 4px; }
-.tabbar label { flex: 1; text-align: center; padding: 12px 8px; border-radius: 999px; border: 2px solid var(--line); background: white; font-weight: 700; }
-#tab-pb:checked ~ .tabbar label[for="tab-pb"] { background: var(--pb); color: white; border-color: var(--pb); }
-#tab-mm:checked ~ .tabbar label[for="tab-mm"] { background: var(--mb); color: #1c1917; border-color: #a16207; }
-.panels .game { display: none; }
-#tab-pb:checked ~ .panels .game-powerball { display: block; }
-#tab-mm:checked ~ .panels .game-megamillions { display: block; }
-.plan { background: var(--navy); color: #f8fafc; border-radius: 16px; padding: 16px 16px 8px; margin: 4px 0 14px; }
-.plan h2, .plan h3 { color: white; }
-.plan .pot { font-size: 2.05rem; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 4px; }
-.plan .cash { color: #cbd5e1; margin: 0 0 8px; }
-.plan .ball { color: #1c1917; }
-.when-past { display: none; }
-.plan.stale .when-upcoming { display: none; }
-.plan.stale .when-past { display: block; }
-.plan .note, .plan .meta { color: #e2e8f0; }
-.plan .pick { border-top-color: #334155; }
-@media (max-width: 520px) {
-  header.top h1 { font-size: 1.35rem; }
-  .ball { min-width: 2.05rem; height: 2.05rem; font-size: 0.95rem; }
-  .plan .pot { font-size: 1.7rem; }
+@media (min-width: 900px) {
+  .overview { grid-template-columns: 1fr 1fr; align-items: start; }
+  .split { grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr); }
 }
+@media (max-width: 640px) {
+  header.top h1 { font-size: 1.35rem; }
+  .tabbar label { font-size: 0.86rem; padding: 10px 4px; }
+  .plan .pot { font-size: 1.85rem; }
+  .ball, .hball { min-width: 2.05rem; height: 2.05rem; font-size: 0.92rem; }
+  .seg { font-size: 0.72rem; }
+}
+"""
+
+STALE_SCRIPT = """
+<script>
+(function () {
+  var nodes = document.querySelectorAll("[data-draw]");
+  for (var i = 0; i < nodes.length; i++) {
+    var when = Date.parse(nodes[i].getAttribute("data-draw"));
+    if (when && Date.now() >= when) nodes[i].classList.add("stale");
+  }
+})();
+</script>
 """
 
 
@@ -114,22 +253,27 @@ def _e(value):
     return html.escape(str(value), quote=True)
 
 
-def _ball(number, kind, hit=False):
+def _ball(number, kind, hit=False, compared=False):
     classes = ["ball"]
     if kind in ("powerball", "megaball"):
         classes.append(kind)
-    if hit:
+    if compared and hit:
+        classes.append("hit")
+    elif compared and not hit:
+        classes.append("miss")
+    elif hit:
         classes.append("hit")
     label = f"{number:02d}" + (" ✓" if hit else "")
     return f'<span class="{" ".join(classes)}">{_e(label)}</span>'
 
 
 def _ball_row(whites, bonus, bonus_kind, winning_whites=None, winning_bonus=None):
+    compared = winning_whites is not None or winning_bonus is not None
     winning_whites = set(winning_whites or [])
-    parts = [_ball(n, "white", n in winning_whites) for n in whites]
+    parts = [_ball(n, "white", n in winning_whites, compared) for n in whites]
     parts.append('<span class="plus">+</span>')
-    hit = winning_bonus is not None and bonus == winning_bonus
-    parts.append(_ball(bonus, bonus_kind, hit))
+    bonus_hit = winning_bonus is not None and bonus == winning_bonus
+    parts.append(_ball(bonus, bonus_kind, bonus_hit, compared))
     return '<div class="balls">' + "".join(parts) + "</div>"
 
 
@@ -145,6 +289,14 @@ def _money(amount):
     return f"${amount:,}"
 
 
+def _prize_label(tier, amount):
+    if tier == "jackpot":
+        return "jackpot"
+    if not amount:
+        return "no prize"
+    return _money(amount)
+
+
 def _one(rows, game):
     for row in rows or []:
         if row.get("game") == game:
@@ -152,144 +304,217 @@ def _one(rows, game):
     return {}
 
 
-def _active_game(payload):
-    dates = {row["game"]: row.get("date") or "9999" for row in payload.get("upcoming") or []}
-    return min(GAMES, key=lambda game: dates.get(game, "9999"))
+def _freshness(payload, game):
+    return _one(payload.get("freshness"), game)
 
 
-def _panel(payload, game):
+def _summary_line(white_matches, special_match, tier, amount):
+    whites = "1 white" if white_matches == 1 else f"{white_matches} whites"
+    special = "bonus hit" if special_match else "bonus miss"
+    return f"{whites} · {special} · {_prize_label(tier, amount)}"
+
+
+def _next_card(payload, game):
     cfg = GAMES[game]
     kind = _bonus_kind(game)
-    latest = _one(payload["latest"], game)
-    result = _one(payload["results"], game)
-    upcoming = _one(payload["upcoming"], game)
-    recent = _one(payload["recent"], game)
+    upcoming = _one(payload.get("upcoming"), game)
     plan = upcoming.get("plan") or {}
-    chunks = []
+    fresh = _freshness(payload, game)
+    accent = "pb" if game == "powerball" else "mm"
     draw_at = _e(upcoming.get("draw_at") or "")
-    following = _e(upcoming.get("following_pretty") or "")
-    chunks.append(
-        f'<section class="plan" data-draw="{draw_at}" data-following="{following}">'
-        f'<h2 class="when-upcoming">Next draw</h2>'
-        f'<h2 class="when-past">That draw has already happened</h2>'
-        f'<p class="when-past note">Next drawing: {following}. '
-        f'Lines for it are saved on the next refresh, before the 10:00 PM ET cutoff. '
-        f'The numbers below were logged for the draw that passed.</p>')
+    following = _e(upcoming.get("following_pretty") or "the next drawing")
+    chunks = [
+        f'<article class="plan {accent}" data-draw="{draw_at}" data-following="{following}">',
+        f'<p class="kicker">{_e(cfg["label"])}</p>',
+        '<h2 class="when-upcoming">Next draw</h2>',
+        '<h2 class="when-past">That draw has already happened</h2>',
+        (
+            f'<p class="when-past note">Next drawing: {following}. '
+            "Lines for it are saved on the next refresh, before the 10:00 PM ET cutoff. "
+            "The numbers below were logged for the draw that passed.</p>"
+        ),
+    ]
     if not upcoming:
-        chunks.append("<p>No upcoming draw.</p></section>")
+        chunks.append("<p>No upcoming draw.</p></article>")
+        return "\n".join(chunks)
+    chunks.append(
+        f'<p class="meta">{_e(upcoming.get("pretty") or "")}</p>'
+        '<div class="pills">'
+        f'<span class="pill">Draw {_e(upcoming.get("draw_time") or "")}</span>'
+        f'<span class="pill">Sales cutoff <strong>{_e(upcoming.get("cutoff") or "10:00 PM ET")}</strong></span>'
+        "</div>"
+    )
+    if fresh.get("behind_days"):
+        chunks.append(
+            f'<p class="warn">Saved history is behind. Latest draw {_e(fresh.get("latest") or "unknown")}, '
+            f'{fresh["behind_days"]} day(s) after the draw that should already have happened '
+            f'({_e(fresh.get("expected") or "")}).</p>'
+        )
+    if plan.get("known") and plan.get("annuity_label"):
+        chunks.append(f'<p class="pot">{_e(plan["annuity_label"])}</p>')
+        if plan.get("cash_label"):
+            chunks.append(f'<p class="cash">Cash value about {_e(plan["cash_label"])}.</p>')
+        chunks.append('<p class="note">Advertised annuity jackpot. The ladder uses this headline number.</p>')
     else:
-        chunks.append(
-            f'<p class="meta">{_e(upcoming["pretty"])}. Draw at {_e(upcoming["draw_time"])}. '
-            f'Sales cutoff <strong>{_e(upcoming["cutoff"])}</strong>.</p>')
-        if plan.get("known") and plan.get("annuity_label"):
-            chunks.append(f'<p class="pot">{_e(plan["annuity_label"])}</p>')
-            if plan.get("cash_label"):
-                chunks.append(f'<p class="cash">Cash value about {_e(plan["cash_label"])}.</p>')
-            chunks.append('<p class="note">Advertised annuity jackpot. The ladder uses this headline number.</p>')
-        else:
-            chunks.append("<p>Advertised jackpot was not available, so the plan stays at 1 line on the next drawing.</p>")
-        drawings = plan.get("drawings", 1)
-        per = plan.get("lines_per_drawing", 1)
-        if drawings == 1:
-            headline = f"Play {lotto_report.count_phrase(per, 'line')} on the next drawing."
-        else:
-            headline = (
-                f"Play {lotto_report.count_phrase(per, 'line')} on each of the next "
-                f"{lotto_report.count_phrase(drawings, 'drawing')}.")
-        chunks.append(
-            f'<p><strong>{_e(headline)}</strong> '
-            f'Tonight ${plan.get("tonight", 0):,.0f}. '
-            f'Full cap ${plan.get("total", 0):,.0f} if you follow every date.</p>')
-        if plan.get("date_labels"):
-            chunks.append("<p class=\"note\">" + _e("; ".join(plan["date_labels"])) + "</p>")
-        if drawings > 1:
-            chunks.append(
-                "<p class=\"note\">Only the first date is logged tonight. Later dates keep the same line count. "
-                "Their numbers are written the morning of that draw, after the results in between are in.</p>")
-        chunks.append(f'<p class="note">{_e(lotto_report.SPEND_NOTE)}</p>')
-        chunks.append(f'<p class="note">{_e(lotto_report.DIVERSIFY_NOTE)}</p>')
-        if not plan.get("play"):
-            chunks.append("<p>No lines are logged for the next draw yet.</p>")
-        else:
-            chunks.append("<p>Lines inside the cap:</p>")
-            for line in plan["play"]:
-                chunks.append('<div class="pick">')
-                chunks.append(f'<h3>{_e(line["strategy"])}</h3>')
-                chunks.append(_ball_row(line["whites"], line["bonus"], kind))
-                chunks.append("</div>")
-        chunks.append("</section>")
-        chunks.append("<section><h2>Every saved line</h2>")
-        chunks.append('<p class="note">Logged before the sales cutoff. A logged line is not rewritten after that.</p>')
-        if not upcoming.get("lines"):
-            chunks.append("<p>No lines logged for this draw yet.</p>")
-        for line in upcoming.get("lines") or []:
+        chunks.append("<p>Advertised jackpot was not available, so the plan stays at 1 line on the next drawing.</p>")
+    drawings = plan.get("drawings", 1)
+    per = plan.get("lines_per_drawing", 1)
+    if drawings == 1:
+        headline = f"Play {lotto_report.count_phrase(per, 'line')} on the next drawing."
+    else:
+        headline = (
+            f"Play {lotto_report.count_phrase(per, 'line')} on each of the next "
+            f"{lotto_report.count_phrase(drawings, 'drawing')}.")
+    chunks.append(
+        f'<p><strong>{_e(headline)}</strong> '
+        f'Tonight ${plan.get("tonight", 0):,.0f}. '
+        f'Full cap ${plan.get("total", 0):,.0f} if you follow every date.</p>'
+    )
+    labels = plan.get("date_labels") or []
+    pretty = upcoming.get("pretty")
+    if labels and not (len(labels) == 1 and labels[0] == pretty):
+        chunks.append('<p class="note">' + _e("; ".join(labels)) + "</p>")
+    play = plan.get("play") or []
+    if not play:
+        chunks.append("<p>No lines are logged for the next draw yet.</p>")
+    else:
+        chunks.append("<p class=\"col-label\">Inside the cap</p>")
+        for line in play:
             chunks.append('<div class="pick">')
             chunks.append(f'<h3>{_e(line["strategy"])}</h3>')
             chunks.append(_ball_row(line["whites"], line["bonus"], kind))
             chunks.append("</div>")
-        chunks.append("</section>")
-    chunks.append("<section><h2>Latest winning draw</h2>")
-    if not latest.get("whites"):
-        chunks.append("<p>No draws stored yet.</p>")
-    else:
-        chunks.append(f'<p class="meta">{_e(latest["pretty"])}</p>')
-        chunks.append(_ball_row(latest["whites"], latest["bonus"], kind))
-        if latest.get("multiplier"):
-            chunks.append(
-                f'<p class="note">{_e(latest["multiplier_name"])} {latest["multiplier"]}× was drawn. '
-                "Prizes on this page are base amounts; the multiplier is not applied.</p>")
-    chunks.append("</section><section><h2>How our picks did</h2>")
-    if not result.get("whites"):
-        chunks.append("<p>No draw to score.</p>")
-    else:
-        chunks.append(f'<p class="meta">Winning numbers, {_e(result["pretty"])}</p>')
-        chunks.append(_ball_row(result["whites"], result["bonus"], kind))
-        if not result.get("lines"):
-            chunks.append("<p>No lines were logged before this draw.</p>")
-        for line in result.get("lines") or []:
-            special = "special hit" if line["special_match"] else "special miss"
-            prize = "jackpot" if line["prize_tier"] == "jackpot" else _money(line["base_prize"])
+    saved = upcoming.get("lines") or []
+    if saved:
+        chunks.append("<details class=\"fold\">")
+        chunks.append(f"<summary>All {len(saved)} strategy lines</summary>")
+        chunks.append('<p class="note">Logged before the sales cutoff. A logged line is not rewritten after that.</p>')
+        for line in saved:
             chunks.append('<div class="pick">')
-            chunks.append(
-                f'<h3>{_e(line["strategy"])}</h3>'
-                f'<p class="meta">{line["white_matches"]} white(s), {_e(special)}, {_e(prize)}'
-                f' ({_e(line["prize_tier"])})</p>')
-            chunks.append(_ball_row(line["whites"], line["bonus"], kind, result["whites"], result["bonus"]))
+            chunks.append(f'<h3>{_e(line["strategy"])}</h3>')
+            chunks.append(_ball_row(line["whites"], line["bonus"], kind))
             chunks.append("</div>")
-    chunks.append("</section><section><h2>Recent history</h2>")
-    chunks.append("<p class=\"note\">Last 10 draws. The best line has the most white matches; a special-ball hit breaks a tie.</p>")
-    if not recent.get("rows"):
-        chunks.append("<p>No draws stored.</p>")
-    for row in recent.get("rows") or []:
-        chunks.append('<div class="row">')
-        chunks.append(f'<p class="meta">{_e(row["short"])}</p>')
-        chunks.append(_ball_row(row["whites"], row["bonus"], kind))
-        if row.get("multiplier"):
-            chunks.append(f'<p class="note">Drawn multiplier {row["multiplier"]}× (not applied to prizes).</p>')
-        if not row["best"]:
-            chunks.append("<p>No logged lines.</p>")
-        else:
-            best = row["best"]
-            special = "special hit" if best["special_match"] else "special miss"
-            prize = "jackpot" if best["prize_tier"] == "jackpot" else _money(best["base_prize"])
+        chunks.append("</details>")
+    chunks.append("<details class=\"fold\"><summary>How this cap is chosen</summary>")
+    chunks.append(f'<p class="note">{_e(lotto_report.SPEND_NOTE)}</p>')
+    chunks.append(f'<p class="note">{_e(lotto_report.DIVERSIFY_NOTE)}</p>')
+    if drawings > 1:
+        chunks.append(
+            "<p class=\"note\">Only the first date is logged tonight. Later dates keep the same line count. "
+            "Their numbers are written the morning of that draw, after the results in between are in.</p>")
+    chunks.append("</details></article>")
+    return "\n".join(chunks)
+
+
+def _overview(payload):
+    return (
+        '<div class="overview">'
+        + _next_card(payload, "powerball")
+        + _next_card(payload, "megamillions")
+        + "</div>"
+    )
+
+
+def _match_bits(line):
+    return _summary_line(line["white_matches"], line["special_match"], line["prize_tier"], line["base_prize"])
+
+
+def _is_best(line, best):
+    if not best:
+        return False
+    return (
+        line["white_matches"] == best["white_matches"]
+        and bool(line["special_match"]) == bool(best["special_match"])
+        and line["strategy"] in (best.get("strategies") or [])
+    )
+
+
+def _draw_card(row, kind, logging_started):
+    logged = row.get("lines") or []
+    best = row.get("best")
+    classes = "draw split" if logged else "draw quiet"
+    chunks = [f'<article class="{classes}">', '<div>', f'<p class="meta">{_e(row.get("pretty") or row.get("short") or "")}</p>']
+    chunks.append('<p class="col-label">Winning numbers</p>')
+    chunks.append(_ball_row(row["whites"], row["bonus"], kind))
+    if row.get("multiplier"):
+        chunks.append(f'<p class="note">Drawn multiplier {row["multiplier"]}×, not applied to prizes.</p>')
+    chunks.append("</div><div>")
+    chunks.append('<p class="col-label">Our picks</p>')
+    if logged:
+        if best:
+            special = "bonus hit" if best["special_match"] else "bonus miss"
+            prize = _prize_label(best["prize_tier"], best["base_prize"])
+            lead = "Tied" if len(best.get("strategies") or []) > 1 else "Best"
             chunks.append(
-                f'<p>Best: {_e(", ".join(best["strategies"]))} — '
-                f'{best["white_matches"]} white(s), {_e(special)}, {_e(prize)}.</p>')
-        chunks.append("</div>")
-    chunks.append("</section><section><h2>Scorecard vs random</h2>")
+                f'<p class="meta">{lead}: {_e(", ".join(best["strategies"]))} · '
+                f'{best["white_matches"]} whites · {special} · {_e(prize)}</p>'
+            )
+        winners = [line for line in logged if _is_best(line, best)]
+        for line in logged:
+            mark = len(winners) == 1 and line is winners[0]
+            best_class = " best" if mark else ""
+            badge = '<span class="badge">Best</span>' if mark else ""
+            chunks.append(f'<div class="pick{best_class}">')
+            chunks.append(f'<h3>{_e(line["strategy"])}{badge}</h3>')
+            chunks.append(f'<p class="meta">{_e(_match_bits(line))}</p>')
+            chunks.append(_ball_row(line["whites"], line["bonus"], kind, row["whites"], row["bonus"]))
+            chunks.append("</div>")
+    elif best:
+        special = "bonus hit" if best["special_match"] else "bonus miss"
+        prize = _prize_label(best["prize_tier"], best["base_prize"])
+        chunks.append(
+            f'<p>Best: {_e(", ".join(best.get("strategies") or []))} · '
+            f'{best["white_matches"]} whites · {special} · {_e(prize)}</p>'
+        )
+    elif logging_started and row.get("date") and row["date"] < logging_started:
+        chunks.append("<p>Before logging started. No picks were saved for this draw.</p>")
+    else:
+        chunks.append("<p>No lines were logged for this draw.</p>")
+    chunks.append("</div></article>")
+    return "\n".join(chunks)
+
+
+def _results_section(payload, game):
+    cfg = GAMES[game]
+    kind = _bonus_kind(game)
+    recent = _one(payload.get("recent"), game)
+    compare = recent.get("compare") or recent.get("rows") or []
+    started = recent.get("logging_started")
+    chunks = ['<section class="block"><h2>Past winning numbers and our picks</h2>']
+    chunks.append(
+        "<p class=\"note\">Green balls matched the winning number. Dashed balls were played and missed. "
+        "Draws with a full set of lines were logged before the cutoff. Older draws, from before logging started, "
+        "are not mixed in with those.</p>"
+    )
+    if started:
+        chunks.append(
+            f'<p class="note">Logging for {_e(cfg["label"])} starts {_e(started)}. '
+            "Draws before that date are in the data files and have no picks beside them.</p>"
+        )
+    if not compare:
+        chunks.append("<p>No draws stored.</p>")
+    for row in compare:
+        chunks.append(_draw_card(row, kind, started))
+    chunks.append("</section>")
+    chunks.append('<section class="block"><h2>Scorecard vs random</h2>')
+    chunks.append(
+        "<p class=\"note\">Each strategy is scored on its own logged lines. "
+        "Spreading numbers across lines does not change the odds of any one line.</p>"
+    )
     rows = [row for row in payload.get("summary") or [] if row["game"] == game]
     if not rows:
         chunks.append("<p>No logged lines have been scored yet.</p>")
-    else:
-        for row in rows:
-            chunks.append(
-                f'<div class="row"><h3>{_e(row["strategy"])}</h3>'
-                f'<p>Whites <strong>{row["avg_whites"]:.2f}</strong> vs {row["random_whites"]:.2f} random '
-                f'(z {row["z_whites"]:+.2f}). Special <strong>{100 * row["special_rate"]:.1f}%</strong> vs '
-                f'{100 * row["random_special"]:.1f}% (z {row["z_special"]:+.2f}). '
-                f'{_e(_money(row["prize_dollars"]))} prizes vs {_e(_money(row["cost_dollars"]))} cost '
-                f'over {row["draws"]} draw(s).</p></div>')
-    chunks.append("</section><section><h2>What we missed</h2>")
+    for row in rows:
+        chunks.append(
+            f'<div class="pick"><h3>{_e(row["strategy"])}</h3>'
+            f'<p>Whites <strong>{row["avg_whites"]:.2f}</strong> vs {row["random_whites"]:.2f} random '
+            f'(z {row["z_whites"]:+.2f}). Special <strong>{100 * row["special_rate"]:.1f}%</strong> vs '
+            f'{100 * row["random_special"]:.1f}% (z {row["z_special"]:+.2f}). '
+            f'{_e(_money(row["prize_dollars"]))} prizes vs {_e(_money(row["cost_dollars"]))} cost '
+            f'over {row["draws"]} draw(s).</p></div>'
+        )
+    chunks.append("</section>")
+    chunks.append('<section class="block"><h2>What we missed</h2>')
     missed = [block for block in payload.get("missed") or [] if block["game"] == game]
     if not missed:
         chunks.append("<p>No scored draw yet.</p>")
@@ -307,47 +532,213 @@ def _panel(payload, game):
             chunks.append("<p>Every winning white ball was on at least one logged line.</p>")
         if block["special_unpicked"]:
             chunks.append(f'<p>No logged line had {_e(cfg["bonus_name"])} {block["winning_bonus"]:02d}.</p>')
-        chunks.append('<ul class="clean">')
-        for info in block.get("placements") or []:
-            picked = "picked by a line" if info.get("picked_by_any") else "not picked"
-            rank = "n/a" if info.get("formula_rank") is None else f"#{info['formula_rank']}"
-            chunks.append(
-                f'<li><strong>{info["number"]:02d}</strong> — {_e(info["bucket"])}, {_e(info["half"])} half, '
-                f'{_e(info["decade"])}, formula rank {_e(rank)}, {_e(picked)}.</li>')
-        chunks.append("</ul>")
-    chunks.append("</section><section><h2>What to try next time</h2>")
+    chunks.append("</section>")
+    chunks.append('<section class="block"><h2>What to try next time</h2>')
     chunks.append(
         "<p>Do not retune off the last draw. The adaptive strategy changes a weight only when a "
-        f'walk-forward replay beats the default by z &gt;= {_e(payload["z_bar"])}. '
+        f'walk-forward replay beats the default by z &gt;= {_e(payload.get("z_bar", ""))}. '
         "Logged hits are not an extra training set.</p>")
     note = (payload.get("tuner") or {}).get(game)
     chunks.append(f"<p>{_e(note or 'The adaptive tuner was not run for this copy of the report.')}</p>")
-    chunks.append(f'<p class="honesty">{_e(payload["honesty"])}</p></section>')
+    chunks.append(f'<p class="honesty">{_e(payload.get("honesty") or lotto_heat.HEAT_NOTE)}</p></section>')
     return "\n".join(chunks)
+
+
+def _tier_counts(numbers):
+    counts = {"red_hot": 0, "hot": 0, "warm": 0, "cold": 0}
+    for row in numbers:
+        counts[row["tier"]] = counts.get(row["tier"], 0) + 1
+    return counts
+
+
+def _tier_bar(numbers):
+    counts = _tier_counts(numbers)
+    total = sum(counts.values()) or 1
+    parts = []
+    caption = []
+    for key, label in (("red_hot", "Red Hot"), ("hot", "Hot"), ("warm", "Warm"), ("cold", "Cold")):
+        count = counts[key]
+        if not count:
+            continue
+        parts.append(f'<div class="seg {key}" style="flex:{count} 1 0"></div>')
+        caption.append(f"{count} {label}")
+    text = " · ".join(caption)
+    return (
+        f'<p class="note">{_e(text)}</p>'
+        f'<div class="tierbar" role="img" aria-label="{_e(text)}">{"".join(parts)}</div>'
+    )
+
+
+def _heat_grid(numbers, bonus=False):
+    extra = " bonus" if bonus else ""
+    cells = []
+    ordered = sorted(numbers, key=lambda row: row["number"])
+    for row in ordered:
+        title = (
+            f"{row['number']:02d} · {row['tier_label']} · {row['hits']} in the last year · "
+            f"{row['recent_hits']} in the last {row.get('recent_draws', '')} draws · "
+            f"{row['draws_since']} draws since"
+        )
+        cells.append(
+            f'<span class="hball {row["tier"]}{extra}" title="{_e(title)}">{row["number"]:02d}</span>'
+        )
+    return '<div class="heatgrid">' + "".join(cells) + "</div>"
+
+
+def _meter(row):
+    width = min(100, round(100 * float(row.get("ratio") or 0) / 2))
+    return f'<span class="meter {row["tier"]}"><i style="width:{width}%"></i></span>'
+
+
+def _heat_table(numbers):
+    body = []
+    for row in numbers:
+        since = "latest draw" if row["draws_since"] == 0 and row["hits"] else (
+            "never in this year" if row["hits"] == 0 else f'{row["draws_since"]} draws'
+        )
+        body.append(
+            "<tr>"
+            f'<td class="num"><strong>{row["number"]:02d}</strong></td>'
+            f'<td><span class="tierpill {row["tier"]}">{_e(row["tier_label"])}</span></td>'
+            f'<td class="num">{row["hits"]}</td>'
+            f'<td class="num">{row["recent_hits"]}</td>'
+            f'<td>{_e(since)}</td>'
+            f'<td class="num">{row["ratio"]:.2f}×</td>'
+            f'<td>{_meter(row)}</td>'
+            "</tr>"
+        )
+    return (
+        '<div class="tablewrap"><table class="nums"><thead><tr>'
+        '<th class="num">No.</th><th>Tier</th><th class="num">1-year hits</th>'
+        '<th class="num">Recent</th><th>Since last drawn</th><th class="num">Vs typical</th><th></th>'
+        "</tr></thead><tbody>"
+        + "".join(body)
+        + "</tbody></table></div>"
+    )
+
+
+def _sorted_numbers(numbers, mode):
+    rows = list(numbers)
+    if mode == "num":
+        rows.sort(key=lambda row: row["number"])
+    elif mode == "gap":
+        rows.sort(key=lambda row: (-row["draws_since"], row["hits"], row["number"]))
+    else:
+        rows.sort(key=lambda row: (-row["hits"], row["draws_since"], row["number"]))
+    return rows
+
+
+def _pool_block(prefix, title, stats, bonus=False):
+    numbers = []
+    for row in stats.get("numbers") or []:
+        item = dict(row)
+        item["recent_draws"] = stats.get("recent_draws") or 0
+        numbers.append(item)
+    if not numbers:
+        return f"<h3>{_e(title)}</h3><p>No draws in this window.</p>"
+    expected = stats.get("expected") or 0
+    chunks = [
+        f"<h3>{_e(title)}</h3>",
+        (
+            f'<p class="note">{stats.get("draws", 0)} draws'
+            f'{(" from " + _e(stats["first"]) + " to " + _e(stats["last"])) if stats.get("first") else ""}. '
+            f'Typical count about {expected:.1f}. Recent means the last {stats.get("recent_draws") or 0} draws in the window.</p>'
+        ),
+        _tier_bar(numbers),
+        _heat_grid(numbers, bonus=bonus),
+    ]
+    chunks.append('<div class="heat">')
+    for mode, label in (("heat", "By heat"), ("num", "By number"), ("gap", "Longest wait")):
+        checked = " checked" if mode == "heat" else ""
+        chunks.append(
+            f'<input type="radio" name="{prefix}-sort" id="{prefix}-sort-{mode}"{checked}>'
+        )
+    chunks.append('<div class="sortbar">')
+    for mode, label in (("heat", "By heat"), ("num", "By number"), ("gap", "Longest wait")):
+        chunks.append(f'<label for="{prefix}-sort-{mode}">{label}</label>')
+    chunks.append("</div>")
+    for mode, _label in (("heat", "By heat"), ("num", "By number"), ("gap", "Longest wait")):
+        chunks.append(f'<div class="sheet sort-{mode}">')
+        chunks.append(_heat_table(_sorted_numbers(numbers, mode)))
+        chunks.append("</div>")
+    chunks.append("</div>")
+    return "\n".join(chunks)
+
+
+def _heat_section(payload, game):
+    block = _one(payload.get("heat"), game)
+    cfg = GAMES[game]
+    chunks = ['<section class="block"><h2>1-year hot and cold numbers</h2>']
+    if not block:
+        chunks.append("<p>This saved day does not include the 1-year tally.</p></section>")
+        return "\n".join(chunks)
+    whites = block.get("whites") or {}
+    bonus = block.get("bonus") or {}
+    chunks.append(f'<p>{_e(whites.get("note") or lotto_heat.HEAT_NOTE)}</p>')
+    chunks.append(f'<p class="note">{_e(whites.get("rules_text") or lotto_heat.rules_sentence())}</p>')
+    chunks.append(
+        '<div class="legend">'
+        '<span><i class="swatch red_hot"></i> Red Hot</span>'
+        '<span><i class="swatch hot"></i> Hot</span>'
+        '<span><i class="swatch warm"></i> Warm</span>'
+        '<span><i class="swatch cold"></i> Cold</span>'
+        "</div>"
+    )
+    prefix = "pb" if game == "powerball" else "mm"
+    chunks.append(_pool_block(prefix + "w", "White balls", whites, bonus=False))
+    chunks.append(_pool_block(prefix + "b", cfg["bonus_name"], bonus, bonus=True))
+    chunks.append("</section>")
+    return "\n".join(chunks)
+
+
+def _game_panel(payload, game):
+    prefix = "pb" if game == "powerball" else "mm"
+    return f"""
+<div class="switch">
+  <input type="radio" name="{prefix}view" id="{prefix}-results" checked>
+  <input type="radio" name="{prefix}view" id="{prefix}-heat">
+  <div class="subtabs">
+    <label for="{prefix}-results">Results &amp; picks</label>
+    <label for="{prefix}-heat">Hot &amp; cold</label>
+  </div>
+  <div class="pane {prefix}-results">
+    {_next_card(payload, game)}
+    {_results_section(payload, game)}
+  </div>
+  <div class="pane {prefix}-heat">
+    {_heat_section(payload, game)}
+  </div>
+</div>
+"""
 
 
 def render_report(payload, root=""):
     """Full daily page. `root` is '' from the site root and '../' from archive pages."""
-    active = _active_game(payload)
-    pb_checked = " checked" if active == "powerball" else ""
-    mm_checked = " checked" if active == "megamillions" else ""
     body = f"""
-<p class="honesty">{_e(payload["honesty"])}</p>
+<p class="honesty">{_e(payload.get("honesty") or lotto_heat.HEAT_NOTE)}</p>
 <div class="tabs">
-  <input type="radio" name="gametab" id="tab-pb"{pb_checked}>
-  <input type="radio" name="gametab" id="tab-mm"{mm_checked}>
+  <input type="radio" name="gametab" id="tab-both" checked>
+  <input type="radio" name="gametab" id="tab-pb">
+  <input type="radio" name="gametab" id="tab-mm">
   <div class="tabbar">
+    <label for="tab-both">Both games</label>
     <label for="tab-pb">Powerball</label>
     <label for="tab-mm">Mega Millions</label>
   </div>
   <div class="panels">
-    <div class="game game-powerball">{_panel(payload, "powerball")}</div>
-    <div class="game game-megamillions">{_panel(payload, "megamillions")}</div>
+    <div class="game game-both">
+      <p class="kicker">Next picks</p>
+      <h2>Both games</h2>
+      <p class="note">The line inside the cap is the one to play. Open every strategy line if you want the full spread. A card flips once its draw time has passed.</p>
+      {_overview(payload)}
+    </div>
+    <div class="game game-powerball">{_game_panel(payload, "powerball")}</div>
+    <div class="game game-megamillions">{_game_panel(payload, "megamillions")}</div>
   </div>
 </div>
 <p class="note">{_e(payload.get("prize_note") or "")}</p>
 """
-    title = f"Goldie lottery — {payload['date']}"
+    title = f"Goldie lottery — {payload.get('date', '')}"
     home = f"{root}index.html"
     archive = f"{root}archive/index.html"
     return f"""<!DOCTYPE html>
@@ -362,22 +753,14 @@ def render_report(payload, root=""):
 <body>
 <header class="top">
   <h1><a href="{home}">Goldie lottery</a></h1>
-  <p class="stamp">Last updated (ET): {_e(payload["updated"])}</p>
+  <p class="stamp">Last updated (ET): {_e(payload.get("updated") or "")}</p>
   <p class="stamp"><a href="{home}">Today</a> · <a href="{archive}">Earlier days</a></p>
 </header>
 <div class="wrap">
 {body}
 <footer>Draw results from NY Open Data. Jackpots from powerball.com and megamillions.com. No account, no tracking. For fun only.</footer>
 </div>
-<script>
-(function () {{
-  var nodes = document.querySelectorAll("[data-draw]");
-  for (var i = 0; i < nodes.length; i++) {{
-    var when = Date.parse(nodes[i].getAttribute("data-draw"));
-    if (when && Date.now() >= when) nodes[i].classList.add("stale");
-  }}
-}})();
-</script>
+{STALE_SCRIPT}
 </body>
 </html>
 """
@@ -388,9 +771,9 @@ def _archive_index(payloads, root=""):
     for payload in payloads:
         href = f"{root}archive/{payload['date']}.html"
         items.append(f'<li><a href="{href}">{_e(payload["date"])}</a> — {_e(payload["updated"])}</li>')
-    body = "<section><h2>Earlier days</h2><ul class=\"clean\">" + "".join(items) + "</ul></section>"
+    body = "<section class=\"block\"><h2>Earlier days</h2><ul class=\"clean\">" + "".join(items) + "</ul></section>"
     if not items:
-        body = "<section><h2>Earlier days</h2><p>No saved days yet.</p></section>"
+        body = "<section class=\"block\"><h2>Earlier days</h2><p>No saved days yet.</p></section>"
     home = f"{root}index.html"
     return f"""<!DOCTYPE html>
 <html lang="en">

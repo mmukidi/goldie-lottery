@@ -1,3 +1,7 @@
-# The predictor, the refresh, the scorecard, and the static site use only the
-# Python standard library. This file is the optional Excel workbook dependency.
+# The predictor, the scorecard, and the static site use the Python standard library.
+# openpyxl is only for the optional Excel workbook.
+# brotli is what the jackpot refresh uses to read powerball.com. That site often
+# answers with brotli even when the client asked for gzip. Without the package,
+# the refresh retries until a gzip or plain response arrives.
 openpyxl>=3.1
+brotli>=1.1,<2
