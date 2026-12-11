@@ -39,6 +39,12 @@ SPEND_NOTE = (
     "$500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. "
     "Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots."
 )
+DIVERSIFY_NOTE = (
+    "Lines saved for the same draw do not share a white ball, and each line uses a different bonus ball. "
+    "Adaptive picks first, then the formula, then balanced, overdue, hot, and pairs. "
+    "Each later line takes its best numbers that are still free, and keeps its shape filters until those filters have to loosen. "
+    "Spreading the lines covers more of the pool. Each line still has the same jackpot odds; this is more coverage, not a better ticket."
+)
 
 
 def spend_plan(annuity):
@@ -55,6 +61,13 @@ def spend_plan(annuity):
     else:
         drawings, lines = 1, 1
     return {"drawings": drawings, "lines": lines, "known": True}
+
+
+def _draw_at(game, day):
+    from zoneinfo import ZoneInfo
+    hour, minute = lotto_data.DRAW_CLOCK[game]
+    when = dt.datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZoneInfo("America/New_York"))
+    return when.isoformat()
 
 
 def count_phrase(n, singular):
@@ -224,10 +237,13 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
             latest.append({"game": game, "label": cfg["label"], "missing": True})
             results.append({"game": game, "label": cfg["label"], "missing": True, "lines": []})
         target = predictor.next_draw_date(game, start)
+        following = predictor.next_draw_date(game, target + dt.timedelta(days=1))
         logged = [row for row in picks if row["game"] == game and row["target_date"] == target.isoformat()]
         upcoming.append({
             "game": game, "label": cfg["label"], "bonus_name": cfg["bonus_name"],
             "date": target.isoformat(), "pretty": _pretty_date(target),
+            "following_pretty": _pretty_date(following),
+            "draw_at": _draw_at(game, target),
             "draw_time": cfg["draw_time"], "cutoff": "10:00 PM ET",
             "lines": [{
                 "strategy": row["strategy"],
@@ -350,6 +366,8 @@ def _game_md(game, payload):
                 "Their numbers are written the morning of that draw, after the results in between are in.")
             lines.append("")
         lines.append(SPEND_NOTE)
+        lines.append("")
+        lines.append(DIVERSIFY_NOTE)
         lines.append("")
         if not plan.get("play"):
             lines.append("No lines are logged for the next draw yet.")
