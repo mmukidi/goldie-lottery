@@ -1,8 +1,8 @@
 {
   "games": {
     "powerball": {
-      "annuity": 126000000,
-      "cash": 53000000,
+      "annuity": 20000000,
+      "cash": 8400000,
       "source": "powerball.com"
     },
     "megamillions": {
@@ -11,7 +11,5 @@
       "source": "megamillions.com"
     }
   },
-  "errors": [
-    "powerball: ValueError: powerball page has no estimated jackpot"
-  ]
+  "errors": []
 }
