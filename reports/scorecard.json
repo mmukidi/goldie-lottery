@@ -700,8 +700,8 @@
     }
   ],
   "tuner": {
-    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%",
-    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%"
+    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%",
+    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%"
   },
   "max_abs_z": 1.1158,
   "z_bar": 2.5,

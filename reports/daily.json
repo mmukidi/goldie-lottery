@@ -1,7 +1,7 @@
 {
-  "updated": "Friday, December 11, 2026, 11:19 PM ET",
-  "updated_display": "Friday, December 11, 2026, 11:19 PM ET",
-  "date": "2026-12-11",
+  "updated": "Saturday, December 12, 2026, 3:16 AM ET",
+  "updated_display": "Saturday, December 12, 2026, 3:16 AM ET",
+  "date": "2026-12-12",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
   "latest": [
@@ -2491,8 +2491,8 @@
       "label": "Powerball",
       "bonus_name": "Powerball",
       "whites": {
-        "start": "2025-12-11",
-        "end": "2026-12-11",
+        "start": "2025-12-12",
+        "end": "2026-12-12",
         "first": "2025-12-13",
         "last": "2026-12-09",
         "draws": 156,
@@ -3132,8 +3132,8 @@
         ]
       },
       "bonus": {
-        "start": "2025-12-11",
-        "end": "2026-12-11",
+        "start": "2025-12-12",
+        "end": "2026-12-12",
         "first": "2025-12-13",
         "last": "2026-12-09",
         "draws": 156,
@@ -3391,8 +3391,8 @@
       "label": "Mega Millions",
       "bonus_name": "Mega Ball",
       "whites": {
-        "start": "2025-12-11",
-        "end": "2026-12-11",
+        "start": "2025-12-12",
+        "end": "2026-12-12",
         "first": "2025-12-12",
         "last": "2026-12-08",
         "draws": 104,
@@ -4041,8 +4041,8 @@
         ]
       },
       "bonus": {
-        "start": "2025-12-11",
-        "end": "2026-12-11",
+        "start": "2025-12-12",
+        "end": "2026-12-12",
         "first": "2025-12-12",
         "last": "2026-12-08",
         "draws": 104,
@@ -4853,8 +4853,8 @@
     }
   ],
   "tuner": {
-    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%",
-    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%"
+    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%",
+    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%"
   },
   "site_url": "https://mmukidi.github.io/goldie-lottery/"
 }
