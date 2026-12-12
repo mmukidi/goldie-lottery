@@ -58,15 +58,21 @@ After the refresh, new results are scored into `data/picks_scored.csv`: white ma
 
 `reports/scorecard.md` is the long scorecard (averages against 25/69 and 25/70, special-ball rates against 1/26 and 1/24, prize versus cost, and a z-score). `reports/daily.md` is the short page, with Powerball and Mega Millions in separate sections. The website opens on both games together, then one tab per game. Each game opens with the next draw: the advertised jackpot, how many lines to play, and how many upcoming drawings that budget covers. Under $100 million the cap is 1 line on the next drawing. From $100 million to $200 million it is 2 lines on that drawing. From $200 million to $500 million it is 2 lines on each of the next 2 drawings. At $500 million and above it is 3 lines on each of the next 3 drawings, and it stops there. Only the nearest draw's lines are logged. Later drawings stay in the budget and get their numbers the morning of that draw.
 
-Lines logged for the same draw do not share a white ball, and each line uses a different bonus ball. Adaptive claims numbers first, then the formula, then balanced, overdue, hot, and pairs. A later strategy takes its best combo from what is left and keeps its shape filters until those filters have to loosen. That covers more numbers. Each line still has the same jackpot odds. Backtests still score each strategy on its own, without this spread. The rest of each section is the latest result, how the logged lines did, the last 10 draws, the scorecard against random, what we missed, and what the adaptive tuner would do. The tuner still adopts a weight only at z >= 2.5. A copy of each day's page is kept at `reports/archive/YYYY-MM-DD.md`.
+Lines logged for the same draw do not share a white ball, and each line uses a different bonus ball. Adaptive claims numbers first, then the formula, then balanced, overdue, hot, and pairs. A later strategy takes its best combo from what is left and keeps its shape filters until those filters have to loosen. That covers more numbers. Each line still has the same jackpot odds. Backtests still score each strategy on its own, without this spread. The rest of each section is the latest result, how the logged lines did, the last 10 draws, the scorecard against random, what we missed, and what the adaptive tuner would do. The tuner adopts a weight only at z >= 3.01, a bar corrected for the 38 settings it tries.
+
+Every pick set also logs **Random quick pick (control)**: a uniform random line seeded by game and draw date. It is never inside the spending cap. It is scored like any strategy, so the scorecard compares each strategy with a line you could have bought at the counter, not only with the theoretical average. A copy of each day's page is kept at `reports/archive/YYYY-MM-DD.md`.
 
 ## Schedule
 
-GitHub Actions runs `.github/workflows/refresh-draws.yml` twice a day, and whenever someone starts it with "Run workflow". The times are 11:20 UTC (6:20 AM EST / 7:20 AM EDT) and 16:20 UTC (11:20 AM EST / 12:20 PM EDT). Both are after the ~11 PM ET draws and before the 10:00 PM ET cutoff, and neither is on the hour, which is when GitHub most often delays a schedule. The second run is a backup. A pick set that is already logged is left as it is, so the second run does not rewrite lines. The job refreshes both games, logs the next draw if it is not logged yet, scores new results, rewrites the reports, commits them to the default branch when they changed, and deploys the site.
+GitHub Actions runs `.github/workflows/refresh-draws.yml` every hour at :17, and whenever someone starts it with "Run workflow". Scheduled runs used to be two a day, but GitHub delayed them by hours and skipped some (runs meant for 11:20 UTC started at 04:18 and 08:15), which left the December 11 Mega Millions draw out of the record and allowed a 7-week gap in the pick log. Hourly runs make a missed slot cheap. Every run is idempotent: a logged pick set is never rewritten, and the repo gets a commit only when something under `data/` changed. The site is rebuilt and deployed on every run.
 
-A single `0 12 * * *` cron (noon UTC) did not keep the page current. The only scheduled run, workflow run 4, was created at 2026-12-08 00:54 UTC (Monday 7:54 PM ET), about 13 hours after the December 7 noon slot. The December 8 noon slot never created a run. The page therefore kept Monday's Powerball draw as "next" after that draw had happened. The site now marks a plan stale in the browser once its draw time has passed, and names the following draw, even if the refresh has not landed yet.
+When NY Open Data is still missing the last expected draw, the refresh reads it from an official page instead: the Virginia Lottery's Powerball results file and megamillions.com's latest-draw service (the same call the jackpot uses). A date that is already stored is never overwritten, so the two sources cannot fight.
 
-The commit is made as `github-actions[bot]` with the message `Refresh Powerball and Mega Millions draws and daily report`. The workflow uses the built-in `GITHUB_TOKEN` only (`contents: write` to push, `pages: write` and `id-token: write` to deploy). There are no other secrets.
+After each refresh, `lotto_health.py` checks the record. If a draw is still missing 12 hours after it was drawn, if the last draw has no logged picks, or if tonight's picks are not logged by 6 PM ET, the workflow opens a GitHub issue titled "Lottery record needs attention" (or comments on the open one when the list of problems changes), and closes it once everything is current.
+
+The site also marks a next-draw card stale once its draw time has passed, both when the page is built and in the browser.
+
+The commit is made as `github-actions[bot]` with the message `Refresh Powerball and Mega Millions draws and daily report`. The workflow uses the built-in `GITHUB_TOKEN` (`contents: write` to push, `issues: write` for the health issue, `pages: write` and `id-token: write` to deploy). Two optional secrets, `GOOGLE_SERVICE_ACCOUNT_JSON` and `GOOGLE_SHEET_ID`, turn on `lotto_sheet.py`, which rewrites the pick log, the scored lines and both draw files into tabs of a Google Sheet on every run. Without them that step logs that it was skipped.
 
 ### What to turn on once
 
@@ -74,6 +80,7 @@ The commit is made as `github-actions[bot]` with the message `Refresh Powerball 
 2. **The default branch must accept that push.** If branch protection or a ruleset requires a pull request or a review, add a bypass for `github-actions[bot]` or the push will be rejected and the site will not update.
 3. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Save. The first successful scheduled or manual run then publishes [https://mmukidi.github.io/goldie-lottery/](https://mmukidi.github.io/goldie-lottery/). The `github-pages` environment is created by that source setting. No custom domain and no extra token.
 4. Actions must be enabled for the repository. No repository secrets are required.
+5. Optional, for the Google Sheet copy: create a Google Cloud service account, share the sheet with its email as Editor, and add the secrets `GOOGLE_SERVICE_ACCOUNT_JSON` (the key file's contents) and `GOOGLE_SHEET_ID` (the id in the sheet's URL).
 
 Until Pages is set to GitHub Actions, the deploy step fails even though the data commit can succeed. After it is set, each scheduled run and each manual run deploys the site.
 
@@ -98,7 +105,7 @@ python3 -m http.server 8765 --directory site
 
 ## How it learns
 
-Every predictor run replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that won (50% is no better than random), and searches a small grid of weights. A new setting is adopted only if it beats the default by z >= 2.5. Otherwise the default stays. Lottery draws are random, so expect the result to stay near 50%.
+Every predictor run replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that won (50% is no better than random), and searches a small grid of weights. A new setting is adopted only if it beats the default by z >= 3.01. That bar is Bonferroni-corrected: with 38 settings tried, a flat z >= 2.5 would adopt pure noise about 1 run in 4. Otherwise the default stays. Lottery draws are random, so expect the result to stay near 50%.
 
 ## Files
 

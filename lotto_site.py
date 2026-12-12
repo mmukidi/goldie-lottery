@@ -112,9 +112,7 @@ p { margin: 0 0 10px; }
 .pill { display: inline-block; background: #f5f5f4; border-radius: 999px; padding: 4px 10px; font-size: 0.86rem; font-weight: 650; }
 .soon { background: #ecfdf5; color: #065f46; }
 .warn { background: #fff7ed; border: 1px solid #fdba74; border-radius: 12px; padding: 8px 10px; }
-.when-past { display: none; }
-.plan.stale .when-upcoming { display: none; }
-.plan.stale .when-past { display: block; }
+[hidden] { display: none !important; }
 .plan.stale { background: #fff7ed; }
 .balls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; }
 .ball {
@@ -222,6 +220,7 @@ table.nums td.num, table.nums th.num { text-align: right; font-variant-numeric: 
 footer { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
 ul.clean { padding-left: 1.1rem; margin: 0 0 10px; }
 ul.clean li { margin: 0 0 6px; }
+.money .pot { font-size: 1.6rem; font-weight: 800; margin: 0 0 4px; }
 .archive a { display: inline-block; margin: 0 10px 8px 0; }
 @media (min-width: 900px) {
   .overview { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -242,7 +241,12 @@ STALE_SCRIPT = """
   var nodes = document.querySelectorAll("[data-draw]");
   for (var i = 0; i < nodes.length; i++) {
     var when = Date.parse(nodes[i].getAttribute("data-draw"));
-    if (when && Date.now() >= when) nodes[i].classList.add("stale");
+    if (!(when && Date.now() >= when)) continue;
+    nodes[i].classList.add("stale");
+    var up = nodes[i].querySelectorAll(".when-upcoming");
+    var past = nodes[i].querySelectorAll(".when-past");
+    for (var j = 0; j < up.length; j++) up[j].hidden = true;
+    for (var k = 0; k < past.length; k++) past[k].hidden = false;
   }
 })();
 </script>
@@ -314,7 +318,21 @@ def _summary_line(white_matches, special_match, tier, amount):
     return f"{whites} · {special} · {_prize_label(tier, amount)}"
 
 
-def _next_card(payload, game):
+def _draw_passed(draw_at, built_at=None):
+    import datetime as dt
+    if not draw_at:
+        return False
+    try:
+        when = dt.datetime.fromisoformat(str(draw_at))
+    except ValueError:
+        return False
+    now = built_at or dt.datetime.now(dt.timezone.utc)
+    if when.tzinfo is None or now.tzinfo is None:
+        when, now = when.replace(tzinfo=None), now.replace(tzinfo=None)
+    return now >= when
+
+
+def _next_card(payload, game, built_at=None):
     cfg = GAMES[game]
     kind = _bonus_kind(game)
     upcoming = _one(payload.get("upcoming"), game)
@@ -323,13 +341,19 @@ def _next_card(payload, game):
     accent = "pb" if game == "powerball" else "mm"
     draw_at = _e(upcoming.get("draw_at") or "")
     following = _e(upcoming.get("following_pretty") or "the next drawing")
+    # Pick the right state when the page is built, so readers without the script
+    # (and screen readers) get one heading. The script flips it once the draw passes.
+    passed = _draw_passed(upcoming.get("draw_at"), built_at)
+    up_attr = " hidden" if passed else ""
+    past_attr = "" if passed else " hidden"
+    stale = " stale" if passed else ""
     chunks = [
-        f'<article class="plan {accent}" data-draw="{draw_at}" data-following="{following}">',
+        f'<article class="plan {accent}{stale}" data-draw="{draw_at}" data-following="{following}">',
         f'<p class="kicker">{_e(cfg["label"])}</p>',
-        '<h2 class="when-upcoming">Next draw</h2>',
-        '<h2 class="when-past">That draw has already happened</h2>',
+        f'<h2 class="when-upcoming"{up_attr}>Next draw</h2>',
+        f'<h2 class="when-past"{past_attr}>That draw has already happened</h2>',
         (
-            f'<p class="when-past note">Next drawing: {following}. '
+            f'<p class="when-past note"{past_attr}>Next drawing: {following}. '
             "Lines for it are saved on the next refresh, before the 10:00 PM ET cutoff. "
             "The numbers below were logged for the draw that passed.</p>"
         ),
@@ -347,7 +371,7 @@ def _next_card(payload, game):
     if fresh.get("behind_days"):
         chunks.append(
             f'<p class="warn">Saved history is behind. Latest draw {_e(fresh.get("latest") or "unknown")}, '
-            f'{fresh["behind_days"]} day(s) after the draw that should already have happened '
+            f'{lotto_report.count_phrase(fresh["behind_days"], "day")} after the draw that should already have happened '
             f'({_e(fresh.get("expected") or "")}).</p>'
         )
     if plan.get("known") and plan.get("annuity_label"):
@@ -384,11 +408,13 @@ def _next_card(payload, game):
             chunks.append(f'<h3>{_e(line["strategy"])}</h3>')
             chunks.append(_ball_row(line["whites"], line["bonus"], kind))
             chunks.append("</div>")
-    saved = upcoming.get("lines") or []
+    in_cap = {line["strategy"] for line in play}
+    saved = [line for line in (upcoming.get("lines") or []) if line["strategy"] not in in_cap]
     if saved:
         chunks.append("<details class=\"fold\">")
-        chunks.append(f"<summary>All {len(saved)} strategy lines</summary>")
-        chunks.append('<p class="note">Logged before the sales cutoff. A logged line is not rewritten after that.</p>')
+        chunks.append(f"<summary>Other {lotto_report.count_phrase(len(saved), 'logged line')} (not played)</summary>")
+        chunks.append('<p class="note">Logged before the sales cutoff and scored like the played line. '
+                      'A logged line is not rewritten after that. The random quick pick is the control.</p>')
         for line in saved:
             chunks.append('<div class="pick">')
             chunks.append(f'<h3>{_e(line["strategy"])}</h3>')
@@ -406,11 +432,11 @@ def _next_card(payload, game):
     return "\n".join(chunks)
 
 
-def _overview(payload):
+def _overview(payload, built_at=None):
     return (
         '<div class="overview">'
-        + _next_card(payload, "powerball")
-        + _next_card(payload, "megamillions")
+        + _next_card(payload, "powerball", built_at)
+        + _next_card(payload, "megamillions", built_at)
         + "</div>"
     )
 
@@ -453,7 +479,7 @@ def _draw_card(row, kind, logging_started):
         for line in logged:
             mark = len(winners) == 1 and line is winners[0]
             best_class = " best" if mark else ""
-            badge = '<span class="badge">Best</span>' if mark else ""
+            badge = ' <span class="badge">Best</span>' if mark else ""
             chunks.append(f'<div class="pick{best_class}">')
             chunks.append(f'<h3>{_e(line["strategy"])}{badge}</h3>')
             chunks.append(f'<p class="meta">{_e(_match_bits(line))}</p>')
@@ -511,7 +537,7 @@ def _results_section(payload, game):
             f'(z {row["z_whites"]:+.2f}). Special <strong>{100 * row["special_rate"]:.1f}%</strong> vs '
             f'{100 * row["random_special"]:.1f}% (z {row["z_special"]:+.2f}). '
             f'{_e(_money(row["prize_dollars"]))} prizes vs {_e(_money(row["cost_dollars"]))} cost '
-            f'over {row["draws"]} draw(s).</p></div>'
+            f'over {lotto_report.count_phrase(row["draws"], "draw")}.</p></div>'
         )
     chunks.append("</section>")
     chunks.append('<section class="block"><h2>What we missed</h2>')
@@ -524,7 +550,7 @@ def _results_section(payload, game):
         who = ", ".join(block["closest"])
         special = "hit" if block["closest_special"] else "miss"
         chunks.append(
-            f'<p>Closest at {block["closest_whites"]} white(s), special {_e(special)}: {_e(who)}.</p>')
+            f'<p>Closest at {lotto_report.count_phrase(block["closest_whites"], "white")}, special {_e(special)}: {_e(who)}.</p>')
         if block["unpicked_whites"]:
             chunks.append("<p>No logged line had these winning whites:</p>")
             chunks.append('<div class="balls">' + "".join(_ball(n, "white", False) for n in block["unpicked_whites"]) + "</div>")
@@ -536,7 +562,8 @@ def _results_section(payload, game):
     chunks.append('<section class="block"><h2>What to try next time</h2>')
     chunks.append(
         "<p>Do not retune off the last draw. The adaptive strategy changes a weight only when a "
-        f'walk-forward replay beats the default by z &gt;= {_e(payload.get("z_bar", ""))}. '
+        f'walk-forward replay beats the default by z &gt;= {_e(payload.get("z_adopt", payload.get("z_bar", "")))}, '
+        "a bar corrected for the number of settings it tries. "
         "Logged hits are not an extra training set.</p>")
     note = (payload.get("tuner") or {}).get(game)
     chunks.append(f"<p>{_e(note or 'The adaptive tuner was not run for this copy of the report.')}</p>")
@@ -576,8 +603,8 @@ def _heat_grid(numbers, bonus=False):
     for row in ordered:
         title = (
             f"{row['number']:02d} · {row['tier_label']} · {row['hits']} in the last year · "
-            f"{row['recent_hits']} in the last {row.get('recent_draws', '')} draws · "
-            f"{row['draws_since']} draws since"
+            f"{row['recent_hits']} in the last {lotto_report.count_phrase(row.get('recent_draws') or 0, 'draw')} · "
+            f"{lotto_report.count_phrase(row['draws_since'], 'draw')} since"
         )
         cells.append(
             f'<span class="hball {row["tier"]}{extra}" title="{_e(title)}">{row["number"]:02d}</span>'
@@ -594,7 +621,7 @@ def _heat_table(numbers):
     body = []
     for row in numbers:
         since = "latest draw" if row["draws_since"] == 0 and row["hits"] else (
-            "never in this year" if row["hits"] == 0 else f'{row["draws_since"]} draws'
+            "never in this year" if row["hits"] == 0 else lotto_report.count_phrase(row["draws_since"], "draw")
         )
         body.append(
             "<tr>"
@@ -640,9 +667,9 @@ def _pool_block(prefix, title, stats, bonus=False):
     chunks = [
         f"<h3>{_e(title)}</h3>",
         (
-            f'<p class="note">{stats.get("draws", 0)} draws'
+            f'<p class="note">{lotto_report.count_phrase(stats.get("draws", 0), "draw")}'
             f'{(" from " + _e(stats["first"]) + " to " + _e(stats["last"])) if stats.get("first") else ""}. '
-            f'Typical count about {expected:.1f}. Recent means the last {stats.get("recent_draws") or 0} draws in the window.</p>'
+            f'Typical count about {expected:.1f}. Recent means the last {lotto_report.count_phrase(stats.get("recent_draws") or 0, "draw")} in the window.</p>'
         ),
         _tier_bar(numbers),
         _heat_grid(numbers, bonus=bonus),
@@ -691,7 +718,7 @@ def _heat_section(payload, game):
     return "\n".join(chunks)
 
 
-def _game_panel(payload, game):
+def _game_panel(payload, game, built_at=None):
     prefix = "pb" if game == "powerball" else "mm"
     return f"""
 <div class="switch">
@@ -702,7 +729,7 @@ def _game_panel(payload, game):
     <label for="{prefix}-heat">Hot &amp; cold</label>
   </div>
   <div class="pane {prefix}-results">
-    {_next_card(payload, game)}
+    {_next_card(payload, game, built_at)}
     {_results_section(payload, game)}
   </div>
   <div class="pane {prefix}-heat">
@@ -712,10 +739,39 @@ def _game_panel(payload, game):
 """
 
 
-def render_report(payload, root=""):
+def _money_banner(payload):
+    rows = payload.get("summary") or []
+    if not rows:
+        return ""
+    spent = sum(row.get("cost_dollars") or 0 for row in rows)
+    won = sum(row.get("prize_dollars") or 0 for row in rows)
+    lines = sum(row.get("draws") or 0 for row in rows)
+    jackpots = sum(row.get("jackpots") or 0 for row in rows)
+    per_game = []
+    for game, cfg in GAMES.items():
+        mine = [row for row in rows if row["game"] == game]
+        if mine:
+            per_game.append(
+                f'{_e(cfg["label"])} {_e(_money(sum(r.get("prize_dollars") or 0 for r in mine)))} back on '
+                f'{_e(_money(sum(r.get("cost_dollars") or 0 for r in mine)))}')
+    net = won - spent
+    jackpot_txt = f" plus {lotto_report.count_phrase(jackpots, 'jackpot')}" if jackpots else ""
+    return (
+        '<section class="block money">'
+        '<p class="kicker">Running total</p>'
+        f'<p class="pot">{_e(_money(won))} won on {_e(_money(spent))} of tickets{jackpot_txt}</p>'
+        f'<p class="note">Net {"+" if net >= 0 else "−"}{_e(_money(abs(net)))} across '
+        f'{lotto_report.count_phrase(lines, "scored line")}, counted as if every logged line was played. '
+        f'{"; ".join(per_game)}. Base prizes only.</p>'
+        "</section>"
+    )
+
+
+def render_report(payload, root="", built_at=None):
     """Full daily page. `root` is '' from the site root and '../' from archive pages."""
     body = f"""
 <p class="honesty">{_e(payload.get("honesty") or lotto_heat.HEAT_NOTE)}</p>
+{_money_banner(payload)}
 <div class="tabs">
   <input type="radio" name="gametab" id="tab-both" checked>
   <input type="radio" name="gametab" id="tab-pb">
@@ -730,10 +786,10 @@ def render_report(payload, root=""):
       <p class="kicker">Next picks</p>
       <h2>Both games</h2>
       <p class="note">The line inside the cap is the one to play. Open every strategy line if you want the full spread. A card flips once its draw time has passed.</p>
-      {_overview(payload)}
+      {_overview(payload, built_at)}
     </div>
-    <div class="game game-powerball">{_game_panel(payload, "powerball")}</div>
-    <div class="game game-megamillions">{_game_panel(payload, "megamillions")}</div>
+    <div class="game game-powerball">{_game_panel(payload, "powerball", built_at)}</div>
+    <div class="game game-megamillions">{_game_panel(payload, "megamillions", built_at)}</div>
   </div>
 </div>
 <p class="note">{_e(payload.get("prize_note") or "")}</p>

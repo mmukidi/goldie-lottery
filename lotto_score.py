@@ -308,6 +308,12 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
                 "generated_at": _stamp(now), "version": LOG_VERSION,
                 "weights": format_weights(name, tuned),
             })
+        whites, bonus = predictor.control_line(game, target, cfg)
+        rows.append({
+            "game": game, "target_date": target.isoformat(), "strategy": predictor.CONTROL_NAME,
+            "whites": " ".join(str(n) for n in whites), "bonus": bonus,
+            "generated_at": _stamp(now), "version": LOG_VERSION, "weights": "random",
+        })
         added, status = commit_pick_set(log_file, rows, now=now, actual_known=known)
         messages.append(f"[{cfg['label']}] logged {added} line(s) for {target.isoformat()} ({status})")
     return messages, notes
@@ -525,6 +531,7 @@ def build_scorecard(data_dir, tuner_notes=None, include_tuner=True, now=None):
             "expected": expected.isoformat(),
             "behind_days": behind,
         })
+    import lotto_predictor as predictor
     zs = [abs(row["z_whites"]) for row in strategies] + [abs(row["z_special"]) for row in strategies]
     return {
         "data": data_status,
@@ -534,7 +541,11 @@ def build_scorecard(data_dir, tuner_notes=None, include_tuner=True, now=None):
                     for row in pending],
         "tuner": notes,
         "max_abs_z": round(max(zs), 4) if zs else None,
-        "z_bar": Z_BAR,
+        # Several z-scores are on the card, so the bar is corrected for how many there are.
+        "z_bar": predictor.bonferroni_z(len(zs), floor=Z_BAR) if zs else Z_BAR,
+        "z_tests": len(zs),
+        "z_adopt": predictor.Z_ADOPT,
+        "z_candidates": predictor.N_CANDIDATES,
         "prize_note": (
             "Base prizes only. Power Play is not part of the $2 Powerball line. "
             "The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. "
@@ -551,7 +562,7 @@ def render_markdown(card):
     lines = [
         "# Scorecard",
         "",
-        "Logged lines compared with the draws that actually happened. This is a record, not evidence that the next draw can be predicted. Every combination of a given game has the same odds. A result is treated as chance unless it clears **z >= 2.5**, the same bar the adaptive tuner uses before it changes a weight.",
+        f"Logged lines compared with the draws that actually happened. This is a record, not evidence that the next draw can be predicted. Every combination of a given game has the same odds. A result is treated as chance unless it clears **z >= {card['z_bar']}**. That bar is corrected for the {card.get('z_tests', 0)} z-scores on this card: the best of many scores clears a single-test bar by luck far more often than one score does.",
         "",
         "White-ball chance is **25/69** for Powerball and **25/70** for Mega Millions (five picked numbers times five winning numbers, over the pool). The special ball hits with chance **1/26** and **1/24**. z uses the hypergeometric variance for white matches and the binomial variance for the special ball. The 95% interval is a normal approximation; with only a few scored draws it is wide and can fall outside the possible range.",
         "",
@@ -642,7 +653,7 @@ def render_markdown(card):
         lines.append("")
     lines.extend(["## What to try next time", ""])
     lines.append(
-        "Do not retune off the last draw. The adaptive strategy already replays earlier draws, searches a small weight grid, and adopts a change only when it beats the default by **z >= 2.5**. Logged hits and misses are not an extra training set. If the note below keeps the default, that is the result, not a placeholder.")
+        f"Do not retune off the last draw. The adaptive strategy already replays earlier draws, searches a small weight grid, and adopts a change only when it beats the default by **z >= {card.get('z_adopt', Z_BAR)}** (corrected for the {card.get('z_candidates', 0)} settings it tries). Logged hits and misses are not an extra training set. If the note below keeps the default, that is the result, not a placeholder.")
     lines.append("")
     if not card["tuner"]:
         lines.append("The adaptive tuner was not run for this copy of the report.")
@@ -654,7 +665,7 @@ def render_markdown(card):
     if card["missed"]:
         lines.append("")
         lines.append(
-            "On the latest scored draw for each game, the winning balls that nobody picked are spread across the buckets in the table above. One draw's hot or overdue labels are not a reason to add a rule. A cluster would still have to clear the z >= 2.5 bar on the walk-forward tuner before any weight moved.")
+            f"On the latest scored draw for each game, the winning balls that nobody picked are spread across the buckets in the table above. One draw's hot or overdue labels are not a reason to add a rule. A cluster would still have to clear the z >= {card.get('z_adopt', Z_BAR)} bar on the walk-forward tuner before any weight moved.")
     lines.extend(["", "## Waiting on a draw", ""])
     if not card["pending"]:
         lines.append("No logged lines are waiting on a result.")

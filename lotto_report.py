@@ -17,7 +17,8 @@ from lotto_score import read_picks, score_line
 SITE_URL = "https://mmukidi.github.io/goldie-lottery/"
 HONESTY = (
     "Every combination has the same odds. This is a record of guesses logged before the draw, "
-    "not a forecast. A result is treated as chance unless it clears z >= 2.5."
+    "not a forecast. A result is treated as chance unless it clears a z bar corrected for how many "
+    "results were tested (about z >= 3)."
 )
 # Advertised annuity jackpot → how many upcoming drawings to budget, and how many
 # lines on each. The cap stops at 3 and 3 so a huge pot does not become an open spend.
@@ -337,6 +338,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         "summary": summary,
         "max_abs_z": scorecard.get("max_abs_z"),
         "z_bar": scorecard.get("z_bar", lotto_score.Z_BAR),
+        "z_adopt": scorecard.get("z_adopt", lotto_score.Z_BAR),
         "missed": scorecard.get("missed") or [],
         "tuner": scorecard.get("tuner") or {},
         "site_url": SITE_URL,
@@ -527,7 +529,8 @@ def _game_md(game, payload):
     lines.extend(["### What to try next time", ""])
     lines.append(
         "Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward "
-        f"replay beats the default by z >= {payload['z_bar']}. Logged hits are not an extra training set.")
+        f"replay beats the default by z >= {payload.get('z_adopt', payload['z_bar'])}, a bar corrected for the "
+        "number of settings it tries. Logged hits are not an extra training set.")
     lines.append("")
     note = (payload.get("tuner") or {}).get(game)
     lines.append(note or "The adaptive tuner was not run for this copy of the report.")

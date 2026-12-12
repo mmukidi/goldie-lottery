@@ -194,10 +194,23 @@ STRATEGY_HELP = {
     "Overdue gaps": "Numbers unseen the longest; bonus ball unseen the longest.",
     "Hot streak (fast decay)": "Recent draws weighted heavily (half-life 8 draws).",
     "Pair affinity": "Combo whose numbers have appeared together most often.",
+    "Random quick pick (control)": "Uniform random line, seeded by game and draw date. It is the control: if no strategy beats it over time, none of them is doing anything.",
     "Adaptive (self-tuning)": "Re-tunes the formula's weights and hot-streak speed on recent draws (walk-forward); only adopts a change if it beats the default by a wide statistical margin.",
 }
 ADAPTIVE_NAME = "Adaptive (self-tuning)"
-ALL_NAMES = [n for n, _ in STRATEGIES] + [ADAPTIVE_NAME]
+CONTROL_NAME = "Random quick pick (control)"
+ALL_NAMES = [n for n, _ in STRATEGIES] + [ADAPTIVE_NAME, CONTROL_NAME]
+
+
+def control_line(game, target, cfg):
+    """A uniform random line, the same every time for one game and draw date.
+
+    It is logged and scored like any strategy but never played inside the spending
+    cap. It does not avoid numbers other lines took, so it stays truly uniform.
+    """
+    rng = random.Random(f"{game}:{target.isoformat()}")
+    whites = sorted(rng.sample(range(1, cfg["whites"] + 1), 5))
+    return whites, rng.randint(1, cfg["bonus"])
 
 # --------------------------------------------------------------------------- history window
 def history_for(draws, target, days, cfg):
@@ -210,15 +223,27 @@ def history_for(draws, target, days, cfg):
 # numbers that actually won, and searches a small grid of weights / hot-streak speeds for the
 # setting that ranked the winners best. The metric is the average rank of the winning numbers
 # as a share of the pool (0 = always ranked first, 0.50 = no better than random).
-# Because lottery draws are random, most grid settings will only look better by luck. So a
-# change is adopted only when it beats the default by z >= Z_ADOPT (about 99.4% confidence
-# for a single test, still strict after trying ~38 settings). Otherwise the default is kept.
+# Because lottery draws are random, most grid settings will only look better by luck, and
+# the best of ~38 tries looks better by luck far more often than any single one. A fixed
+# z >= 2.5 bar (p = 0.006 for one test) lets a pure-luck setting through about 1 time in 4
+# when 38 are tried. So the bar is Bonferroni-corrected for the number of settings tried:
+# a change is adopted only when it beats the default by z >= Z_ADOPT (about 3.0), which
+# keeps the chance of adopting noise near 5% per tuning run. Otherwise the default is kept.
 GRID_WEIGHTS = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (.45, .25, .30), (.5, .25, .25), (.25, .5, .25),
                 (.25, .25, .5), (.34, .33, .33), (.6, .2, .2), (.2, .2, .6), (0, .5, .5),
                 (.5, 0, .5), (.5, .5, 0)]
 GRID_HALF = [8, 20, 40]
 DEFAULT_PARAMS = (0.45, 0.25, 0.30, 20)
-Z_ADOPT = 2.5
+N_CANDIDATES = len(GRID_WEIGHTS) * len(GRID_HALF) - 1
+
+
+def bonferroni_z(tests, alpha=0.05, floor=2.5):
+    """One-sided z bar that keeps the family-wise false-positive rate near `alpha`."""
+    tests = max(1, int(tests))
+    return round(max(floor, statistics.NormalDist().inv_cdf(1 - alpha / tests)), 2)
+
+
+Z_ADOPT = bonferroni_z(N_CANDIDATES)
 
 def rank_pct(scores, winners):
     order = sorted(scores, key=scores.get, reverse=True)
@@ -433,8 +458,9 @@ def learn_note(tuned):
         if x["adopted"]:
             wf, wd, wh, half = x["params"]
             return (f"{label}: adopted weights freq {wf:.2f}/due {wd:.2f}/hot {wh:.2f}, half-life {half} "
-                    f"(winners ranked in top {100 * x['chosen_metric']:.1f}% vs {100 * x['default_metric']:.1f}% default)")
-        return (f"{label}: no setting beat the default by a reliable margin (best looked like z={x['z']:.1f}, needs {Z_ADOPT}); "
+                    f"(z={x['z']:.2f}, bar {Z_ADOPT} after {N_CANDIDATES} settings tried; "
+                    f"winners ranked in top {100 * x['chosen_metric']:.1f}% vs {100 * x['default_metric']:.1f}% default)")
+        return (f"{label}: no setting beat the default by a reliable margin (best of {N_CANDIDATES} settings looked like z={x['z']:.2f}, needs {Z_ADOPT}); "
                 f"winners ranked in top {100 * x['default_metric']:.1f}% on average; random = 50%")
     return one(w, "white balls") + " | " + one(b, "bonus ball")
 

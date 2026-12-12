@@ -2,12 +2,12 @@ name: Refresh draws and publish site
 
 on:
   schedule:
-    # Off the top of the hour. GitHub often delays or drops a single :00 cron.
-    # 11:20 UTC is 6:20 AM EST / 7:20 AM EDT, after the ~11 PM ET draws.
-    # 16:20 UTC is 11:20 AM EST / 12:20 PM EDT, a backup if the first run is missed.
-    # Both runs are idempotent: an existing pick set is left unchanged.
-    - cron: "20 11 * * *"
-    - cron: "20 16 * * *"
+    # Every hour, off the top of the hour. GitHub delays scheduled runs by hours at
+    # times and drops some entirely (runs meant for 11:20 UTC have started at 04:18
+    # and 08:15), so two fixed runs a day left draws and pick sets missing.
+    # Every run is idempotent: an existing pick set is left unchanged, and the repo
+    # only gets a commit when something under data/ changed.
+    - cron: "17 * * * *"
   workflow_dispatch:
   pull_request:
   push:
@@ -42,6 +42,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      issues: write
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -58,13 +59,49 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports
-          if git diff --cached --quiet; then
-            echo "No data or report changes to commit."
+          # Commit only when the record changed (a new draw, a new pick set, a score,
+          # a jackpot). The reports carry an "updated" clock that changes every run;
+          # the site below is still rebuilt and deployed on every run.
+          if git diff --quiet -- data && [ -z "$(git ls-files --others --exclude-standard data)" ]; then
+            echo "No data changes to commit."
           else
+            git add data reports
             git commit -m "Refresh Powerball and Mega Millions draws and daily report"
             git pull --rebase origin main
             git push origin HEAD:main
+          fi
+      - name: Mirror the record to the Google Sheet
+        # Skipped (with a log line) until the two secrets are added. See lotto_sheet.py.
+        continue-on-error: true
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ] && [ -n "$GOOGLE_SHEET_ID" ]; then
+            python -m pip install "gspread>=6,<7"
+          fi
+          python lotto_sheet.py
+      - name: Health check (missing draws or missing picks)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python lotto_health.py --out health.md
+          title="Lottery record needs attention"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number' || true)
+          if grep -q '^- All draws are current' health.md; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "$(cat health.md)"
+            fi
+          elif [ -n "$open" ]; then
+            # Comment only when the list of problems changed, not on every hourly run.
+            last=$(gh issue view "$open" --json body,comments --jq '([.body] + [.comments[].body]) | last')
+            if [ "$(printf '%s\n' "$last" | grep '^- ' | sed 's/ [0-9]* hours after/ … after/')" != \
+                 "$(grep '^- ' health.md | sed 's/ [0-9]* hours after/ … after/')" ]; then
+              gh issue comment "$open" --body-file health.md
+            fi
+          else
+            gh issue create --title "$title" --body-file health.md
           fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

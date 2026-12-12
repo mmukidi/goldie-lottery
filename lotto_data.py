@@ -26,6 +26,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 
@@ -342,13 +343,16 @@ def _message(game, stats, latest, now, feed_error):
     cfg = GAMES[game]
     if feed_error:
         text = f"could not reach the lottery feed ({feed_error}); using saved data"
-    elif stats["feed"] or stats["archive"]:
+    elif stats["feed"] or stats["archive"] or stats["official"]:
         parts = []
         if stats["feed"]:
             parts.append(f"{stats['feed']} from the feed")
+        if stats["official"]:
+            parts.append(f"{stats['official']} from the official results page")
         if stats["archive"]:
             parts.append(f"{stats['archive']} from local archives")
-        text = f"added {stats['feed'] + stats['archive']} draw(s) ({', '.join(parts)})"
+        total = stats["feed"] + stats["archive"] + stats["official"]
+        text = f"added {total} draw(s) ({', '.join(parts)})"
     else:
         text = "already up to date"
     if stats["multipliers"]:
@@ -374,14 +378,18 @@ def _message(game, stats, latest, now, feed_error):
 
 
 def _empty_stats():
-    return {"feed": 0, "archive": 0, "bad": 0, "ignored": 0, "conflicts": 0, "multipliers": 0,
-            "examples": [], "conflict_examples": []}
+    return {"feed": 0, "archive": 0, "official": 0, "bad": 0, "ignored": 0, "conflicts": 0,
+            "multipliers": 0, "examples": [], "conflict_examples": []}
 
 
-def refresh(data_dir, games=None, fetch=None, now=None):
+def refresh(data_dir, games=None, fetch=None, now=None, official=None):
     """Merge archives and the NY feed into the canonical files.
 
     `fetch(dataset) -> list[dict]` overrides the network call (tests pass a fake).
+    When the feed is still missing the last expected draw, the official results
+    page fills the gap (`official(game) -> list[draw]` overrides it; tests that pass
+    `fetch` but not `official` stay offline). A date already stored is never
+    overwritten, so the feed and the official page cannot fight over a draw.
     Returns a list of result dicts, one per game.
     """
     games = list(games or GAMES)
@@ -411,12 +419,24 @@ def refresh(data_dir, games=None, fetch=None, now=None):
                     stats["examples"].append("unparseable feed row")
                 continue
             _consider(store, parsed, "feed", stats, count_new=True)
+        official_error = None
+        latest = max(store["by_date"]) if store["by_date"] else None
+        if latest is None or latest < last_expected_draw(game, now):
+            grab = official if official is not None else (None if fetch is not None else fetch_official)
+            if grab is not None:
+                try:
+                    for draw in grab(game):
+                        _consider(store, draw, "official", stats, count_new=True)
+                except Exception as exc:
+                    official_error = f"{type(exc).__name__}: {exc}"
         _publish(game, data_dir, store["by_date"])
         latest = max(store["by_date"]) if store["by_date"] else None
         results.append({
             "game": game,
-            "added": stats["feed"] + stats["archive"],
+            "added": stats["feed"] + stats["archive"] + stats["official"],
             "added_feed": stats["feed"],
+            "added_official": stats["official"],
+            "official_error": official_error,
             "added_archive": stats["archive"],
             "bad": stats["bad"],
             "ignored": stats["ignored"],
@@ -425,7 +445,8 @@ def refresh(data_dir, games=None, fetch=None, now=None):
             "failed": feed_error is not None,
             "examples": list(stats["examples"]),
             "conflict_examples": list(stats["conflict_examples"]),
-            "message": _message(game, stats, latest, now, feed_error),
+            "message": _message(game, stats, latest, now, feed_error)
+            + (f"; official results page failed ({official_error})" if official_error else ""),
         })
     return results
 
@@ -475,6 +496,64 @@ def fetch_all(dataset, where=None, page_size=1000):
         offset += page_size
         if offset > 50000:
             return rows
+
+
+# ---------------------------------------------------------------- official fallback
+# NY Open Data sometimes posts a draw many hours late. These official pages are only
+# read when the feed is still missing the last expected draw.
+VA_POWERBALL_URL = "https://www.valottery.com/api/v1/downloadall?gameId=20"
+
+
+def parse_va_powerball(text, limit=10):
+    """Virginia Lottery's plain-text Powerball history: `12/9/2026; 11,19,46,47,60; Powerball: 5`."""
+    draws = []
+    pattern = re.compile(
+        r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*;\s*([\d,\s]+?)\s*;\s*Powerball:\s*(\d+)", re.M)
+    for match in pattern.finditer(text or ""):
+        month, day, year = (int(x) for x in match.group(1, 2, 3))
+        whites = [int(x) for x in match.group(4).replace(" ", "").split(",") if x]
+        if len(whites) != 5:
+            continue
+        draws.append((dt.date(year, month, day), sorted(whites), int(match.group(5)), None))
+        if len(draws) >= limit:
+            break
+    if not draws:
+        raise ValueError("valottery.com Powerball file had no draws")
+    return draws
+
+
+def parse_megamillions_latest(payload):
+    """The latest draw from the Mega Millions draw service (same call as the jackpot)."""
+    text = payload or ""
+    if "<" in text[:80]:
+        start, end = text.find("{"), text.rfind("}")
+        text = text[start:end + 1] if 0 <= start < end else ""
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("megamillions feed has no drawing") from exc
+    drawing = data.get("Drawing") or data.get("drawing") if isinstance(data, dict) else None
+    if not isinstance(drawing, dict):
+        raise ValueError("megamillions feed has no drawing")
+    when = dt.date.fromisoformat(str(_jackpot_field(drawing, "PlayDate"))[:10])
+    whites = sorted(int(_jackpot_field(drawing, f"N{i}")) for i in range(1, 6))
+    bonus = int(_jackpot_field(drawing, "MBall"))
+    raw_mult = _jackpot_field(drawing, "Megaplier")
+    try:
+        mult = int(raw_mult) if raw_mult is not None else None
+    except (TypeError, ValueError):
+        mult = None
+    return [(when, whites, bonus, mult if mult and mult > 0 else None)]
+
+
+def fetch_official(game, get_text=None):
+    """Recent draws from an official results page, as (date, whites, bonus, multiplier)."""
+    get_text = get_text or _http_text
+    if game == "powerball":
+        return parse_va_powerball(get_text(VA_POWERBALL_URL))
+    if game == "megamillions":
+        return parse_megamillions_latest(get_text(MEGA_JACKPOT_URL))
+    raise KeyError(game)
 
 
 def update_data(game, data_dir, fetch=None, now=None):
