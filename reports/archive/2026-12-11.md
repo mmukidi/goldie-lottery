@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Friday, December 11, 2026, 12:23 AM ET
+Last updated: Friday, December 11, 2026, 11:19 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -14,7 +14,7 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 Saturday, December 12, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$20 million**. Cash value about $8.4 million.
+Advertised jackpot **$20 million**. Cash value about $8.6 million.
 
 **Play 1 line on the next drawing.** Tonight is $2. The full cap, if you follow every date below, is $2.
 
@@ -126,13 +126,13 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 ### Next draw
 
-Friday, December 11, 2026. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
+Tuesday, December 15, 2026. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$50 million**. Cash value about $20.9 million.
+Advertised jackpot **$60 million**. Cash value about $25.4 million.
 
 **Play 1 line on the next drawing.** Tonight is $5. The full cap, if you follow every date below, is $5.
 
-Dates in this cap: Friday, December 11, 2026.
+Dates in this cap: Tuesday, December 15, 2026.
 
 The ladder uses the advertised annuity jackpot, which is the number in the headlines. The cash value is what a lump-sum prize is closer to, and it is lower. Under $100 million: 1 line on the next drawing. $100 million up to $200 million: 2 lines on that drawing. $200 million up to $500 million: 2 lines on each of the next 2 drawings. $500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots.
 
@@ -144,11 +144,11 @@ Lines inside the cap:
 
 Every saved line for this draw:
 
-- Formula (frequency + due + hot): 10 30 48 49 51 + 12
-- Balanced profile: 13 30 36 49 51 + 12
-- Overdue gaps: 01 20 39 60 69 + 09
-- Hot streak (fast decay): 10 33 42 45 49 + 21
-- Pair affinity: 10 34 48 49 59 + 12
+- Formula (frequency + due + hot): 26 30 48 49 51 + 16
+- Balanced profile: 16 22 34 43 63 + 07
+- Overdue gaps: 01 09 47 50 60 + 09
+- Hot streak (fast decay): 10 29 42 45 57 + 21
+- Pair affinity: 05 13 25 52 68 + 06
 - Adaptive (self-tuning): 20 33 36 39 69 + 12
 
 ### Latest winning draw

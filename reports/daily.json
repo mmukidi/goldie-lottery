@@ -1,6 +1,6 @@
 {
-  "updated": "Friday, December 11, 2026, 12:23 AM ET",
-  "updated_display": "Friday, December 11, 2026, 12:23 AM ET",
+  "updated": "Friday, December 11, 2026, 11:19 PM ET",
+  "updated_display": "Friday, December 11, 2026, 11:19 PM ET",
   "date": "2026-12-11",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
@@ -379,9 +379,9 @@
       ],
       "plan": {
         "annuity": 20000000,
-        "cash": 8400000,
+        "cash": 8600000,
         "annuity_label": "$20 million",
-        "cash_label": "$8.4 million",
+        "cash_label": "$8.6 million",
         "drawings": 1,
         "lines_per_drawing": 1,
         "known": true,
@@ -415,45 +415,45 @@
       "game": "megamillions",
       "label": "Mega Millions",
       "bonus_name": "Mega Ball",
-      "date": "2026-12-11",
-      "pretty": "Friday, December 11, 2026",
-      "following_pretty": "Tuesday, December 15, 2026",
-      "draw_at": "2026-12-11T23:00:00-05:00",
+      "date": "2026-12-15",
+      "pretty": "Tuesday, December 15, 2026",
+      "following_pretty": "Friday, December 18, 2026",
+      "draw_at": "2026-12-15T23:00:00-05:00",
       "draw_time": "11:00 PM ET",
       "cutoff": "10:00 PM ET",
       "lines": [
         {
           "strategy": "Formula (frequency + due + hot)",
           "whites": [
-            10,
+            26,
             30,
             48,
             49,
             51
           ],
-          "bonus": 12,
+          "bonus": 16,
           "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
         },
         {
           "strategy": "Balanced profile",
           "whites": [
-            13,
-            30,
-            36,
-            49,
-            51
+            16,
+            22,
+            34,
+            43,
+            63
           ],
-          "bonus": 12,
+          "bonus": 7,
           "weights": "fixed"
         },
         {
           "strategy": "Overdue gaps",
           "whites": [
             1,
-            20,
-            39,
-            60,
-            69
+            9,
+            47,
+            50,
+            60
           ],
           "bonus": 9,
           "weights": "fixed"
@@ -462,10 +462,10 @@
           "strategy": "Hot streak (fast decay)",
           "whites": [
             10,
-            33,
+            29,
             42,
             45,
-            49
+            57
           ],
           "bonus": 21,
           "weights": "fixed"
@@ -473,13 +473,13 @@
         {
           "strategy": "Pair affinity",
           "whites": [
-            10,
-            34,
-            48,
-            49,
-            59
+            5,
+            13,
+            25,
+            52,
+            68
           ],
-          "bonus": 12,
+          "bonus": 6,
           "weights": "fixed"
         },
         {
@@ -496,10 +496,10 @@
         }
       ],
       "plan": {
-        "annuity": 50000000,
-        "cash": 20900000,
-        "annuity_label": "$50 million",
-        "cash_label": "$20.9 million",
+        "annuity": 60000000,
+        "cash": 25400000,
+        "annuity_label": "$60 million",
+        "cash_label": "$25.4 million",
         "drawings": 1,
         "lines_per_drawing": 1,
         "known": true,
@@ -507,10 +507,10 @@
         "tonight": 5,
         "total": 5,
         "dates": [
-          "2026-12-11"
+          "2026-12-15"
         ],
         "date_labels": [
-          "Friday, December 11, 2026"
+          "Tuesday, December 15, 2026"
         ],
         "play": [
           {
@@ -4290,8 +4290,8 @@
       "game": "megamillions",
       "label": "Mega Millions",
       "latest": "2026-12-08",
-      "expected": "2026-12-08",
-      "behind_days": 0
+      "expected": "2026-12-11",
+      "behind_days": 3
     }
   ],
   "summary": [
@@ -4853,8 +4853,8 @@
     }
   ],
   "tuner": {
-    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%",
-    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%"
+    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%",
+    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%"
   },
   "site_url": "https://mmukidi.github.io/goldie-lottery/"
 }

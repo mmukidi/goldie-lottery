@@ -11,8 +11,8 @@
       "game": "megamillions",
       "label": "Mega Millions",
       "latest": "2026-12-08",
-      "expected": "2026-12-08",
-      "behind_days": 0
+      "expected": "2026-12-11",
+      "behind_days": 3
     }
   ],
   "strategies": [
@@ -655,11 +655,53 @@
       "strategy": "Adaptive (self-tuning)",
       "whites": "3 18 44 57 58",
       "bonus": "23"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-15",
+      "strategy": "Formula (frequency + due + hot)",
+      "whites": "26 30 48 49 51",
+      "bonus": "16"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-15",
+      "strategy": "Balanced profile",
+      "whites": "16 22 34 43 63",
+      "bonus": "7"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-15",
+      "strategy": "Overdue gaps",
+      "whites": "1 9 47 50 60",
+      "bonus": "9"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-15",
+      "strategy": "Hot streak (fast decay)",
+      "whites": "10 29 42 45 57",
+      "bonus": "21"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-15",
+      "strategy": "Pair affinity",
+      "whites": "5 13 25 52 68",
+      "bonus": "6"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-15",
+      "strategy": "Adaptive (self-tuning)",
+      "whites": "20 33 36 39 69",
+      "bonus": "12"
     }
   ],
   "tuner": {
-    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%",
-    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%"
+    "megamillions": "white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%",
+    "powerball": "white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%"
   },
   "max_abs_z": 1.1158,
   "z_bar": 2.5,

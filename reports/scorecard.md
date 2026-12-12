@@ -9,7 +9,7 @@ Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Mill
 ## Data
 
 - **Powerball:** latest draw 2026-12-09, current through the last expected draw 2026-12-09.
-- **Mega Millions:** latest draw 2026-12-08, current through the last expected draw 2026-12-08.
+- **Mega Millions:** latest draw 2026-12-08, 3 day(s) behind the last expected draw 2026-12-11.
 
 ## By strategy
 
@@ -92,3 +92,9 @@ On the latest scored draw for each game, the winning balls that nobody picked ar
 | Powerball | 2026-12-12 | Hot streak (fast decay) | 1 19 38 60 68 | 19 |
 | Powerball | 2026-12-12 | Pair affinity | 6 17 27 48 50 | 5 |
 | Powerball | 2026-12-12 | Adaptive (self-tuning) | 3 18 44 57 58 | 23 |
+| Mega Millions | 2026-12-15 | Formula (frequency + due + hot) | 26 30 48 49 51 | 16 |
+| Mega Millions | 2026-12-15 | Balanced profile | 16 22 34 43 63 | 7 |
+| Mega Millions | 2026-12-15 | Overdue gaps | 1 9 47 50 60 | 9 |
+| Mega Millions | 2026-12-15 | Hot streak (fast decay) | 10 29 42 45 57 | 21 |
+| Mega Millions | 2026-12-15 | Pair affinity | 5 13 25 52 68 | 6 |
+| Mega Millions | 2026-12-15 | Adaptive (self-tuning) | 20 33 36 39 69 | 12 |
