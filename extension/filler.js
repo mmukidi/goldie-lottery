@@ -20,7 +20,7 @@
   "use strict";
 
   const SITE = "https://mmukidi.github.io/goldie-lottery";
-  const LOGIC_VERSION = 2;
+  const LOGIC_VERSION = 3;
 
   // ---------------------------------------------------------------- page check + loader
   const PATH = location.pathname.toLowerCase();
@@ -263,6 +263,56 @@
     for (let k = 0; k < count; k++) { await activate(k); await wipeActive(); }
   }
 
+  // ---------------------------------------------------------------- my numbers
+  // Range for each game (current matrix): Powerball 5 of 1-69 + 1 of 1-26;
+  // Mega Millions 5 of 1-70 + 1 of 1-24.
+  const RANGE = GAME === "megamillions" ? { white: 70, bonus: 24 } : { white: 69, bonus: 26 };
+
+  /**
+   * Read one line typed by a person. Accepts "3 21 42 44 58 + 23", "3,21,42,44,58 PB 23",
+   * "03-21-42-44-58 mb 7" or just six numbers (the last is the bonus ball).
+   * Returns { line } or { error }.
+   */
+  function parseLine(text, range = RANGE) {
+    const raw = String(text || "").trim();
+    if (!raw) return { error: "Empty line." };
+    const split = raw.split(/\+|\b(?:pb|powerball|mb|mega\s*ball|mega|bonus)\b/i);
+    let whites, bonus;
+    const nums = (s) => (s.match(/\d+/g) || []).map(Number);
+    if (split.length > 1) {
+      whites = nums(split.slice(0, -1).join(" "));
+      const b = nums(split[split.length - 1]);
+      if (b.length !== 1) return { error: `Put exactly one ${BONUS} after "+" (found ${b.length}).` };
+      bonus = b[0];
+    } else {
+      const all = nums(raw);
+      if (all.length !== 6) return { error: `Enter 5 numbers and 1 ${BONUS} (found ${all.length} number${all.length === 1 ? "" : "s"}).` };
+      whites = all.slice(0, 5); bonus = all[5];
+    }
+    if (whites.length !== 5) return { error: `Enter exactly 5 white balls (found ${whites.length}).` };
+    const bad = whites.filter((n) => n < 1 || n > range.white);
+    if (bad.length) return { error: `White balls must be 1-${range.white} (${bad.join(", ")} is out of range).` };
+    if (new Set(whites).size !== 5) return { error: "The 5 white balls must all be different." };
+    if (bonus < 1 || bonus > range.bonus) return { error: `${BONUS} must be 1-${range.bonus} (${bonus} is out of range).` };
+    return { line: { whites: [...whites].sort((a, b) => a - b), bonus, strategy: "My numbers", mine: true } };
+  }
+
+  /** Several lines at once: new lines or ";" separate them. */
+  function parseMany(text, range = RANGE) {
+    return String(text || "").split(/[\n;]+/).map((s) => s.trim()).filter(Boolean)
+      .map((s) => ({ text: s, ...parseLine(s, range) }));
+  }
+
+  const SAVE_KEY = `goldie-my-numbers-${GAME}`;
+  function loadSaved() {
+    try { return (JSON.parse(localStorage.getItem(SAVE_KEY) || "[]") || []).filter((l) => parseLine(lineText(l)).line); }
+    catch (e) { return []; }
+  }
+  function storeSaved(lines) {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(lines.map((l) => ({ whites: l.whites, bonus: l.bonus })))); }
+    catch (e) { /* ignore */ }
+  }
+
   // ---------------------------------------------------------------- the panel
   let logBox;
   function log(text) {
@@ -272,112 +322,257 @@
     logBox.appendChild(p);
     logBox.scrollTop = logBox.scrollHeight;
   }
-  function el(tag, style, text) {
+  function el(tag, cls, text) {
     const e = document.createElement(tag);
-    if (style) e.style.cssText = style;
+    if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
   }
+  function balls(line) {
+    const wrap = el("span", "gp-balls");
+    for (const n of line.whites) wrap.appendChild(el("span", "gp-ball", pad(n)));
+    wrap.appendChild(el("span", "gp-ball gp-bonus", pad(line.bonus)));
+    return wrap;
+  }
+
+  const ACCENT = GAME === "megamillions" ? "#d4a017" : "#d6202f";
+  const CSS = `
+  #goldie-panel{position:fixed;left:12px;bottom:12px;z-index:2147483647;width:350px;max-height:calc(100vh - 24px);
+    display:flex;flex-direction:column;background:#fff;color:#1c1917;border-radius:16px;
+    box-shadow:0 12px 40px rgba(0,0,0,.28);font:13px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden}
+  #goldie-panel *{box-sizing:border-box}
+  #goldie-panel .gp-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:${ACCENT};color:#fff}
+  #goldie-panel .gp-head strong{flex:1;font-size:14px}
+  #goldie-panel .gp-icon{border:0;background:rgba(255,255,255,.2);color:#fff;width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+  #goldie-panel .gp-body{padding:10px 12px;overflow:auto}
+  #goldie-panel .gp-plan{background:#f5f5f4;border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:8px}
+  #goldie-panel .gp-plan b{font-size:13px}
+  #goldie-panel .gp-muted{color:#78716c;font-size:11px}
+  #goldie-panel .gp-warn{color:#92400e}
+  #goldie-panel h4{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#57534e}
+  #goldie-panel .gp-row{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:10px;cursor:pointer}
+  #goldie-panel .gp-row:hover{background:#fafaf9}
+  #goldie-panel .gp-row input{width:16px;height:16px;accent-color:${ACCENT};flex:none}
+  #goldie-panel .gp-row .gp-name{display:block;font-size:11px;color:#78716c}
+  #goldie-panel .gp-row .gp-x{margin-left:auto;border:0;background:none;color:#a8a29e;cursor:pointer;font-size:16px}
+  #goldie-panel .gp-balls{display:inline-flex;gap:3px}
+  #goldie-panel .gp-ball{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;
+    border:1.5px solid #d6d3d1;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+  #goldie-panel .gp-bonus{background:${ACCENT};border-color:${ACCENT};color:#fff}
+  #goldie-panel .gp-entry{display:flex;gap:6px}
+  #goldie-panel .gp-entry textarea{flex:1;resize:vertical;min-height:34px;max-height:90px;border:1.5px solid #d6d3d1;border-radius:10px;
+    padding:7px 9px;font:13px/1.3 ui-monospace,Menlo,monospace}
+  #goldie-panel .gp-entry textarea:focus{outline:none;border-color:${ACCENT}}
+  #goldie-panel .gp-entry textarea.gp-bad{border-color:#dc2626}
+  #goldie-panel .gp-help{font-size:11px;color:#78716c;margin-top:3px}
+  #goldie-panel .gp-feedback{font-size:12px;margin-top:4px;min-height:16px}
+  #goldie-panel .gp-feedback .gp-ok{color:#15803d}
+  #goldie-panel .gp-feedback .gp-err{color:#dc2626}
+  #goldie-panel .gp-small{display:flex;align-items:center;gap:6px;font-size:12px;color:#57534e;margin-top:4px;cursor:pointer}
+  #goldie-panel .gp-btn{border:0;border-radius:999px;padding:9px 12px;font-weight:700;cursor:pointer}
+  #goldie-panel .gp-primary{background:#1c1917;color:#fff;flex:1}
+  #goldie-panel .gp-secondary{background:#fff;color:#1c1917;border:1.5px solid #1c1917}
+  #goldie-panel .gp-add{background:${ACCENT};color:#fff;padding:0 14px}
+  #goldie-panel .gp-btn:disabled{opacity:.45;cursor:default}
+  #goldie-panel .gp-foot{border-top:1px solid #e7e5e4;padding:10px 12px;background:#fff}
+  #goldie-panel .gp-total{font-size:12px;margin-bottom:8px}
+  #goldie-panel .gp-log{max-height:110px;overflow:auto;font-size:12px;color:#44403c;margin-top:8px}
+  #goldie-panel .gp-log:empty{display:none}
+  #goldie-panel.gp-min .gp-body,#goldie-panel.gp-min .gp-foot{display:none}
+  `;
 
   async function buildPanel() {
-    const panel = el("div", "position:fixed;left:12px;bottom:12px;z-index:2147483647;width:320px;" +
-      "background:#fff;color:#1c1917;border:2px solid #1c1917;border-radius:14px;padding:12px;" +
-      "font:13px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)");
-    panel.id = "goldie-panel";
-    const head = el("div", "display:flex;justify-content:space-between;align-items:center;margin-bottom:4px");
-    head.appendChild(el("strong", "font-size:14px", `Goldie picks · ${LABEL}`));
-    const hide = el("button", "border:0;background:none;font-size:18px;cursor:pointer", "×");
-    hide.title = "Hide";
-    hide.onclick = () => panel.remove();
-    head.appendChild(hide);
-    panel.appendChild(head);
-    const body = el("div");
-    panel.appendChild(body);
-    logBox = el("div", "max-height:120px;overflow:auto;font-size:12px;color:#44403c;margin-top:8px");
-    panel.appendChild(logBox);
-    panel.appendChild(el("div", "font-size:10px;color:#a8a29e;margin-top:4px",
-      `logic v${LOGIC_VERSION} · ${window.__goldieRemote === "site" ? "from the site" : "built-in copy"}`));
+    const style = el("style"); style.textContent = CSS; document.head.appendChild(style);
+    const panel = el("div"); panel.id = "goldie-panel";
+    const head = el("div", "gp-head");
+    head.appendChild(el("strong", "", `Goldie picks · ${LABEL}`));
+    const min = el("button", "gp-icon", "–"); min.title = "Minimise";
+    min.onclick = () => { panel.classList.toggle("gp-min"); min.textContent = panel.classList.contains("gp-min") ? "+" : "–"; };
+    const close = el("button", "gp-icon", "×"); close.title = "Hide until the page reloads";
+    close.onclick = () => panel.remove();
+    head.appendChild(min); head.appendChild(close);
+    const body = el("div", "gp-body");
+    const foot = el("div", "gp-foot");
+    panel.appendChild(head); panel.appendChild(body); panel.appendChild(foot);
     document.body.appendChild(panel);
 
-    let feed;
+    let feed = null;
     try {
       const res = await fetch(`${PICKS_URL}?t=${Date.now()}`, { cache: "no-store" });
       feed = await res.json();
-    } catch (e) {
-      body.textContent = "Could not load picks.json from the Goldie site.";
-      return;
-    }
-    const draw = (feed.draws || []).find((d) => d.game === GAME);
-    if (!draw || !(draw.lines || []).length) { body.textContent = "No logged picks for the next draw yet."; return; }
-    const plan = draw.plan || {};
-    const planned = (draw.lines || []).filter((l) => l.played).sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    } catch (e) { feed = null; }
+    const draw = feed && (feed.draws || []).find((d) => d.game === GAME);
+    const plan = (draw && draw.plan) || {};
     const price = plan.price || (GAME === "megamillions" ? 5 : 2);
+    const picks = (draw && draw.lines) || [];
+    const planned = picks.filter((l) => l.played).sort((a, b) => (a.rank || 99) - (b.rank || 99));
 
-    const info = el("div", "background:#f5f5f4;border-radius:10px;padding:8px;margin-bottom:6px;font-size:12px");
-    info.appendChild(el("div", "font-weight:700;font-size:13px",
-      `Plan: play ${planned.length} line${planned.length === 1 ? "" : "s"} on ${draw.date} ($${planned.length * price})`));
-    info.appendChild(el("div", "", `${plan.jackpot ? `Jackpot ${plan.jackpot}` : "Jackpot unknown"}${plan.cash ? ` (cash ${plan.cash})` : ""}. ${plan.rule || ""}`));
-    if ((plan.drawings || 1) > 1 && (plan.dates || []).length > 1) {
-      info.appendChild(el("div", "color:#92400e", `The plan also covers ${plan.dates.slice(1).join(", ")}. Those picks are logged on their own day; run this again then.`));
+    // ---- plan card
+    const card = el("div", "gp-plan");
+    if (!draw) {
+      card.appendChild(el("b", "", feed ? "No logged picks for the next draw yet." : "Could not load picks.json from the Goldie site."));
+      card.appendChild(el("div", "gp-muted", "You can still add your own numbers below."));
+    } else {
+      card.appendChild(el("b", "", `Plan: ${planned.length} line${planned.length === 1 ? "" : "s"} on ${draw.date} · $${planned.length * price}`));
+      card.appendChild(el("div", "", `${plan.jackpot ? `Jackpot ${plan.jackpot}` : "Jackpot not known"}${plan.cash ? ` (cash ${plan.cash})` : ""}. ${plan.rule || ""}`));
+      if ((plan.drawings || 1) > 1 && (plan.dates || []).length > 1) {
+        card.appendChild(el("div", "gp-warn", `The plan also covers ${plan.dates.slice(1).join(", ")}. Those picks are logged on their own day; run this again then.`));
+      }
+      if ((plan.order || []).length) card.appendChild(el("div", "gp-muted", `Order: ${plan.order.join(" → ")}`));
+      card.appendChild(el("div", "gp-muted", `Sales close ${draw.cutoff || "10:00 PM ET"}.`));
     }
-    info.appendChild(el("div", "color:#57534e", `Order of play: ${(plan.order || []).join(" → ") || "—"}. Sales close ${draw.cutoff || "10:00 PM ET"}.`));
-    body.appendChild(info);
+    body.appendChild(card);
 
-    const boxes = [];
-    const status = el("div", "font-size:12px;margin-top:4px");
-    let pp = null;
-    const refresh = () => {
-      const n = boxes.filter(([cb]) => cb.checked).length;
-      const off = n !== planned.length;
-      const each = price + (pp && pp.checked ? 1 : 0);
-      status.textContent = `${n} ticked · $${n * each}${pp && pp.checked ? " with Power Play" : ""}` +
-        `${off ? ` · plan says ${planned.length}` : " · matches the plan"}`;
-      status.style.color = off ? "#b45309" : "#15803d";
-    };
-    for (const line of draw.lines) {
-      const row = el("label", "display:flex;gap:8px;align-items:center;padding:2px 0;cursor:pointer");
-      const cb = el("input"); cb.type = "checkbox"; cb.checked = !!line.played; cb.onchange = refresh;
+    // ---- logged picks
+    const rows = [];                // [checkbox, line, kind]
+    const pickList = el("div");
+    if (picks.length) {
+      body.appendChild(el("h4", "", `Goldie picks for ${draw.date}`));
+      for (const line of picks) pickList.appendChild(makeRow(line, !!line.played, "pick"));
+      body.appendChild(pickList);
+    }
+
+    // ---- my numbers
+    body.appendChild(el("h4", "", "My numbers"));
+    const entry = el("div", "gp-entry");
+    const input = el("textarea");
+    input.rows = 1;
+    input.placeholder = GAME === "megamillions" ? "e.g. 7 14 21 35 62 + 9" : "e.g. 7 14 21 35 62 + 9";
+    input.setAttribute("aria-label", `Your numbers: 5 white balls and a ${BONUS}`);
+    const addBtn = el("button", "gp-btn gp-add", "Add");
+    entry.appendChild(input); entry.appendChild(addBtn);
+    body.appendChild(entry);
+    body.appendChild(el("div", "gp-help",
+      `5 numbers 1-${RANGE.white}, then + and the ${BONUS} 1-${RANGE.bonus}. Spaces or commas are fine; one line per row, or paste several.`));
+    const feedback = el("div", "gp-feedback");
+    body.appendChild(feedback);
+    const mineList = el("div");
+    body.appendChild(mineList);
+    const keepRow = el("label", "gp-small");
+    const keep = el("input"); keep.type = "checkbox";
+    keep.checked = localStorage.getItem(`${SAVE_KEY}-keep`) !== "0";
+    keepRow.appendChild(keep); keepRow.appendChild(el("span", "", "Remember my numbers for future draws"));
+    body.appendChild(keepRow);
+
+    function mineLines() { return rows.filter((r) => r[2] === "mine").map((r) => r[1]); }
+    function persist() {
+      try { localStorage.setItem(`${SAVE_KEY}-keep`, keep.checked ? "1" : "0"); } catch (e) { /* ignore */ }
+      storeSaved(keep.checked ? mineLines() : []);
+    }
+    keep.onchange = persist;
+
+    function makeRow(line, checked, kind) {
+      const row = el("label", "gp-row");
+      const cb = el("input"); cb.type = "checkbox"; cb.checked = checked; cb.onchange = refresh;
       row.appendChild(cb);
-      const t = el("span", "font-variant-numeric:tabular-nums");
-      t.appendChild(el("b", "", lineText(line)));
-      t.appendChild(el("span", "color:#78716c;font-size:11px", ` ${line.strategy}${line.played ? ` · plan #${line.rank}` : ""}`));
-      row.appendChild(t);
-      body.appendChild(row);
-      boxes.push([cb, line]);
+      const text = el("span");
+      text.appendChild(balls(line));
+      const name = kind === "mine" ? "My numbers" : `${line.strategy}${line.played ? ` · plan #${line.rank}` : ""}`;
+      text.appendChild(el("span", "gp-name", name));
+      row.appendChild(text);
+      const entryRef = [cb, line, kind, row];
+      if (kind === "mine") {
+        const x = el("button", "gp-x", "×"); x.title = "Remove";
+        x.onclick = (ev) => { ev.preventDefault(); row.remove(); rows.splice(rows.indexOf(entryRef), 1); persist(); refresh(); };
+        row.appendChild(x);
+      }
+      rows.push(entryRef);
+      return row;
     }
-    body.appendChild(status);
+
+    function preview() {
+      const parsed = parseMany(input.value);
+      feedback.textContent = "";
+      input.classList.toggle("gp-bad", parsed.some((p) => p.error));
+      addBtn.disabled = !parsed.length || parsed.some((p) => p.error);
+      for (const p of parsed) {
+        const d = el("div");
+        if (p.error) d.appendChild(el("span", "gp-err", `“${p.text}”: ${p.error}`));
+        else d.appendChild(el("span", "gp-ok", `Ready: ${lineText(p.line)}`));
+        feedback.appendChild(d);
+      }
+      return parsed;
+    }
+    function addMine() {
+      const parsed = preview();
+      if (!parsed.length || parsed.some((p) => p.error)) return;
+      const have = new Set(rows.map((r) => lineKey(r[1])));
+      let added = 0, dupes = 0;
+      for (const { line } of parsed) {
+        if (have.has(lineKey(line))) { dupes++; continue; }
+        have.add(lineKey(line));
+        mineList.appendChild(makeRow(line, true, "mine"));
+        added++;
+      }
+      input.value = ""; preview(); persist(); refresh();
+      feedback.textContent = "";
+      feedback.appendChild(el("span", "gp-ok",
+        `Added ${added} line${added === 1 ? "" : "s"}${dupes ? ` (${dupes} already listed)` : ""}. Ticked for this draw.`));
+      input.focus();
+    }
+    input.addEventListener("input", preview);
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); addMine(); }
+    });
+    addBtn.onclick = addMine;
+    addBtn.disabled = true;
+    for (const line of loadSaved()) mineList.appendChild(makeRow({ ...line, strategy: "My numbers", mine: true }, true, "mine"));
+
+    // ---- footer: totals, options, buttons, log
+    const total = el("div", "gp-total");
+    foot.appendChild(total);
+    let pp = null;
+    if (GAME === "powerball") {
+      const ppRow = el("label", "gp-small");
+      pp = el("input"); pp.type = "checkbox"; pp.onchange = refresh;
+      ppRow.appendChild(pp); ppRow.appendChild(el("span", "", "Add Power Play (+$1 per line)"));
+      foot.appendChild(ppRow);
+    }
+    const buttons = el("div", "");
+    buttons.style.cssText = "display:flex;gap:8px;margin-top:8px";
+    const go = el("button", "gp-btn gp-primary", "Add ticked lines to cart");
+    const dry = el("button", "gp-btn gp-secondary", "Dry run");
+    buttons.appendChild(go); buttons.appendChild(dry);
+    foot.appendChild(buttons);
+    foot.appendChild(el("div", "gp-muted", "Adds to the cart only. It never checks out; review the cart and buy yourself."));
+    logBox = el("div", "gp-log");
+    foot.appendChild(logBox);
+    foot.appendChild(el("div", "gp-muted",
+      `logic v${LOGIC_VERSION} · ${window.__goldieRemote === "site" ? "from the site" : "built-in copy"}`));
+
+    function refresh() {
+      const picked = rows.filter((r) => r[0].checked);
+      const planTicked = picked.filter((r) => r[2] === "pick" && r[1].played).length;
+      const otherPicks = picked.filter((r) => r[2] === "pick" && !r[1].played).length;
+      const mine = picked.filter((r) => r[2] === "mine").length;
+      const each = price + (pp && pp.checked ? 1 : 0);
+      const parts = [`Plan ${planTicked}/${planned.length}`];
+      if (otherPicks) parts.push(`other picks ${otherPicks}`);
+      if (mine) parts.push(`my numbers ${mine}`);
+      total.textContent = `${parts.join(" · ")} → ${picked.length} line${picked.length === 1 ? "" : "s"}, $${picked.length * each}` +
+        `${pp && pp.checked ? " with Power Play" : ""}`;
+      total.style.color = planTicked !== planned.length ? "#b45309" : "#1c1917";
+      go.disabled = dry.disabled = !picked.length || !draw;
+      if (!draw) total.textContent += " · no draw loaded, so adding is off";
+    }
     refresh();
 
-    if (GAME === "powerball") {
-      const ppRow = el("label", "display:flex;gap:6px;align-items:center;font-size:12px;color:#57534e;margin-top:4px");
-      pp = el("input"); pp.type = "checkbox"; pp.onchange = refresh;
-      ppRow.appendChild(pp);
-      ppRow.appendChild(el("span", "", "Add Power Play (+$1 per line)"));
-      body.appendChild(ppRow);
-    }
-    const buttons = el("div", "display:flex;gap:8px;margin-top:8px");
-    const go = el("button", "flex:1;padding:8px;border-radius:999px;border:0;background:#1c1917;color:#fff;font-weight:700;cursor:pointer", "Add ticked lines to cart");
-    const dry = el("button", "padding:8px 10px;border-radius:999px;border:1px solid #1c1917;background:#fff;color:#1c1917;cursor:pointer", "Dry run");
-    buttons.appendChild(go); buttons.appendChild(dry);
-    body.appendChild(buttons);
-    body.appendChild(el("div", "font-size:11px;color:#78716c;margin-top:6px",
-      "Adds to the cart only. It never checks out; review the cart and buy yourself."));
-
     async function startRun(dryRun) {
-      const chosen = boxes.filter(([cb]) => cb.checked).map(([, line]) => line)
-        .sort((a, b) => (a.rank || 99) - (b.rank || 99));      // plan order first
+      const chosen = rows.filter((r) => r[0].checked)
+        .sort((a, b) => ((a[1].rank || 99) - (b[1].rank || 99)) || (a[2] === "mine") - (b[2] === "mine"))
+        .map((r) => r[1]);
       if (!chosen.length) { log("Tick at least one line."); return; }
       go.disabled = dry.disabled = true;
       body.style.display = "none";                  // keep NC Lottery's buttons clear
       try { await run(draw, chosen, { dryRun, powerPlay: !!(pp && pp.checked) }); }
       catch (e) { log(`Stopped: ${e.message}`); closeEverything(); await sleep(800); }
-      finally { go.disabled = dry.disabled = false; body.style.display = ""; }
+      finally { body.style.display = ""; refresh(); }
     }
     go.onclick = () => startRun(false);
     dry.onclick = () => startRun(true);
   }
 
-  window.goldieFill = { run, openPicker, fillBatch, addBatch, cartLines, batches, closeEverything, LOGIC_VERSION };
+  window.goldieFill = { run, openPicker, fillBatch, addBatch, cartLines, batches, closeEverything, parseLine, parseMany, LOGIC_VERSION };
   buildPanel();
   }
 })();

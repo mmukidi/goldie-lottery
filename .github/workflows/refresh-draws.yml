@@ -34,6 +34,7 @@ jobs:
         run: |
           python -m pip install "brotli>=1.1,<2"
           python -m unittest discover -s tests -v
+          node tests/js/parse.test.js
 
   refresh:
     needs: test
