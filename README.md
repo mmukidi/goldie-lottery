@@ -103,6 +103,10 @@ Locally, after `python3 update_data.py --log-picks`:
 python3 -m http.server 8765 --directory site
 ```
 
+## Adding picks to your NC Lottery cart
+
+The site publishes `picks.json` with the next draw's lines for each game. The Chrome extension in `extension/` reads it on nclottery.com's Powerball and Mega Millions pages and adds the ticked lines to your cart. It never checks out. See `extension/README.md` to install it.
+
 ## Patterns
 
 `lotto_patterns.py` scans the last 10, 25, 50 and 100 draws of each game for:
