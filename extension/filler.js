@@ -115,17 +115,47 @@
     }
   }
 
-  async function addToCart() {
+  const visible = (e) => !!(e && e.offsetParent !== null);
+
+  async function setAddon(cls, wanted) {
+    // Add-on toggles read "Yes / No"; aria-checked says which is on.
+    const box = container() && container().querySelector(`.mwc-dbg-game-upsell-addon.${cls}`);
+    if (!box) return false;
+    const toggle = box.querySelector("[aria-checked]");
+    if (!toggle) return false;
+    if ((toggle.getAttribute("aria-checked") === "true") !== wanted) { toggle.click(); await sleep(300); }
+    return (toggle.getAttribute("aria-checked") === "true") === wanted;
+  }
+
+  async function addToCart({ powerPlay = false } = {}) {
     const before = cartCount();
     const button = container().querySelector("button.mwc-add-to-cart");
     if (!button || button.disabled) throw new Error("The Add To Cart button is not available.");
     button.click();
-    const added = await waitFor(() => {
+    // NC Lottery then shows an add-ons step (Power Play / Double Play) with Continue,
+    // unless the game has no add-ons, in which case the line goes straight in.
+    const step = await waitFor(() => {
       const now = cartCount();
-      return now !== null && before !== null && now > before ? now : null;
-    }, "the cart to update (if NC Lottery asked you to sign in, sign in and run again)", 12000);
+      if (now !== null && before !== null && now > before) return "added";
+      const upsell = container() && container().querySelector(".mwc-dbg-game-upsell-container");
+      return upsell && visible(upsell.querySelector("button.mwc-btn-add")) ? "upsell" : null;
+    }, "NC Lottery's add-ons step or the cart (if it asked you to sign in, sign in and run again)", 15000);
+    if (step === "upsell") {
+      if (!(await setAddon("mwc-addon-powerplay", powerPlay)) && powerPlay) log("Power Play option not found; left as is.");
+      await setAddon("mwc-addon-doubleplay", false);
+      const cont = [...container().querySelectorAll(".mwc-dbg-game-upsell-container button.mwc-btn-add")].find(visible);
+      if (!cont) throw new Error("Could not find Continue on the add-ons step.");
+      cont.click();
+      await waitFor(() => {
+        const now = cartCount();
+        return now !== null && before !== null && now > before ? now : null;
+      }, "the cart to update after Continue", 15000);
+    }
     await sleep(800);
-    return added;
+    // The Shopping Cart window opens after each add. Close it so the next line can start.
+    try { window.ng_fw.closeAllGames(); } catch (e) { /* ignore */ }
+    try { window.ng_fw.closeAllPopups && window.ng_fw.closeAllPopups(); } catch (e) { /* ignore */ }
+    await sleep(800);
   }
 
   // ------------------------------------------------------------------ the run
@@ -139,7 +169,7 @@
   }
   const lineKey = (draw, line) => `${draw.game}|${draw.date}|${line.whites.join("-")}+${line.bonus}`;
 
-  async function run(draw, lines, { dryRun = false, again = false } = {}) {
+  async function run(draw, lines, { dryRun = false, again = false, powerPlay = false } = {}) {
     log(`Opening the ${LABEL} picker…`);
     await openPicker();
     const shown = nextDrawDate();
@@ -154,14 +184,15 @@
       if (!whitesGrid()) await openPicker();
       await fillLine(line);
       if (dryRun) { log(`Dry run: filled ${text} (${line.strategy}) and did not add it.`); await clearTicket(); continue; }
-      await addToCart();
+      await addToCart({ powerPlay });
       markDone(key);
       added += 1;
       log(`Added ${text} (${line.strategy}).`);
     }
     if (dryRun) await clearTicket();
     log(dryRun ? "Dry run finished. Your cart was not changed."
-               : `Done: ${added} line${added === 1 ? "" : "s"} added. Open the cart, review, and buy before the cutoff.`);
+               : `Done: ${added} line${added === 1 ? "" : "s"} added. Open the cart (top right), review, and buy before the cutoff.`);
+    if (!dryRun && added) { try { window.ng_fw.openShoppingCart && window.ng_fw.openShoppingCart(); } catch (e) { /* ignore */ } }
   }
 
   // ------------------------------------------------------------------ the panel
@@ -182,7 +213,7 @@
   }
 
   async function buildPanel() {
-    const panel = el("div", "position:fixed;right:16px;bottom:16px;z-index:2147483647;width:330px;" +
+    const panel = el("div", "position:fixed;left:12px;bottom:12px;z-index:2147483647;width:300px;" +
       "background:#fff;color:#1c1917;border:2px solid #1c1917;border-radius:14px;padding:12px;" +
       "font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)");
     const head = el("div", "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px");
@@ -225,6 +256,14 @@
       body.appendChild(row);
       boxes.push([cb, line]);
     }
+    let pp = null;
+    if (GAME === "powerball") {
+      const ppRow = el("label", "display:flex;gap:6px;align-items:center;font-size:12px;color:#57534e;margin-top:4px");
+      pp = el("input"); pp.type = "checkbox";
+      ppRow.appendChild(pp);
+      ppRow.appendChild(el("span", "", "Add Power Play (+$1 per line)"));
+      body.appendChild(ppRow);
+    }
     const again = el("label", "display:flex;gap:6px;align-items:center;font-size:12px;color:#57534e;margin-top:4px");
     const againCb = el("input"); againCb.type = "checkbox";
     again.appendChild(againCb);
@@ -242,15 +281,16 @@
       const chosen = boxes.filter(([cb]) => cb.checked).map(([, line]) => line);
       if (!chosen.length) { log("Tick at least one line."); return; }
       go.disabled = dry.disabled = true;
-      try { await run(draw, chosen, { dryRun, again: againCb.checked }); }
+      body.style.display = "none";            // keep NC Lottery's buttons clear while it runs
+      try { await run(draw, chosen, { dryRun, again: againCb.checked, powerPlay: !!(pp && pp.checked) }); }
       catch (e) { log(`Stopped: ${e.message}`); }
-      finally { go.disabled = dry.disabled = false; }
+      finally { go.disabled = dry.disabled = false; body.style.display = ""; }
     }
     go.onclick = () => start(false);
     dry.onclick = () => start(true);
   }
 
   // Expose the runner for testing from the console: goldieFill.run(...)
-  window.goldieFill = { run, fillLine, openPicker, nextDrawDate, slotValues, clearTicket };
+  window.goldieFill = { run, fillLine, openPicker, addToCart, nextDrawDate, slotValues, clearTicket };
   buildPanel();
 })();
