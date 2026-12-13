@@ -12,7 +12,7 @@ A small Chrome extension that adds the day's picks to your NC Lottery cart. It n
 
 1. Sign in at nclottery.com.
 2. Open the **Powerball** page (nclottery.com/powerball) or the **Mega Millions** page (nclottery.com/mega-millions).
-3. A **Goldie picks** panel appears at the bottom right. It lists the next draw's logged lines, with the played line(s) already ticked.
+3. A **Goldie picks** panel appears at the bottom left. It lists the next draw's logged lines, with the played line(s) already ticked.
 4. Optional: click **Dry run** first. It fills each line into NC Lottery's picker, checks the numbers, and clears them without adding anything.
 5. Click **Add checked lines to cart**. For each line, the extension:
    - opens NC Lottery's number picker ("Build My Numbers")
@@ -21,7 +21,10 @@ A small Chrome extension that adds the day's picks to your NC Lottery cart. It n
    - clicks the numbers
    - checks the ticket shows exactly those numbers
    - presses **Add To Cart**
-   - waits for the cart count to go up
+   - on NC Lottery's add-ons step, leaves Double Play off, sets Power Play as ticked in the panel (off by default), and presses **Continue**
+   - waits for the cart count to go up, then closes the cart window before the next line
+
+   When all lines are in, the cart opens for you to review.
 6. Open the cart, review it, and buy before the online cutoff (9:57 PM ET for Powerball).
 
 ## Safety checks
@@ -33,7 +36,7 @@ A small Chrome extension that adds the day's picks to your NC Lottery cart. It n
 ## Notes
 
 - Picks come from `https://mmukidi.github.io/goldie-lottery/picks.json`, which the hourly workflow rewrites.
-- Add-ons such as Power Play or Double Play are left at whatever NC Lottery's picker defaults to. Change them in the cart if you want them.
+- Power Play is a tick box in the panel for Powerball. Double Play is always left off; turn it on in the cart if you want it.
 - Runs on every nclottery.com page but only acts on the Powerball and Mega Millions pages, whatever the letter case of the address.
 - Built against NC Lottery's picker as it was on 2026-12-13. If NC Lottery redesigns the page, the panel will say which step failed.
 - Check NC Lottery's online-play terms. Some lotteries restrict automated tools.
