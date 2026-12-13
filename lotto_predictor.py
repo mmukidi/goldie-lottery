@@ -181,7 +181,16 @@ def s_pairs(H, cfg):
         ov = len(set(w) & set(combo)); pw[b] += ov * ov
     return combo, max(pw, key=lambda n: (pw[n], n))
 
+def s_pattern(H, cfg):
+    """Line that fits the recent shape patterns, built from the strongest recent numbers."""
+    import lotto_patterns
+    whites, bonus, _ = lotto_patterns.pattern_line(H, cfg)
+    return whites, bonus
+
+PATTERN_NAME = "Pattern match"
+
 STRATEGIES = [
+    (PATTERN_NAME, s_pattern),
     ("Formula (frequency + due + hot)", s_formula),
     ("Balanced profile", s_balanced),
     ("Overdue gaps", s_overdue),
@@ -189,6 +198,7 @@ STRATEGIES = [
     ("Pair affinity", s_pairs),
 ]
 STRATEGY_HELP = {
+    "Pattern match": "Fits what the last 25 draws mostly looked like (odd/even, low/high, sum, consecutive pair or not, repeats from the last draw, decades, shared last digits), using numbers strong in the last 10/25/50/100 draws, numbers that tend to follow the latest draw's numbers, and recurring pairs.",
     "Formula (frequency + due + hot)": "45% frequency + 25% due + 30% hot-streak score; best combo passing shape filters.",
     "Balanced profile": "Frequent numbers; most decade variety, sum near the median.",
     "Overdue gaps": "Numbers unseen the longest; bonus ball unseen the longest.",
@@ -307,6 +317,7 @@ def make_adaptive(tuned):
 # it would have made alone. Formula is the same family and takes its next-best
 # combo. Balanced, overdue, hot, and pairs follow, each with its own objective.
 JOINT_PRIORITY = [
+    "Pattern match",
     ADAPTIVE_NAME,
     "Formula (frequency + due + hot)",
     "Balanced profile",
@@ -415,7 +426,15 @@ def _pairs_profile(H, cfg):
         return {n: pw.get(n, 0) for n in range(1, cfg["bonus"] + 1)}
     return ws, bonus_scores, value, 22, True
 
+def _pattern_profile(H, cfg):
+    import lotto_patterns
+    prof = lotto_patterns.profile(H, cfg["whites"], cfg["bonus"])
+    return (prof["scores"], (lambda combo: prof["bonus"]),
+            (lambda c: lotto_patterns.value(c, prof)), 20, False)
+
 def _profile(name, H, cfg, tuned):
+    if name == "Pattern match":
+        return _pattern_profile(H, cfg)
     if name in (ADAPTIVE_NAME, "Formula (frequency + due + hot)"):
         if name == ADAPTIVE_NAME and tuned:
             return _formula_profile(H, cfg, tuned["whites"]["params"], tuned["bonus"]["params"])

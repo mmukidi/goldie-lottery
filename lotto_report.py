@@ -10,6 +10,7 @@ import os
 
 import lotto_data
 import lotto_heat
+import lotto_patterns
 import lotto_score
 from lotto_data import GAMES, load_details
 from lotto_score import read_picks, score_line
@@ -25,6 +26,7 @@ HONESTY = (
 # Under $100M: 1 drawing, 1 line. $100–200M: 1 drawing, 2 lines.
 # $200–500M: 2 drawings, 2 lines. $500M and up: 3 drawings, 3 lines.
 LINE_PRIORITY = [
+    "Pattern match",
     "Adaptive (self-tuning)",
     "Formula (frequency + due + hot)",
     "Balanced profile",
@@ -217,7 +219,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
     picks = read_picks(lotto_score.picks_path(data_dir))
     import lotto_predictor as predictor
     start = predictor.default_start(clock)
-    latest, results, upcoming, recent, heat = [], [], [], [], []
+    latest, results, upcoming, recent, heat, patterns = [], [], [], [], [], []
     for game, cfg in GAMES.items():
         details = load_details(game, data_dir)
         if details:
@@ -295,6 +297,14 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
             "bonus": lotto_heat.number_heat(
                 [(draw["date"], [draw["bonus"]]) for draw in details], cfg["bonus"], 1, as_of),
         })
+        pattern_H = [(draw["whites"], draw["bonus"]) for draw in details]
+        if len(pattern_H) >= 10:
+            found = lotto_patterns.find_patterns(pattern_H, cfg["whites"], cfg["bonus"])
+            prof = lotto_patterns.profile(pattern_H, cfg["whites"], cfg["bonus"])
+            found["aim"] = lotto_patterns.describe_profile(prof)
+            found.update(game=game, label=cfg["label"], bonus_name=cfg["bonus_name"],
+                         latest=details[0]["date"].isoformat() if details else None)
+            patterns.append(found)
     jackpots = jackpots or {}
     for block in upcoming:
         pot = jackpots.get(block["game"]) or {}
@@ -334,6 +344,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         "upcoming": upcoming,
         "recent": recent,
         "heat": heat,
+        "patterns": patterns,
         "freshness": scorecard.get("data") or [],
         "summary": summary,
         "max_abs_z": scorecard.get("max_abs_z"),
@@ -354,6 +365,23 @@ def _clock_display(clock):
 
 def _index(rows):
     return {row["game"]: row for row in rows}
+
+
+def _patterns_md(game, payload):
+    block = next((row for row in payload.get("patterns") or [] if row.get("game") == game), None)
+    if not block:
+        return []
+    lines = ["### Patterns in recent draws", "", lotto_patterns.PATTERN_NOTE, ""]
+    lines.append("Pattern match aims for: " + "; ".join(block.get("aim") or []) + ".")
+    lines.append("")
+    for win in block["windows"]:
+        if win["window"] not in (10, 100):
+            continue
+        lines += [f"Last {win['window']} draws:", "", "| Pattern | Seen | Chance | |", "|---|---|---|---|"]
+        for f in win["findings"]:
+            lines.append(f"| {f['label']} | {f['observed']} | {f['chance']} | {lotto_patterns.verdict(f, block['bar'])} |")
+        lines.append("")
+    return lines
 
 
 def _heat_md(game, payload):
@@ -501,6 +529,7 @@ def _game_md(game, payload):
                 f"over {row['draws']} draw(s).")
     lines.append("")
     lines.extend(_heat_md(game, payload))
+    lines.extend(_patterns_md(game, payload))
     lines.extend(["### What we missed", ""])
     missed = [block for block in payload["missed"] if block["game"] == game]
     if not missed:

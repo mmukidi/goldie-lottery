@@ -1,214 +1,443 @@
+"""Patterns in recent winning draws, measured over the last 10, 25, 50 and 100 draws.
+
+Every finding is shown next to what a fair draw would give over the same number of
+draws, so a pattern that is only noise looks like noise. A finding "stands out" only
+when it clears a z bar corrected for how many findings were checked.
+
+The Pattern match strategy (in lotto_predictor) builds its line from `profile()`:
+the shape most recent draws had (odd/even, low/high, sum, consecutive numbers,
+repeats from the last draw) and the numbers those draws favoured (recent hits,
+numbers that tend to follow the last draw's numbers, recurring pairs).
+
+H is always a list of (whites, bonus) pairs, newest first.
 """
-Pattern hunter: throws a statistical randomness battery AND machine-learning models at the draw history.
-Everything is judged against what pure chance produces, because with this few draws a "pattern" is
-easy to imagine and hard to prove. Anything that survives multiple-testing correction is flagged.
+import functools
+import itertools
+import math
+import random
+import statistics
+from collections import Counter
 
-  python lotto_patterns.py powerball            # or megamillions
-  python lotto_patterns.py powerball --sims 6   # more null simulations (slower)
-"""
-import sys, os, math, time, datetime as dt, argparse, json, warnings
-import numpy as np
-from scipy import stats
-import lotto_predictor as L
-warnings.filterwarnings("ignore")
+WINDOWS = (10, 25, 50, 100)
+PROFILE_WINDOW = 25        # shape targets come from the last 25 draws
+SIM_SAMPLES = 60000
 
-# ------------------------------------------------------------------ helpers
-def to_matrix(whites_list, N):
-    X = np.zeros((len(whites_list), N), dtype=np.int8)
-    for t, w in enumerate(whites_list):
-        for n in w: X[t, n - 1] = 1
-    return X
+PATTERN_NOTE = (
+    "Patterns are counted over the last 10, 25, 50 and 100 draws and set beside what a fair "
+    "draw gives over the same draws. Most land close to chance, because each draw is independent. "
+    "Pattern match builds its line from them for fun; the odds stay the same."
+)
 
-def bh(pvals, q=0.05):
-    """Benjamini-Hochberg: number of discoveries at false-discovery rate q."""
-    p = np.array(sorted(pvals)); m = len(p)
-    ok = np.where(p <= q * (np.arange(1, m + 1) / m))[0]
-    return (ok.max() + 1) if len(ok) else 0
 
-def simulate(T, N, rng):
-    return [sorted(rng.choice(N, 5, replace=False) + 1) for _ in range(T)]
+# ------------------------------------------------------------------------ chance baselines
+def _comb(n, k):
+    return math.comb(n, k) if 0 <= k <= n else 0
 
-# ------------------------------------------------------------------ A. statistical battery
-def battery(W, B, N, NB, dates, rng, nsim=2000):
-    T = len(W); X = to_matrix(W, N); XB = np.zeros((T, NB), dtype=np.int8)
-    for t, b in enumerate(B): XB[t, b - 1] = 1
-    rows = []                                   # (name, statistic text, p-value, family)
-    add = lambda name, s, p, fam="single": rows.append((name, s, float(p), fam))
 
-    # 1 uniformity
-    c = X.sum(0); chi = ((c - 5 * T / N) ** 2 / (5 * T / N)).sum()
-    add("White balls equally likely (chi-square)", f"chi2={chi:.1f}, df={N - 1}", stats.chi2.sf(chi, N - 1))
-    cb = XB.sum(0); chib = ((cb - T / NB) ** 2 / (T / NB)).sum()
-    add("Bonus ball equally likely (chi-square)", f"chi2={chib:.1f}, df={NB - 1}", stats.chi2.sf(chib, NB - 1))
-    # 2 decades / low-high
-    dec = np.array([(n - 1) // 10 for n in range(1, N + 1)]); dc = np.array([c[dec == d].sum() for d in np.unique(dec)])
-    de = np.array([(dec == d).sum() for d in np.unique(dec)]) / N * 5 * T
-    add("Decade spread (chi-square)", f"chi2={((dc - de) ** 2 / de).sum():.1f}", stats.chi2.sf(((dc - de) ** 2 / de).sum(), len(dc) - 1))
-    # 3 repeats from previous draw / lag overlap
-    for lag in (1, 2, 3, 5, 10):
-        ov = np.array([len(set(W[t]) & set(W[t - lag])) for t in range(lag, T)]); e = 25 / N
-        v = 5 * (5 / N) * (1 - 5 / N) * (N - 5) / (N - 1)        # hypergeometric variance
-        z = (ov.mean() - e) / math.sqrt(v / len(ov))
-        add(f"Numbers repeated from {lag} draw(s) ago", f"avg {ov.mean():.3f} vs chance {e:.3f}", 2 * stats.norm.sf(abs(z)), "lag")
-    # 4 serial correlation per number (Ljung-Box lags 1-3), pooled
-    try:
-        from statsmodels.stats.diagnostic import acorr_ljungbox
-        ps = []
-        for n in range(N):
-            if X[:, n].std() == 0: continue
-            ps.append(float(acorr_ljungbox(X[:, n].astype(float), lags=[3], return_df=True)["lb_pvalue"].iloc[0]))
-        k = bh(ps)
-        add("Per-number serial correlation (Ljung-Box, all numbers)", f"{sum(p < .05 for p in ps)} of {len(ps)} p<.05 (chance ~{.05 * len(ps):.1f}); {k} survive correction",
-            stats.binomtest(sum(p < .05 for p in ps), len(ps), .05, alternative="greater").pvalue)
-    except Exception as e:
-        add("Per-number serial correlation", f"skipped ({e})", 1.0)
-    # 5 pair affinity
-    pc = {}
-    for w in W:
-        for i in range(5):
-            for j in range(i + 1, 5): pc[(w[i], w[j])] = pc.get((w[i], w[j]), 0) + 1
-    ppair = 20 / (N * (N - 1)); npairs = N * (N - 1) // 2
-    pv = [stats.binom.sf(pc.get((a, b), 0) - 1, T, ppair) for a in range(1, N + 1) for b in range(a + 1, N + 1)]
-    mx = max(pc.values()); sims = []
-    for _ in range(300):
-        S = simulate(T, N, rng); d = {}
-        for w in S:
-            for i in range(5):
-                for j in range(i + 1, 5): d[(w[i], w[j])] = d.get((w[i], w[j]), 0) + 1
-        sims.append(max(d.values()))
-    add("Pairs that appear together unusually often", f"most frequent pair {max(pc, key=pc.get)} x{mx}; {bh(pv)} survive correction of {npairs} pairs",
-        (np.array(sims) >= mx).mean() + 1 / 301)
-    # 6 gaps vs geometric
-    def gap_stat(M):
-        g = np.concatenate([np.diff(np.where(M[:, n] == 1)[0]) for n in range(N)])
-        return g.mean(), np.mean(g == 1), np.percentile(g, 90)
-    obs = gap_stat(X); sims_g = np.array([gap_stat(to_matrix(simulate(T, N, rng), N)) for _ in range(300)])
-    # same statistic on random histories of the same length (corrects for the window cutting off long gaps)
-    zg = [(obs[i] - sims_g[:, i].mean()) / (sims_g[:, i].std() + 1e-9) for i in range(3)]
-    pg = (np.abs((sims_g - sims_g.mean(0)) / (sims_g.std(0) + 1e-9)).max(1) >= max(abs(z) for z in zg)).mean() + 1 / 301
-    add("Gap between repeats of a number (vs random histories of same length)", f"avg gap {obs[0]:.1f}, immediate-repeat share {obs[1]:.3f}, 90th pct {obs[2]:.0f}", pg)
-    # 7 runs tests
-    def runs_p(x):
-        x = np.asarray(x); b = x > np.median(x)
-        n1, n2 = b.sum(), (~b).sum()
-        if n1 == 0 or n2 == 0: return 1.0
-        r = 1 + (b[1:] != b[:-1]).sum(); mu = 2 * n1 * n2 / (n1 + n2) + 1
-        sd = math.sqrt((mu - 1) * (mu - 2) / (n1 + n2 - 1)); return 2 * stats.norm.sf(abs((r - mu) / sd))
-    sums = np.array([sum(w) for w in W]); odd = np.array([sum(n % 2 for n in w) for w in W]); low = np.array([sum(n <= N // 2 for n in w) for w in W])
-    add("Draw sums: runs above/below median", f"{len(sums)} draws", runs_p(sums))
-    add("Odd-number count: runs test", "", runs_p(odd)); add("Low-number count: runs test", "", runs_p(low))
-    add(f"Bonus ball: runs test", "", runs_p(np.array(B)))
-    # 8 spectrum / cycles: Fisher g on every number + draw sums, MC p-value
-    def fisher_g(x):
-        x = np.asarray(x, float) - np.mean(x)
-        if x.std() == 0: return 0
-        P = np.abs(np.fft.rfft(x)[1:]) ** 2; return P.max() / P.sum()
-    gs = np.array([fisher_g(X[:, n]) for n in range(N)])
-    null_max = []
-    for _ in range(300):
-        S = to_matrix(simulate(T, N, rng), N); null_max.append(max(fisher_g(S[:, n]) for n in range(N)))
-    add("Hidden cycles in any number (FFT peak vs random)", f"strongest peak g={gs.max():.3f} (number {gs.argmax() + 1})", (np.array(null_max) >= gs.max()).mean() + 1 / 301)
-    gsum = fisher_g(sums); nm = [fisher_g([sum(w) for w in simulate(T, N, rng)]) for _ in range(300)]
-    add("Hidden cycle in draw sums (FFT)", f"g={gsum:.3f}", (np.array(nm) >= gsum).mean() + 1 / 301)
-    # 9 sum distribution
-    ref = np.array([sum(w) for w in simulate(20000, N, rng)])
-    ksum = stats.ks_2samp(sums, ref); add("Sum of the 5 numbers has the chance-expected shape (KS)", f"KS={ksum.statistic:.3f}", ksum.pvalue)
-    # 10 consecutive numbers
-    cons = np.array([sum(1 for i in range(4) if w[i + 1] - w[i] == 1) for w in W])
-    cs = np.array([sum(1 for i in range(4) if w[i + 1] - w[i] == 1) for w in simulate(20000, N, rng)])
-    z = (cons.mean() - cs.mean()) / (cs.std() / math.sqrt(T)); add("Back-to-back numbers (e.g. 23,24) per draw", f"avg {cons.mean():.3f} vs chance {cs.mean():.3f}", 2 * stats.norm.sf(abs(z)))
-    # 11 weekday effect on sum / on bonus
-    wd = np.array([d.weekday() for d in dates]); groups = [sums[wd == k] for k in np.unique(wd) if (wd == k).sum() > 5]
-    if len(groups) > 1: add("Weekday affects the sum (Kruskal-Wallis)", f"{len(groups)} weekdays", stats.kruskal(*groups).pvalue)
-    return rows
+def hypergeom_pmf(pool, good, k):
+    """P(j of the 5 drawn are 'good') for j = 0..5."""
+    total = _comb(pool, 5)
+    return [_comb(good, j) * _comb(pool - good, 5 - j) / total for j in range(6)]
 
-# ------------------------------------------------------------------ B. machine learning
-def make_features(X, t):
-    """Features for every number, using only draws before t."""
-    T0, N = X.shape; H = X[:t]; f = []
-    for w in (5, 10, 25, 50, 100): f.append(H[max(0, t - w):].mean(0))
-    gap = np.where(H.any(0), np.argmax(H[::-1], axis=0), t + 1).astype(float); f.append(gap); f.append(np.minimum(gap, 60))
-    for lag in (1, 2, 3): f.append(X[t - lag].astype(float) if t - lag >= 0 else np.zeros(N))
-    n = np.arange(1, N + 1); f += [n / N, (n % 2).astype(float), ((n - 1) // 10).astype(float)]
-    ema = np.zeros(N)
-    for s in range(max(0, t - 60), t): ema = 0.8 * ema + 0.2 * X[s]
-    f.append(ema)
-    f.append(np.full(N, X[t - 1].sum() if t > 0 else 0))
-    return np.column_stack(f)
 
-def model_zoo():
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.ensemble import RandomForestClassifier, HistGradientBoostingClassifier
-    from sklearn.preprocessing import StandardScaler
-    from sklearn.pipeline import make_pipeline
-    return {"Logistic regression": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=300)),
-            "Random forest": lambda: RandomForestClassifier(n_estimators=120, max_depth=5, min_samples_leaf=60, n_jobs=2, random_state=1),
-            "Gradient boosting": lambda: HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=80, min_samples_leaf=80, random_state=1)}
+def p_consecutive(pool):
+    """Chance a draw has at least one pair of consecutive numbers."""
+    return 1 - _comb(pool - 4, 5) / _comb(pool, 5)
 
-def walk_forward(X, k, start, block=8, models=None):
-    """Blocked walk-forward: retrain every `block` draws on everything earlier, predict the next block."""
-    models = models or model_zoo(); T, N = X.shape
-    cache = {t: make_features(X, t) for t in range(10, T)}
-    res = {m: dict(auc=[], rank=[], match=[]) for m in models}
-    for b0 in range(start, T, block):
-        tr = [t for t in range(10, b0)]
-        Xtr = np.vstack([cache[t] for t in tr]); ytr = np.concatenate([X[t] for t in tr])
-        for name, mk in models.items():
-            clf = mk().fit(Xtr, ytr)
-            for t in range(b0, min(b0 + block, T)):
-                p = clf.predict_proba(cache[t])[:, 1]; y = X[t]
-                res[name]["auc"].append(_auc(p, y))
-                order = np.argsort(-p); pos = np.empty(N); pos[order] = np.arange(N)
-                res[name]["rank"].append(pos[y == 1].mean() / (N - 1))
-                res[name]["match"].append(int(y[order[:k]].sum()))
-    return res
 
-def _auc(p, y):
-    r = stats.rankdata(p); n1 = y.sum(); n0 = len(y) - n1
-    return (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
+@functools.lru_cache(maxsize=None)
+def _simulated(pool):
+    """Chance rates for shape features that have no tidy formula (seeded, so stable)."""
+    rng = random.Random(pool * 7919)
+    digit = decade = arith = 0
+    dec_counts = Counter()
+    for _ in range(SIM_SAMPLES):
+        c = sorted(rng.sample(range(1, pool + 1), 5))
+        if max(Counter(x % 10 for x in c).values()) >= 2:
+            digit += 1
+        dec_counts[len({(x - 1) // 10 for x in c})] += 1
+        d = [b - a for a, b in zip(c, c[1:])]
+        if any(d[i] == d[i + 1] for i in range(3)):
+            arith += 1
+    return {
+        "shared_digit": digit / SIM_SAMPLES,
+        "arith3": arith / SIM_SAMPLES,
+        "decades": {k: v / SIM_SAMPLES for k, v in dec_counts.items()},
+    }
 
-# ------------------------------------------------------------------ driver
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("game", choices=["powerball", "megamillions"])
-    ap.add_argument("--sims", type=int, default=4, help="null simulations of the whole ML pipeline"); ap.add_argument("--data-dir", default="data")
-    ap.add_argument("--out", default="output"); a = ap.parse_args()
-    cfg = L.GAMES[a.game]; draws = sorted([d for d in L.load_draws(a.game, a.data_dir) if d[0] >= cfg["matrix_start"]], key=lambda x: x[0])
-    dates = [d[0] for d in draws]; W = [d[1] for d in draws]; B = [d[2] for d in draws]; N, NB, T = cfg["whites"], cfg["bonus"], len(draws)
-    rng = np.random.default_rng(7); t0 = time.time()
-    print(f"\n{'=' * 78}\n{cfg['label']}: {T} draws ({dates[0]} to {dates[-1]})\n{'=' * 78}")
-    print("\nA. STATISTICAL RANDOMNESS BATTERY  (p < 0.05 means 'unlikely under pure chance')")
-    rows = battery(W, B, N, NB, dates, rng)
-    for name, s, p, _ in rows: print(f"  {'*' if p < .05 else ' '} p={p:6.3f}  {name}  [{s}]")
-    singles = [p for _, _, p, _ in rows]
-    print(f"  -> {sum(p < .05 for p in singles)} of {len(singles)} tests below 0.05 (about {.05 * len(singles):.1f} expected by chance); "
-          f"{bh(singles)} survive Benjamini-Hochberg correction.")
-    print(f"\nB. MACHINE LEARNING, walk-forward (retrained every 8 draws, only past data). Chance: AUC 0.500, rank 50%, matches {25 / N:.3f}")
-    start = 60 if T > 150 else 40
-    res = walk_forward(to_matrix(W, N), 5, start); n_eval = len(next(iter(res.values()))["auc"])
-    ml = []
-    for name, r in res.items():
-        a_, s_ = np.mean(r["auc"]), np.std(r["auc"]) / math.sqrt(n_eval); z = (a_ - .5) / s_
-        ml.append((name, a_, s_, z, np.mean(r["rank"]), np.mean(r["match"])))
-        print(f"  {name:22s} AUC {a_:.4f} (+/-{s_:.4f}, z={z:+.1f})  winners rank top {100 * np.mean(r['rank']):4.1f}%  top-5 picks avg matches {np.mean(r['match']):.3f}")
-    XB = np.zeros((T, NB), dtype=np.int8)
-    for t, b in enumerate(B): XB[t, b - 1] = 1
-    rb = walk_forward(XB, 1, start, models={"Gradient boosting": model_zoo()["Gradient boosting"]})["Gradient boosting"]
-    print(f"  Bonus ball, gradient boosting: AUC {np.mean(rb['auc']):.4f} (+/-{np.std(rb['auc']) / math.sqrt(len(rb['auc'])):.4f}), top-1 hit {100 * np.mean(rb['match']):.1f}% (chance {100 / NB:.1f}%)")
-    print(f"\nC. NULL CHECK: same ML pipeline on {a.sims} simulated random histories of identical size (what 'no pattern' looks like)")
-    nulls = {m: [] for m in res}
-    for s in range(a.sims):
-        S = to_matrix(simulate(T, N, rng), N); r = walk_forward(S, 5, start)
-        for m in r: nulls[m].append(np.mean(r[m]["auc"]))
-    for m in (res if a.sims else {}):
-        print(f"  {m:22s} random-data AUC: mean {np.mean(nulls[m]):.4f}, range {min(nulls[m]):.4f}-{max(nulls[m]):.4f}   | real data {np.mean(res[m]['auc']):.4f}")
-    flagged = [r for r in rows if r[2] < .05]
-    best = max(ml, key=lambda r: r[3])
-    print(f"\nVERDICT: strongest ML signal = {best[0]} at z={best[3]:+.1f}; {bh(singles)} statistical tests survive correction. "
-          + ("Something may be worth a closer look." if (best[3] > 3 or bh(singles) > 0) else "No pattern distinguishable from randomness."))
-    print(f"(done in {time.time() - t0:.0f}s)")
-    os.makedirs(a.out, exist_ok=True)
-    json.dump({"game": a.game, "draws": T, "tests": [[n, s, p] for n, s, p, _ in rows], "ml": [list(map(lambda v: v if isinstance(v, str) else float(v), r)) for r in ml],
-               "null_auc": {m: [float(x) for x in v] for m, v in nulls.items()}}, open(os.path.join(a.out, f"{a.game}_patterns.json"), "w"), indent=1)
 
-if __name__ == "__main__":
-    main()
+_ND = statistics.NormalDist()
+
+
+def _clip(z):
+    return max(-6.0, min(6.0, z))
+
+
+def _z_from_tail(p_tail, sign):
+    p_tail = min(max(p_tail, 1e-12), 0.5)
+    return _clip(sign * _ND.inv_cdf(1 - p_tail))
+
+
+def _binom_tail(k, n, p, upper=True):
+    js = range(k, n + 1) if upper else range(0, k + 1)
+    return sum(_comb(n, j) * p ** j * (1 - p) ** (n - j) for j in js)
+
+
+def _z_rate(hits, n, p):
+    """Exact binomial: how unusual `hits` in `n` tries is, as a signed z."""
+    if n == 0 or p <= 0 or p >= 1:
+        return 0.0
+    if hits >= n * p:
+        return _z_from_tail(_binom_tail(hits, n, p, True), 1)
+    return _z_from_tail(_binom_tail(hits, n, p, False), -1)
+
+
+def _z_max(hits, n, p, choices):
+    """Like _z_rate for the largest of `choices` counts (the hottest of 69 numbers is
+    always high; this asks how high the hottest should be by chance)."""
+    if n == 0 or p <= 0 or p >= 1:
+        return 0.0
+    p_high = 1 - (1 - _binom_tail(hits, n, p, True)) ** choices      # P(top count >= hits)
+    if p_high < 0.5:
+        return _z_from_tail(p_high, 1)
+    p_low = _binom_tail(hits, n, p, False) ** choices                  # P(top count <= hits)
+    return _z_from_tail(p_low, -1) if p_low < 0.5 else 0.0
+
+
+def _z_poisson(count, lam):
+    if lam <= 0:
+        return 0.0
+    if lam > 50:                       # normal approximation is fine for large counts
+        return _clip((count - lam) / math.sqrt(lam))
+    def cdf(k):
+        term, total = math.exp(-lam), 0.0
+        for j in range(0, k + 1):
+            if j:
+                term *= lam / j
+            total += term
+        return total
+    if count >= lam:
+        return _z_from_tail(1 - cdf(count - 1) if count > 0 else 1.0, 1)
+    return _z_from_tail(cdf(count), -1)
+
+
+def _z_mean(mean, n, mu, var):
+    if n == 0 or var <= 0:
+        return 0.0
+    return (mean - mu) / math.sqrt(var / n)
+
+
+def bar_for(tests, alpha=0.05):
+    """Two-sided z bar for `tests` findings, Bonferroni-corrected (at least 2.5)."""
+    tests = max(1, tests)
+    return round(max(2.5, statistics.NormalDist().inv_cdf(1 - alpha / (2 * tests))), 2)
+
+
+# ------------------------------------------------------------------------ small helpers
+def _odd(c):
+    return sum(x % 2 for x in c)
+
+
+def _low(c, pool):
+    return sum(x <= pool // 2 for x in c)
+
+
+def _has_consecutive(c):
+    s = sorted(c)
+    return any(b - a == 1 for a, b in zip(s, s[1:]))
+
+
+def _deltas(c):
+    s = sorted(c)
+    return [s[0]] + [b - a for a, b in zip(s, s[1:])]
+
+
+def _finding(key, label, observed, chance, z, lean=None):
+    return {"key": key, "label": label, "observed": observed, "chance": chance,
+            "z": round(z, 2), "lean": lean}
+
+
+# ------------------------------------------------------------------------ one window
+def window_findings(H, pool, bonus_pool, window):
+    """Findings for the last `window` draws of H (newest first)."""
+    W = H[:window]
+    n = len(W)
+    if n < 5:
+        return []
+    whites = [w for w, _ in W]
+    out = []
+    sim = _simulated(pool)
+
+    # Repeats from the draw before (needs the draw before each one).
+    pairs = [(H[i][0], H[i + 1][0]) for i in range(min(window, len(H) - 1))]
+    if pairs:
+        reps = [len(set(a) & set(b)) for a, b in pairs]
+        mu = 25 / pool
+        var = 5 * (5 / pool) * ((pool - 5) / pool) * ((pool - 5) / (pool - 1))
+        share = sum(r >= 1 for r in reps) / len(reps)
+        p1 = 1 - hypergeom_pmf(pool, 5, 0)[0]
+        out.append(_finding(
+            "repeat", "Numbers repeated from the draw before",
+            f"{statistics.mean(reps):.2f} per draw ({100 * share:.0f}% of draws had one)",
+            f"{mu:.2f} per draw ({100 * p1:.0f}%)",
+            _z_mean(statistics.mean(reps), len(reps), mu, var),
+            lean=round(statistics.mean(reps))))
+
+    # Consecutive numbers.
+    hits = sum(_has_consecutive(c) for c in whites)
+    p = p_consecutive(pool)
+    out.append(_finding("consecutive", "Draws with two consecutive numbers",
+                        f"{hits} of {n} ({100 * hits / n:.0f}%)", f"{100 * p:.0f}%",
+                        _z_rate(hits, n, p), lean=hits / n >= 0.5))
+
+    # Odd/even and low/high splits: the most common split, against its chance rate.
+    for key, label, fn, good in (
+            ("odd", "Most common odd/even split", _odd, (pool + 1) // 2),
+            ("low", f"Most common low/high split (low = 1-{pool // 2})",
+             lambda c: _low(c, pool), pool // 2)):
+        counts = Counter(fn(c) for c in whites)
+        top, top_n = max(counts.items(), key=lambda kv: (kv[1], -abs(kv[0] - 2.5)))
+        p = hypergeom_pmf(pool, good, 5)[top]
+        word, other = ("odd", "even") if key == "odd" else ("low", "high")
+        out.append(_finding(key, label, f"{top} {word} / {5 - top} {other} in {top_n} of {n} draws",
+                            f"{100 * p:.0f}% of draws", _z_max(top_n, n, p, 2), lean=top))
+
+    # Sum of the five whites.
+    sums = [sum(c) for c in whites]
+    mu = 5 * (pool + 1) / 2
+    var = 5 * ((pool ** 2 - 1) / 12) * (pool - 5) / (pool - 1)
+    q = sorted(sums)
+    band = (q[len(q) // 4], q[(3 * len(q)) // 4])
+    out.append(_finding("sum", "Sum of the five whites",
+                        f"average {statistics.mean(sums):.0f}, middle half {band[0]}-{band[1]}",
+                        f"average {mu:.0f}", _z_mean(statistics.mean(sums), n, mu, var), lean=band))
+
+    # Decades covered.
+    decs = Counter(len({(x - 1) // 10 for x in c}) for c in whites)
+    top, top_n = max(decs.items(), key=lambda kv: kv[1])
+    p = sim["decades"].get(top, 0)
+    out.append(_finding("decades", "Most common number of decades in a line",
+                        f"{top} decades in {top_n} of {n} draws", f"{100 * p:.0f}% of draws",
+                        _z_max(top_n, n, p, 2), lean=top))
+
+    # Shared last digit and evenly spaced runs.
+    hits = sum(max(Counter(x % 10 for x in c).values()) >= 2 for c in whites)
+    p = sim["shared_digit"]
+    out.append(_finding("digit", "Draws where two numbers share a last digit",
+                        f"{hits} of {n} ({100 * hits / n:.0f}%)", f"{100 * p:.0f}%",
+                        _z_rate(hits, n, p), lean=hits / n >= 0.5))
+    digits = Counter(x % 10 for c in whites for x in c)
+    per_digit = {d: sum(1 for x in range(1, pool + 1) if x % 10 == d) for d in range(10)}
+    best_d = max(range(10), key=lambda d: (digits[d] - 5 * n * per_digit[d] / pool, -d))
+    out.append(_finding("hot_digit", "Last digit seen most often",
+                        f"ending in {best_d}: {digits[best_d]} times",
+                        f"about {5 * n * per_digit[best_d] / pool:.1f}",
+                        _z_max(digits[best_d], 5 * n, per_digit[best_d] / pool, 10), lean=best_d))
+    hits = sum(any(d[i] == d[i + 1] for i in range(3))
+               for d in ([b - a for a, b in zip(sorted(c), sorted(c)[1:])] for c in whites))
+    p = sim["arith3"]
+    out.append(_finding("arith", "Draws with three evenly spaced numbers in a row",
+                        f"{hits} of {n} ({100 * hits / n:.0f}%)", f"{100 * p:.0f}%", _z_rate(hits, n, p)))
+
+    # Hot and cold numbers in the window.
+    freq = Counter(x for c in whites for x in c)
+    p = 5 / pool
+    hot = sorted(range(1, pool + 1), key=lambda x: (-freq[x], x))[:5]
+    out.append(_finding("hot", "Most frequent numbers",
+                        ", ".join(f"{x:02d} ({freq[x]}x)" for x in hot),
+                        f"about {n * p:.1f} each", _z_max(freq[hot[0]], n, p, pool), lean=hot))
+    zeros = [x for x in range(1, pool + 1) if freq[x] == 0]
+    exp_zero = pool * (1 - p) ** n
+    out.append(_finding("cold", "Numbers not drawn at all",
+                        f"{len(zeros)}" + (f" ({', '.join(f'{x:02d}' for x in zeros[:8])}"
+                                           f"{', ...' if len(zeros) > 8 else ''})" if zeros else ""),
+                        f"about {exp_zero:.1f}", _z_poisson(len(zeros), exp_zero), lean=zeros))
+
+    # Pairs and triples that came up together more than once.
+    pc = Counter(p2 for c in whites for p2 in itertools.combinations(sorted(c), 2))
+    rep_pairs = sorted((k for k, v in pc.items() if v >= 2), key=lambda k: (-pc[k], k))
+    pp = 20 / (pool * (pool - 1))
+    exp_pairs = _comb(pool, 2) * (1 - (1 - pp) ** n - n * pp * (1 - pp) ** (n - 1))
+    out.append(_finding("pairs", "Pairs drawn together 2+ times",
+                        f"{len(rep_pairs)}" + (": " + ", ".join(f"{a:02d}-{b:02d}" + (f" ({pc[(a, b)]}x)" if pc[(a, b)] > 2 else "")
+                                                               for a, b in rep_pairs[:6]) if rep_pairs else ""),
+                        f"about {exp_pairs:.1f}",
+                        _z_poisson(len(rep_pairs), exp_pairs), lean=rep_pairs[:10]))
+    tc = Counter(t for c in whites for t in itertools.combinations(sorted(c), 3))
+    rep_tri = sorted((k for k, v in tc.items() if v >= 2), key=lambda k: (-tc[k], k))
+    pt = 60 / (pool * (pool - 1) * (pool - 2))
+    exp_tri = _comb(pool, 3) * (1 - (1 - pt) ** n - n * pt * (1 - pt) ** (n - 1))
+    out.append(_finding("triples", "Triples drawn together 2+ times",
+                        f"{len(rep_tri)}" + (": " + ", ".join("-".join(f"{x:02d}" for x in t) for t in rep_tri[:4]) if rep_tri else ""),
+                        f"about {exp_tri:.2f}",
+                        _z_poisson(len(rep_tri), exp_tri), lean=rep_tri[:5]))
+
+    # Followers: what was drawn right after the latest draw's numbers came up before.
+    # Each earlier draw that shared a number with the latest draw counts once.
+    latest = set(H[0][0])
+    follow, seen = Counter(), 0
+    for i in range(1, min(window, len(H) - 1) + 1):
+        if set(H[i][0]) & latest:
+            seen += 1
+            for x in H[i - 1][0]:
+                follow[x] += 1
+    if follow:
+        top = sorted(follow, key=lambda x: (-follow[x], x))[:5]
+        expected = seen * 5 / pool
+        fz = _z_max(follow[top[0]], seen, 5 / pool, pool)
+        out.append(_finding("followers", "Drawn most often right after the latest numbers appeared",
+                            ", ".join(f"{x:02d} ({follow[x]}x)" for x in top),
+                            f"about {expected:.1f} each", fz, lean=top))
+
+    # Gaps: numbers waiting much longer than usual.
+    last_seen = {}
+    for i, c in enumerate(H):
+        for x in c[0]:
+            last_seen.setdefault(x, i)
+    typical = pool / 5
+    long_wait = sorted((x for x in range(1, pool + 1) if last_seen.get(x, len(H)) >= 3 * typical),
+                       key=lambda x: -last_seen.get(x, len(H)))
+    out.append(_finding("overdue", f"Numbers unseen for {3 * typical:.0f}+ draws (3x the usual gap)",
+                        f"{len(long_wait)}" + (f" ({', '.join(f'{x:02d}' for x in long_wait[:6])})" if long_wait else ""),
+                        f"about {pool * (1 - 5 / pool) ** (3 * typical):.1f}",
+                        _z_poisson(len(long_wait), pool * (1 - 5 / pool) ** (3 * typical)), lean=long_wait))
+
+    # Gaps between sorted numbers (the "delta" shape).
+    ds = [_deltas(c) for c in whites]
+    med = [int(statistics.median(col)) for col in zip(*ds)]
+    out.append(_finding("deltas", "Typical gaps between sorted numbers",
+                        "first " + str(med[0]) + ", then " + " / ".join(str(x) for x in med[1:]),
+                        f"about {pool / 6:.0f} each", 0.0, lean=med))
+
+    # Bonus ball.
+    bonus = [b for _, b in W]
+    bf = Counter(bonus)
+    pb = 1 / bonus_pool
+    hot_b = sorted(range(1, bonus_pool + 1), key=lambda x: (-bf[x], x))[:3]
+    out.append(_finding("bonus_hot", "Most frequent bonus ball",
+                        ", ".join(f"{x:02d} ({bf[x]}x)" for x in hot_b), f"about {n * pb:.1f} each",
+                        _z_max(bf[hot_b[0]], n, pb, bonus_pool), lean=hot_b))
+    brep = sum(H[i][1] == H[i + 1][1] for i in range(min(window, len(H) - 1)))
+    m = min(window, len(H) - 1)
+    out.append(_finding("bonus_repeat", "Bonus ball repeated from the draw before",
+                        f"{brep} of {m}", f"about {m * pb:.1f}", _z_rate(brep, m, pb)))
+    bodd = sum(b % 2 for b in bonus)
+    po = ((bonus_pool + 1) // 2) / bonus_pool
+    out.append(_finding("bonus_odd", "Odd bonus balls", f"{bodd} of {n}", f"{100 * po:.0f}%",
+                        _z_rate(bodd, n, po)))
+    return out
+
+
+def find_patterns(H, pool, bonus_pool, windows=WINDOWS):
+    """All findings for every window, with a shared multiple-comparison bar."""
+    blocks = []
+    for window in windows:
+        if len(H) >= min(window, 10):
+            blocks.append({"window": min(window, len(H)), "findings": window_findings(H, pool, bonus_pool, window)})
+    tests = sum(1 for b in blocks for f in b["findings"] if f["key"] != "deltas")
+    bar = bar_for(tests)
+    for b in blocks:
+        for f in b["findings"]:
+            f["stands_out"] = abs(f["z"]) >= bar
+    return {"bar": bar, "tests": tests, "windows": blocks, "note": PATTERN_NOTE}
+
+
+# ------------------------------------------------------------------------ profile for picks
+def profile(H, pool, bonus_pool):
+    """Targets and number scores for the Pattern match line."""
+    recent = H[:PROFILE_WINDOW]
+    f = {x["key"]: x for x in window_findings(H, pool, bonus_pool, PROFILE_WINDOW)}
+    score = Counter()
+    for window, weight in ((10, 3.0), (25, 2.0), (50, 1.0), (100, 0.5)):
+        for c, _ in H[:window]:
+            for x in c:
+                score[x] += weight / max(1, min(window, len(H)))
+    follow = (f.get("followers") or {}).get("lean") or []
+    for rank, x in enumerate(follow):
+        score[x] += 0.15 * (5 - rank) / 5
+    pair_bonus = {tuple(p): 1.0 for p in (f.get("pairs") or {}).get("lean") or []}
+    for c, _ in H[:10]:
+        for p2 in itertools.combinations(sorted(c), 2):
+            pair_bonus[p2] = pair_bonus.get(p2, 0) + 0.3
+    bscore = Counter()
+    for window, weight in ((10, 3.0), (25, 2.0), (50, 1.0)):
+        for _, b in H[:window]:
+            bscore[b] += weight / max(1, min(window, len(H)))
+    if H and (f.get("bonus_repeat") or {}).get("z", 0) <= 0:
+        bscore[H[0][1]] *= 0.5            # a straight repeat is rarer than any other ball
+    return {
+        "odd": f["odd"]["lean"], "low": f["low"]["lean"], "sum": f["sum"]["lean"],
+        "consecutive": f["consecutive"]["lean"], "repeat": f["repeat"]["lean"] if "repeat" in f else 0,
+        "decades": f["decades"]["lean"], "digit": f["digit"]["lean"],
+        "last": set(H[0][0]) if H else set(), "scores": {x: score.get(x, 0.0) for x in range(1, pool + 1)},
+        "pairs": pair_bonus, "bonus": {x: bscore.get(x, 0.0) for x in range(1, bonus_pool + 1)},
+        "pool": pool, "window": len(recent),
+    }
+
+
+def fit(combo, prof):
+    """How many of the recent shape patterns a line matches (0-7)."""
+    c = sorted(combo)
+    lo, hi = prof["sum"]
+    return sum((
+        _odd(c) == prof["odd"],
+        _low(c, prof["pool"]) == prof["low"],
+        lo <= sum(c) <= hi,
+        _has_consecutive(c) == bool(prof["consecutive"]),
+        len(set(c) & prof["last"]) == prof["repeat"],
+        len({(x - 1) // 10 for x in c}) == prof["decades"],
+        (max(Counter(x % 10 for x in c).values()) >= 2) == bool(prof["digit"]),
+    ))
+
+
+def value(combo, prof):
+    """Pattern fit first, then recent-number strength and recurring pairs."""
+    c = sorted(combo)
+    strength = sum(prof["scores"][x] for x in c)
+    pairs = sum(prof["pairs"].get(p2, 0) for p2 in itertools.combinations(c, 2))
+    return 10 * fit(c, prof) + 20 * strength + pairs
+
+
+def pattern_line(H, cfg, width=20):
+    """Best line among the 20 strongest recent numbers: the 5-of-20 combo with the highest value."""
+    prof = profile(H, cfg["whites"], cfg["bonus"])
+    ranked = sorted(prof["scores"], key=lambda x: (-prof["scores"][x], x))
+    pool = list(ranked[:width])
+    # Make room for one repeat from the last draw when recent draws usually had one.
+    if prof["repeat"] and not prof["last"] & set(pool):
+        pool[-1] = max(prof["last"], key=lambda x: prof["scores"][x])
+    best = max(itertools.combinations(sorted(pool), 5), key=lambda c: (value(c, prof), c))
+    bonus = max(prof["bonus"], key=lambda x: (prof["bonus"][x], -x))
+    return list(best), bonus, prof
+
+
+def verdict(f, bar):
+    """Plain words for a finding's z."""
+    z = f.get("z") or 0
+    if f.get("key") == "deltas":
+        return "shape only"
+    if abs(z) >= bar:
+        return "stands out"
+    if abs(z) >= 2:
+        return "a bit high" if z > 0 else "a bit low"
+    return "fits chance"
+
+
+def describe_profile(prof):
+    """What the Pattern match line is aiming for, in short phrases."""
+    lo, hi = prof["sum"]
+    pool = prof["pool"]
+    top = sorted(prof["scores"], key=lambda x: (-prof["scores"][x], x))[:6]
+    tb = sorted(prof["bonus"], key=lambda x: (-prof["bonus"][x], x))[:3]
+    rep = prof["repeat"]
+    return [
+        f"{prof['odd']} odd / {5 - prof['odd']} even",
+        f"{prof['low']} low (1-{pool // 2}) / {5 - prof['low']} high",
+        f"sum {lo}-{hi}",
+        "one consecutive pair" if prof["consecutive"] else "no consecutive numbers",
+        f"{rep} number{'s' if rep != 1 else ''} from the last draw" if rep else "nothing repeated from the last draw",
+        f"{prof['decades']} decades",
+        "two numbers sharing a last digit" if prof["digit"] else "no shared last digit",
+        "strongest recent numbers " + ", ".join(f"{x:02d}" for x in top),
+        "bonus favourites " + ", ".join(f"{x:02d}" for x in tb),
+    ]

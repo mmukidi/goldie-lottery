@@ -14,6 +14,7 @@ import os
 import sys
 
 import lotto_heat
+import lotto_patterns
 import lotto_report
 from lotto_data import GAMES
 
@@ -154,6 +155,7 @@ details.fold summary {
 .switch .pane, .heat .sheet { display: none; }
 #pb-results:checked ~ .pb-results, #mm-results:checked ~ .mm-results,
 #pb-heat:checked ~ .pb-heat, #mm-heat:checked ~ .mm-heat,
+#pb-pat:checked ~ .pb-pat, #mm-pat:checked ~ .mm-pat,
 #pbw-sort-heat:checked ~ .sort-heat, #pbb-sort-heat:checked ~ .sort-heat,
 #mmw-sort-heat:checked ~ .sort-heat, #mmb-sort-heat:checked ~ .sort-heat,
 #pbw-sort-num:checked ~ .sort-num, #pbb-sort-num:checked ~ .sort-num,
@@ -163,6 +165,8 @@ details.fold summary {
 #pb-results:checked ~ .subtabs label[for="pb-results"],
 #mm-results:checked ~ .subtabs label[for="mm-results"],
 #pb-heat:checked ~ .subtabs label[for="pb-heat"],
+#pb-pat:checked ~ .subtabs label[for="pb-pat"],
+#mm-pat:checked ~ .subtabs label[for="mm-pat"],
 #mm-heat:checked ~ .subtabs label[for="mm-heat"],
 #pbw-sort-heat:checked ~ .sortbar label[for="pbw-sort-heat"],
 #pbb-sort-heat:checked ~ .sortbar label[for="pbb-sort-heat"],
@@ -189,6 +193,15 @@ details.fold summary {
 .swatch.hot { background: var(--hot); }
 .swatch.warm { background: var(--warm); }
 .swatch.cold { background: var(--cold); }
+.pattable { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 6px 0 14px; }
+.pattable th, .pattable td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pattable th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.verdict { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 0.8rem; font-weight: 700; background: #f5f5f4; white-space: nowrap; }
+.verdict.out { background: #fee2e2; color: #991b1b; }
+.verdict.lean { background: #fef3c7; color: #92400e; }
+.aim { list-style: none; padding: 0; margin: 6px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.aim li { background: #ecfdf5; color: #065f46; border-radius: 999px; padding: 4px 10px; font-size: 0.86rem; font-weight: 650; }
+@media (max-width: 640px) { .pattable .chance { display: none; } }
 .heatgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.35rem, 1fr)); gap: 6px; margin: 6px 0 16px; }
 .hball {
   display: flex; align-items: center; justify-content: center;
@@ -718,15 +731,52 @@ def _heat_section(payload, game):
     return "\n".join(chunks)
 
 
+def _patterns_section(payload, game):
+    block = _one(payload.get("patterns"), game)
+    chunks = ['<section class="block"><h2>Patterns in recent draws</h2>']
+    if not block:
+        chunks.append("<p>This saved day does not include the pattern scan.</p></section>")
+        return "\n".join(chunks)
+    chunks.append(f'<p>{_e(block.get("note") or lotto_patterns.PATTERN_NOTE)}</p>')
+    chunks.append(
+        f'<p class="note">"Stands out" needs z of at least {_e(block["bar"])}, corrected for the '
+        f'{_e(block["tests"])} patterns checked. "A bit high" or "a bit low" is z of 2 or more, which '
+        "a few patterns reach by chance on any day.</p>")
+    chunks.append('<h3>What Pattern match is aiming for</h3><ul class="aim">')
+    chunks.extend(f"<li>{_e(item)}</li>" for item in block.get("aim") or [])
+    chunks.append("</ul>")
+    for win in block["windows"]:
+        opened = " open" if win["window"] == 10 else ""
+        flagged = sum(lotto_patterns.verdict(f, block["bar"]) != "fits chance"
+                      and f["key"] != "deltas" for f in win["findings"])
+        chunks.append(f'<details class="fold"{opened}><summary>Last {_e(win["window"])} draws'
+                      f'{" · " + lotto_report.count_phrase(flagged, "pattern") + " off chance" if flagged else " · all fit chance"}'
+                      "</summary>")
+        chunks.append('<table class="pattable"><tr><th>Pattern</th><th>Seen</th>'
+                      '<th class="chance">By chance</th><th></th></tr>')
+        for f in win["findings"]:
+            word = lotto_patterns.verdict(f, block["bar"])
+            cls = " out" if word == "stands out" else (" lean" if word.startswith("a bit") else "")
+            chunks.append(
+                f"<tr><td>{_e(f['label'])}</td><td>{_e(f['observed'])}</td>"
+                f"<td class=\"chance\">{_e(f['chance'])}</td>"
+                f'<td><span class="verdict{cls}">{_e(word)}</span></td></tr>')
+        chunks.append("</table></details>")
+    chunks.append("</section>")
+    return "\n".join(chunks)
+
+
 def _game_panel(payload, game, built_at=None):
     prefix = "pb" if game == "powerball" else "mm"
     return f"""
 <div class="switch">
   <input type="radio" name="{prefix}view" id="{prefix}-results" checked>
   <input type="radio" name="{prefix}view" id="{prefix}-heat">
+  <input type="radio" name="{prefix}view" id="{prefix}-pat">
   <div class="subtabs">
     <label for="{prefix}-results">Results &amp; picks</label>
     <label for="{prefix}-heat">Hot &amp; cold</label>
+    <label for="{prefix}-pat">Patterns</label>
   </div>
   <div class="pane {prefix}-results">
     {_next_card(payload, game, built_at)}
@@ -734,6 +784,9 @@ def _game_panel(payload, game, built_at=None):
   </div>
   <div class="pane {prefix}-heat">
     {_heat_section(payload, game)}
+  </div>
+  <div class="pane {prefix}-pat">
+    {_patterns_section(payload, game)}
   </div>
 </div>
 """

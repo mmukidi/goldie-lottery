@@ -260,7 +260,7 @@ def format_weights(name, tuned=None):
         whites, bonus = tuned["whites"], tuned["bonus"]
         return (f"w={fmt(whites['params'])};b={fmt(bonus['params'])};"
                 f"adopted_w={int(whites['adopted'])};adopted_b={int(bonus['adopted'])}")
-    if name == predictor.STRATEGIES[0][0]:
+    if name == "Formula (frequency + due + hot)":
         return f"w={fmt(predictor.DEFAULT_PARAMS)};b={fmt(predictor.DEFAULT_PARAMS)}"
     return "fixed"
 

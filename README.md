@@ -103,6 +103,38 @@ Locally, after `python3 update_data.py --log-picks`:
 python3 -m http.server 8765 --directory site
 ```
 
+## Patterns
+
+`lotto_patterns.py` scans the last 10, 25, 50 and 100 draws of each game for:
+
+- repeats from the previous draw
+- consecutive numbers
+- odd/even and low/high splits
+- the sum
+- decades covered
+- shared last digits and the most common last digit
+- evenly spaced runs
+- hot numbers and numbers not drawn at all
+- pairs and triples drawn together more than once
+- numbers that tend to follow the latest draw's numbers
+- long gaps and the typical gaps between sorted numbers
+- bonus-ball favourites, repeats and odd/even
+
+Each pattern is set beside what a fair draw gives over the same draws. The comparison uses exact binomial and Poisson tails, and the "hottest of 69" style findings are adjusted for being the largest of many. A pattern is marked "stands out" only above a z bar corrected for the roughly 72 patterns checked. On 200 simulated random histories that happened 4% of the time.
+
+**Pattern match** is the first line logged and the first line played. It takes the 20 strongest numbers from the last 10/25/50/100 draws, with extra weight on followers of the latest draw and recurring pairs. From those it picks the 5-number line that best fits the shape of the last 25 draws.
+
+Walk-forward backtest on every Powerball draw since October 2015 (1,404 draws), one line per draw:
+
+| Strategy | Avg white matches (chance 0.362) | z |
+|---|---|---|
+| Pattern match | 0.380 | +1.15 |
+| Formula | 0.370 | +0.54 |
+| Hot streak | 0.374 | +0.77 |
+| Random | 0.390 | +1.87 |
+
+All are within chance. The site's **Patterns** tab shows the current scan and what Pattern match is aiming for.
+
 ## How it learns
 
 Every predictor run replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that won (50% is no better than random), and searches a small grid of weights. A new setting is adopted only if it beats the default by z >= 3.01. That bar is Bonferroni-corrected: with 38 settings tried, a flat z >= 2.5 would adopt pure noise about 1 run in 4. Otherwise the default stays. Lottery draws are random, so expect the result to stay near 50%.
