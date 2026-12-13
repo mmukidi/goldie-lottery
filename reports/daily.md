@@ -1,12 +1,12 @@
 # Daily report
 
-Last updated: Sunday, December 13, 2026, 1:29 AM ET
+Last updated: Sunday, December 13, 2026, 2:37 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
 Powerball and Mega Millions are separate sections. The website opens with both games together, then a tab for each: past draws beside the logged lines, and a one-year hot and cold tally. Each section here opens with the next draw and a spending cap based on the advertised jackpot.
 
-Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.
+Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).
 
 ## Powerball
 
@@ -39,42 +39,43 @@ Every saved line for this draw:
 
 ### Latest winning draw
 
-Wednesday, December 9, 2026: **11 19 46 47 60** + Powerball **05**
+Saturday, December 12, 2026: **19 33 51 54 55** + Powerball **25**
 
 Power Play **2×** was drawn. Prizes below use the base amount only; this multiplier is not applied.
 
 ### How our picks did
 
-Winning Wednesday, December 9, 2026: 11 19 46 47 60 + Powerball 05
+Winning Saturday, December 12, 2026: 19 33 51 54 55 + Powerball 25
 
-**Formula (frequency + due + hot)** — 0 white(s), special miss, $0 (none)
+**Formula (frequency + due + hot)** — 1 white(s), special miss, $0 (none)
 
-03 21 42 44 58 + 23
+04 21 42 **51** 56 + 14
 
 **Balanced profile** — 0 white(s), special miss, $0 (none)
 
-03 18 36 57 64 + 14
+05 11 36 59 64 + 12
 
 **Overdue gaps** — 0 white(s), special miss, $0 (none)
 
-10 20 30 59 63 + 26
+10 20 30 63 65 + 26
 
-**Hot streak (fast decay)** — 0 white(s), special miss, $0 (none)
+**Hot streak (fast decay)** — 1 white(s), special miss, $0 (none)
 
-01 03 44 51 68 + 19
+01 **19** 38 60 68 + 19
 
 **Pair affinity** — 0 white(s), special miss, $0 (none)
 
-14 18 21 51 56 + 14
+06 17 27 48 50 + 05
 
 **Adaptive (self-tuning)** — 0 white(s), special miss, $0 (none)
 
-03 21 42 44 58 + 23
+03 18 44 57 58 + 23
 
 ### Recent history
 
 Last 10 draws. Best line is the logged strategy with the most white matches; a special-ball hit breaks a tie.
 
+- **Dec 12, 2026** — 19 33 51 54 55 + 25, 2×. Best: Formula (frequency + due + hot), Hot streak (fast decay), 1 white(s), special miss, $0 (none).
 - **Dec 9, 2026** — 11 19 46 47 60 + 05, 2×. Best: Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity, Adaptive (self-tuning), 0 white(s), special miss, $0 (none).
 - **Dec 7, 2026** — 03 06 19 60 69 + 19, 3×. Best: Balanced profile, 1 white(s), special miss, $0 (none).
 - **Dec 5, 2026** — 03 08 36 38 44 + 07, 2×. No logged lines.
@@ -84,43 +85,96 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 - **Nov 25, 2026** — 23 43 57 58 68 + 12, 3×. No logged lines.
 - **Nov 23, 2026** — 07 09 27 40 58 + 19, 2×. No logged lines.
 - **Nov 21, 2026** — 05 29 33 36 45 + 22, 2×. No logged lines.
-- **Nov 18, 2026** — 18 31 43 51 62 + 12, 2×. No logged lines.
 
 ### Scorecard vs random
 
-- **Formula (frequency + due + hot)** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
-- **Balanced profile** — whites 0.33 vs 0.36 random (z -0.09); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
-- **Overdue gaps** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
-- **Hot streak (fast decay)** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
-- **Pair affinity** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
-- **Adaptive (self-tuning)** — whites 0.00 vs 0.36 random (z -0.91); special 0.0% vs 3.9% (z -0.28); $0 vs $4 cost over 2 draw(s).
+- **Formula (frequency + due + hot)** — whites 0.25 vs 0.36 random (z -0.40); special 0.0% vs 3.9% (z -0.40); $0 vs $8 cost over 4 draw(s).
+- **Balanced profile** — whites 0.25 vs 0.36 random (z -0.40); special 0.0% vs 3.9% (z -0.40); $0 vs $8 cost over 4 draw(s).
+- **Overdue gaps** — whites 0.00 vs 0.36 random (z -1.29); special 0.0% vs 3.9% (z -0.40); $0 vs $8 cost over 4 draw(s).
+- **Hot streak (fast decay)** — whites 0.25 vs 0.36 random (z -0.40); special 0.0% vs 3.9% (z -0.40); $0 vs $8 cost over 4 draw(s).
+- **Pair affinity** — whites 0.00 vs 0.36 random (z -1.29); special 0.0% vs 3.9% (z -0.40); $0 vs $8 cost over 4 draw(s).
+- **Adaptive (self-tuning)** — whites 0.00 vs 0.36 random (z -1.12); special 0.0% vs 3.9% (z -0.35); $0 vs $6 cost over 3 draw(s).
 
 ### 1-year number notes
 
-156 winning draw(s) from 2025-12-13 through 2026-12-13. A typical white ball shows up about 11.3 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
+157 winning draw(s) from 2025-12-13 through 2026-12-13. A typical white ball shows up about 11.4 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
 
-Red hot white balls: 03, 18, 58, 64.
+No white ball reached the red-hot bar in this window.
+
+### Patterns in recent draws
+
+Patterns are counted over the last 10, 25, 50 and 100 draws and set beside what a fair draw gives over the same draws. Most land close to chance, because each draw is independent. Pattern match builds its line from them for fun; the odds stay the same.
+
+Pattern match aims for: 3 odd / 2 even; 2 low (1-34) / 3 high; sum 147-199; no consecutive numbers; nothing repeated from the last draw; 4 decades; two numbers sharing a last digit; strongest recent numbers 44, 19, 01, 60, 51, 03; bonus favourites 19, 23, 05.
+
+Last 10 draws:
+
+| Pattern | Seen | Chance | |
+|---|---|---|---|
+| Numbers repeated from the draw before | 0.80 per draw (70% of draws had one) | 0.36 per draw (32%) | a bit high |
+| Draws with two consecutive numbers | 3 of 10 (30%) | 27% | fits chance |
+| Most common odd/even split | 3 odd / 2 even in 5 of 10 draws | 33% of draws | fits chance |
+| Most common low/high split (low = 1-34) | 3 low / 2 high in 5 of 10 draws | 32% of draws | fits chance |
+| Sum of the five whites | average 170, middle half 146-183 | average 175 | fits chance |
+| Most common number of decades in a line | 4 decades in 6 of 10 draws | 52% of draws | fits chance |
+| Draws where two numbers share a last digit | 7 of 10 (70%) | 65% | fits chance |
+| Last digit seen most often | ending in 8: 8 times | about 5.1 | fits chance |
+| Draws with three evenly spaced numbers in a row | 1 of 10 (10%) | 11% | fits chance |
+| Most frequent numbers | 01 (3x), 19 (3x), 44 (3x), 03 (2x), 33 (2x) | about 0.7 each | fits chance |
+| Numbers not drawn at all | 33 (02, 10, 12, 13, 14, 15, 16, 17, ...) | about 32.5 | fits chance |
+| Pairs drawn together 2+ times | 3: 01-44, 19-60, 38-44 | about 1.9 | fits chance |
+| Triples drawn together 2+ times | 0 | about 0.09 | fits chance |
+| Drawn most often right after the latest numbers appeared | 19 (2x), 33 (2x), 01 (1x), 05 (1x), 07 (1x) | about 0.4 each | fits chance |
+| Numbers unseen for 41+ draws (3x the usual gap) | 2 (63, 10) | about 3.1 | fits chance |
+| Typical gaps between sorted numbers | first 4, then 11 / 16 / 4 / 9 | about 12 each | shape only |
+| Most frequent bonus ball | 19 (2x), 02 (1x), 05 (1x) | about 0.4 each | fits chance |
+| Bonus ball repeated from the draw before | 0 of 10 | about 0.4 | fits chance |
+| Odd bonus balls | 6 of 10 | 50% | fits chance |
+
+Last 100 draws:
+
+| Pattern | Seen | Chance | |
+|---|---|---|---|
+| Numbers repeated from the draw before | 0.36 per draw (31% of draws had one) | 0.36 per draw (32%) | fits chance |
+| Draws with two consecutive numbers | 21 of 100 (21%) | 27% | fits chance |
+| Most common odd/even split | 2 odd / 3 even in 31 of 100 draws | 32% of draws | fits chance |
+| Most common low/high split (low = 1-34) | 2 low / 3 high in 40 of 100 draws | 33% of draws | fits chance |
+| Sum of the five whites | average 177, middle half 150-208 | average 175 | fits chance |
+| Most common number of decades in a line | 4 decades in 54 of 100 draws | 52% of draws | fits chance |
+| Draws where two numbers share a last digit | 65 of 100 (65%) | 65% | fits chance |
+| Last digit seen most often | ending in 4: 63 times | about 50.7 | fits chance |
+| Draws with three evenly spaced numbers in a row | 13 of 100 (13%) | 11% | fits chance |
+| Most frequent numbers | 44 (14x), 03 (12x), 04 (12x), 57 (11x), 14 (10x) | about 7.2 each | fits chance |
+| Numbers not drawn at all | 0 | about 0.0 | fits chance |
+| Pairs drawn together 2+ times | 157: 01-44 (4x), 17-48 (4x), 44-50 (4x), 03-36 (3x), 05-29 (3x), 09-44 (3x) | about 160.4 | fits chance |
+| Triples drawn together 2+ times | 14: 01-04-51, 07-09-58, 10-14-59, 10-58-64 | about 9.33 | fits chance |
+| Drawn most often right after the latest numbers appeared | 16 (6x), 03 (5x), 14 (5x), 42 (5x), 49 (5x) | about 2.3 each | fits chance |
+| Numbers unseen for 41+ draws (3x the usual gap) | 2 (63, 10) | about 3.1 | fits chance |
+| Typical gaps between sorted numbers | first 8, then 12 / 11 / 7 / 8 | about 12 each | shape only |
+| Most frequent bonus ball | 03 (7x), 14 (7x), 02 (6x) | about 3.8 each | fits chance |
+| Bonus ball repeated from the draw before | 2 of 100 | about 3.8 | fits chance |
+| Odd bonus balls | 56 of 100 | 50% | fits chance |
 
 ### What we missed
 
-Winning numbers on 2026-12-09: 11 19 46 47 60 + Powerball 05.
-Closest logged line(s) at 0 white(s), special miss: Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity, Adaptive (self-tuning).
-Winning whites no strategy picked: **11 19 46 47 60**.
-No logged line had Powerball 05.
+Winning numbers on 2026-12-12: 19 33 51 54 55 + Powerball 25.
+Closest logged line(s) at 1 white(s), special miss: Formula (frequency + due + hot), Hot streak (fast decay).
+Winning whites no strategy picked: **33 54 55**.
+No logged line had Powerball 25.
 
-- **11** — mid-frequency, low half, 10s, formula rank #48, not picked.
-- **19** — mid-frequency, low half, 10s, formula rank #29, not picked.
-- **46** — overdue, high half, 40s, formula rank #63, not picked.
-- **47** — mid-frequency, high half, 40s, formula rank #43, not picked.
-- **60** — frequent, high half, 50s, formula rank #26, not picked.
+- **19** — hot, low half, 10s, formula rank #20, picked.
+- **33** — cold, low half, 30s, formula rank #61, not picked.
+- **51** — hot, high half, 50s, formula rank #12, picked.
+- **54** — mid-frequency, high half, 50s, formula rank #41, not picked.
+- **55** — overdue, high half, 50s, formula rank #22, not picked.
 
 ### What to try next time
 
-Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward replay beats the default by z >= 2.5. Logged hits are not an extra training set.
+Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward replay beats the default by z >= 3.01, a bar corrected for the number of settings it tries. Logged hits are not an extra training set.
 
-white balls: no setting beat the default by a reliable margin (best looked like z=2.2, needs 2.5); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.7, needs 2.5); winners ranked in top 53.2% on average; random = 50%
+white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.17, needs 3.01); winners ranked in top 51.1% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.44, needs 3.01); winners ranked in top 53.3% on average; random = 50%
 
-Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.
+Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).
 
 ## Mega Millions
 
@@ -213,6 +267,60 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 
 Red hot white balls: 30, 49.
 
+### Patterns in recent draws
+
+Patterns are counted over the last 10, 25, 50 and 100 draws and set beside what a fair draw gives over the same draws. Most land close to chance, because each draw is independent. Pattern match builds its line from them for fun; the odds stay the same.
+
+Pattern match aims for: 3 odd / 2 even; 3 low (1-35) / 2 high; sum 144-191; no consecutive numbers; nothing repeated from the last draw; 4 decades; two numbers sharing a last digit; strongest recent numbers 33, 10, 49, 48, 32, 57; bonus favourites 21, 16, 22.
+
+Last 10 draws:
+
+| Pattern | Seen | Chance | |
+|---|---|---|---|
+| Numbers repeated from the draw before | 0.20 per draw (10% of draws had one) | 0.36 per draw (32%) | fits chance |
+| Draws with two consecutive numbers | 2 of 10 (20%) | 26% | fits chance |
+| Most common odd/even split | 3 odd / 2 even in 5 of 10 draws | 32% of draws | fits chance |
+| Most common low/high split (low = 1-35) | 4 low / 1 high in 4 of 10 draws | 15% of draws | fits chance |
+| Sum of the five whites | average 162, middle half 132-205 | average 178 | fits chance |
+| Most common number of decades in a line | 4 decades in 7 of 10 draws | 52% of draws | fits chance |
+| Draws where two numbers share a last digit | 9 of 10 (90%) | 65% | fits chance |
+| Last digit seen most often | ending in 2: 8 times | about 5.0 | fits chance |
+| Draws with three evenly spaced numbers in a row | 2 of 10 (20%) | 10% | fits chance |
+| Most frequent numbers | 33 (5x), 10 (4x), 18 (2x), 19 (2x), 29 (2x) | about 0.7 each | fits chance |
+| Numbers not drawn at all | 36 (01, 04, 05, 06, 07, 09, 12, 13, ...) | about 33.4 | fits chance |
+| Pairs drawn together 2+ times | 6: 10-33 (4x), 10-19, 10-49, 19-33, 33-49, 42-45 | about 1.8 | a bit high |
+| Triples drawn together 2+ times | 2: 10-19-33, 10-33-49 | about 0.08 | a bit high |
+| Drawn most often right after the latest numbers appeared | 29 (2x), 32 (2x), 03 (1x), 10 (1x), 11 (1x) | about 0.3 each | fits chance |
+| Numbers unseen for 42+ draws (3x the usual gap) | 2 (69, 39) | about 3.1 | fits chance |
+| Typical gaps between sorted numbers | first 10, then 7 / 8 / 8 / 13 | about 12 each | shape only |
+| Most frequent bonus ball | 21 (2x), 01 (1x), 10 (1x) | about 0.4 each | fits chance |
+| Bonus ball repeated from the draw before | 1 of 10 | about 0.4 | fits chance |
+| Odd bonus balls | 6 of 10 | 50% | fits chance |
+
+Last 100 draws:
+
+| Pattern | Seen | Chance | |
+|---|---|---|---|
+| Numbers repeated from the draw before | 0.38 per draw (35% of draws had one) | 0.36 per draw (32%) | fits chance |
+| Draws with two consecutive numbers | 16 of 100 (16%) | 26% | a bit low |
+| Most common odd/even split | 2 odd / 3 even in 33 of 100 draws | 32% of draws | fits chance |
+| Most common low/high split (low = 1-35) | 3 low / 2 high in 35 of 100 draws | 32% of draws | fits chance |
+| Sum of the five whites | average 182, middle half 153-206 | average 178 | fits chance |
+| Most common number of decades in a line | 4 decades in 51 of 100 draws | 52% of draws | fits chance |
+| Draws where two numbers share a last digit | 74 of 100 (74%) | 65% | fits chance |
+| Last digit seen most often | ending in 3: 57 times | about 50.0 | fits chance |
+| Draws with three evenly spaced numbers in a row | 13 of 100 (13%) | 10% | fits chance |
+| Most frequent numbers | 49 (13x), 30 (12x), 43 (11x), 48 (11x), 51 (11x) | about 7.1 each | fits chance |
+| Numbers not drawn at all | 0 | about 0.0 | fits chance |
+| Pairs drawn together 2+ times | 157: 13-52 (5x), 10-33 (4x), 04-56 (3x), 05-30 (3x), 10-49 (3x), 16-21 (3x) | about 157.1 | fits chance |
+| Triples drawn together 2+ times | 8: 06-40-55, 10-19-33, 10-33-49, 13-30-52 | about 8.94 | fits chance |
+| Drawn most often right after the latest numbers appeared | 03 (5x), 41 (5x), 42 (5x), 48 (5x), 49 (5x) | about 2.4 each | fits chance |
+| Numbers unseen for 42+ draws (3x the usual gap) | 2 (69, 39) | about 3.1 | fits chance |
+| Typical gaps between sorted numbers | first 10, then 11 / 9 / 9 / 10 | about 12 each | shape only |
+| Most frequent bonus ball | 12 (10x), 16 (8x), 01 (6x) | about 4.2 each | fits chance |
+| Bonus ball repeated from the draw before | 5 of 100 | about 4.2 | fits chance |
+| Odd bonus balls | 43 of 100 | 50% | fits chance |
+
 ### What we missed
 
 Winning numbers on 2026-12-11: 10 19 33 40 41 + Mega Ball 01.
@@ -228,8 +336,8 @@ No logged line had Mega Ball 01.
 
 ### What to try next time
 
-Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward replay beats the default by z >= 2.5. Logged hits are not an extra training set.
+Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward replay beats the default by z >= 3.01, a bar corrected for the number of settings it tries. Logged hits are not an extra training set.
 
-white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.0% vs 51.4% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.0, needs 2.5); winners ranked in top 48.0% on average; random = 50%
+white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.66, needs 3.01); winners ranked in top 51.4% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.01, needs 3.01); winners ranked in top 48.0% on average; random = 50%
 
-Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.
+Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).
