@@ -15,7 +15,10 @@
   "use strict";
 
   const PICKS_URL = "https://mmukidi.github.io/goldie-lottery/picks.json";
-  const GAME = location.pathname.startsWith("/mega-millions") ? "megamillions" : "powerball";
+  // Runs on every nclottery.com page but only acts on the two game pages (any letter case).
+  const PATH = location.pathname.toLowerCase();
+  if (!/^\/(powerball|mega-?millions)\/?$/.test(PATH)) return;
+  const GAME = PATH.startsWith("/mega") ? "megamillions" : "powerball";
   const LABEL = GAME === "megamillions" ? "Mega Millions" : "Powerball";
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -34,5 +34,6 @@ A small Chrome extension that adds the day's picks to your NC Lottery cart. It n
 
 - Picks come from `https://mmukidi.github.io/goldie-lottery/picks.json`, which the hourly workflow rewrites.
 - Add-ons such as Power Play or Double Play are left at whatever NC Lottery's picker defaults to. Change them in the cart if you want them.
+- Runs on every nclottery.com page but only acts on the Powerball and Mega Millions pages, whatever the letter case of the address.
 - Built against NC Lottery's picker as it was on 2026-12-13. If NC Lottery redesigns the page, the panel will say which step failed.
 - Check NC Lottery's online-play terms. Some lotteries restrict automated tools.
