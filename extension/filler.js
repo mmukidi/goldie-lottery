@@ -362,7 +362,7 @@
   #goldie-panel .gp-entry{display:flex;gap:6px}
   #goldie-panel .gp-entry textarea{flex:1;resize:vertical;min-height:34px;max-height:90px;border:1.5px solid #d6d3d1;border-radius:10px;
     padding:7px 9px;font:13px/1.3 ui-monospace,Menlo,monospace}
-  #goldie-panel .gp-entry textarea:focus{outline:none;border-color:${ACCENT}}
+  #goldie-panel .gp-entry textarea:focus{outline:none;border-color:#1c1917}
   #goldie-panel .gp-entry textarea.gp-bad{border-color:#dc2626}
   #goldie-panel .gp-help{font-size:11px;color:#78716c;margin-top:3px}
   #goldie-panel .gp-feedback{font-size:12px;margin-top:4px;min-height:16px}
@@ -378,6 +378,7 @@
   #goldie-panel .gp-total{font-size:12px;margin-bottom:8px}
   #goldie-panel .gp-log{max-height:110px;overflow:auto;font-size:12px;color:#44403c;margin-top:8px}
   #goldie-panel .gp-log:empty{display:none}
+  #goldie-panel .gp-more{border:0;background:none;color:#57534e;font-size:12px;cursor:pointer;padding:4px 6px;text-decoration:underline}
   #goldie-panel.gp-min .gp-body,#goldie-panel.gp-min .gp-foot{display:none}
   `;
 
@@ -428,7 +429,20 @@
     const pickList = el("div");
     if (picks.length) {
       body.appendChild(el("h4", "", `Goldie picks for ${draw.date}`));
-      for (const line of picks) pickList.appendChild(makeRow(line, !!line.played, "pick"));
+      // Planned lines first; the other logged lines sit behind a toggle to keep the panel short.
+      for (const line of planned) pickList.appendChild(makeRow(line, true, "pick"));
+      const others = picks.filter((l) => !l.played);
+      if (others.length) {
+        const more = el("div"); more.style.display = "none";
+        for (const line of others) more.appendChild(makeRow(line, false, "pick"));
+        const toggle = el("button", "gp-more", `Show ${others.length} other pick${others.length === 1 ? "" : "s"}`);
+        toggle.onclick = () => {
+          const open = more.style.display === "none";
+          more.style.display = open ? "" : "none";
+          toggle.textContent = open ? "Hide other picks" : `Show ${others.length} other pick${others.length === 1 ? "" : "s"}`;
+        };
+        pickList.appendChild(toggle); pickList.appendChild(more);
+      }
       body.appendChild(pickList);
     }
 
