@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Saturday, December 12, 2026, 3:16 AM ET
+Last updated: Saturday, December 12, 2026, 10:00 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -12,13 +12,13 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 ### Next draw
 
-Saturday, December 12, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
+Monday, December 14, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$20 million**. Cash value about $8.6 million.
 
 **Play 1 line on the next drawing.** Tonight is $2. The full cap, if you follow every date below, is $2.
 
-Dates in this cap: Saturday, December 12, 2026.
+Dates in this cap: Monday, December 14, 2026.
 
 The ladder uses the advertised annuity jackpot, which is the number in the headlines. The cash value is what a lump-sum prize is closer to, and it is lower. Under $100 million: 1 line on the next drawing. $100 million up to $200 million: 2 lines on that drawing. $200 million up to $500 million: 2 lines on each of the next 2 drawings. $500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots.
 
@@ -26,16 +26,16 @@ Lines saved for the same draw do not share a white ball, and each line uses a di
 
 Lines inside the cap:
 
-**Adaptive (self-tuning)** — 03 18 44 57 58 + 23
+**Adaptive (self-tuning)** — 03 21 42 44 58 + 23
 
 Every saved line for this draw:
 
-- Formula (frequency + due + hot): 04 21 42 51 56 + 14
+- Formula (frequency + due + hot): 04 18 51 56 57 + 14
 - Balanced profile: 05 11 36 59 64 + 12
 - Overdue gaps: 10 20 30 63 65 + 26
 - Hot streak (fast decay): 01 19 38 60 68 + 19
 - Pair affinity: 06 17 27 48 50 + 05
-- Adaptive (self-tuning): 03 18 44 57 58 + 23
+- Adaptive (self-tuning): 03 21 42 44 58 + 23
 
 ### Latest winning draw
 
@@ -153,15 +153,15 @@ Every saved line for this draw:
 
 ### Latest winning draw
 
-Tuesday, December 8, 2026: **29 32 42 45 57** + Mega Ball **15**
+Friday, December 11, 2026: **10 19 33 40 41** + Mega Ball **01**
 
 ### How our picks did
 
-Winning Tuesday, December 8, 2026: 29 32 42 45 57 + Mega Ball 15
+Winning Friday, December 11, 2026: 10 19 33 40 41 + Mega Ball 01
 
-**Formula (frequency + due + hot)** — 0 white(s), special miss, $0 (none)
+**Formula (frequency + due + hot)** — 1 white(s), special miss, $0 (none)
 
-10 30 33 48 49 + 12
+**10** 30 48 49 51 + 12
 
 **Balanced profile** — 0 white(s), special miss, $0 (none)
 
@@ -171,22 +171,23 @@ Winning Tuesday, December 8, 2026: 29 32 42 45 57 + Mega Ball 15
 
 01 20 39 60 69 + 09
 
-**Hot streak (fast decay)** — 0 white(s), special miss, $0 (none)
+**Hot streak (fast decay)** — 2 white(s), special miss, $0 (none)
 
-10 31 33 48 49 + 21
+**10** **33** 42 45 49 + 21
 
-**Pair affinity** — 0 white(s), special miss, $0 (none)
+**Pair affinity** — 1 white(s), special miss, $0 (none)
 
-10 34 48 49 59 + 12
+**10** 34 48 49 59 + 12
 
-**Adaptive (self-tuning)** — 0 white(s), special miss, $0 (none)
+**Adaptive (self-tuning)** — 1 white(s), special miss, $0 (none)
 
-10 20 39 49 69 + 12
+20 **33** 36 39 69 + 12
 
 ### Recent history
 
 Last 10 draws. Best line is the logged strategy with the most white matches; a special-ball hit breaks a tie.
 
+- **Dec 11, 2026** — 10 19 33 40 41 + 01. Best: Hot streak (fast decay), 2 white(s), special miss, $0 (none).
 - **Dec 8, 2026** — 29 32 42 45 57 + 15. Best: Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity, Adaptive (self-tuning), 0 white(s), special miss, $0 (none).
 - **Dec 4, 2026** — 10 17 23 33 49 + 13. No logged lines.
 - **Dec 1, 2026** — 11 26 29 31 52 + 10. No logged lines.
@@ -196,40 +197,39 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 - **Nov 17, 2026** — 03 10 19 28 33 + 21. No logged lines.
 - **Nov 13, 2026** — 10 22 33 49 57 + 18. No logged lines.
 - **Nov 10, 2026** — 02 18 25 30 65 + 22. No logged lines.
-- **Nov 6, 2026** — 27 34 44 53 64 + 01. No logged lines.
 
 ### Scorecard vs random
 
-- **Formula (frequency + due + hot)** — whites 0.00 vs 0.36 random (z -0.90); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
-- **Balanced profile** — whites 0.00 vs 0.36 random (z -0.90); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
-- **Overdue gaps** — whites 0.50 vs 0.36 random (z +0.36); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
-- **Hot streak (fast decay)** — whites 0.00 vs 0.36 random (z -0.90); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
-- **Pair affinity** — whites 0.00 vs 0.36 random (z -0.90); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
-- **Adaptive (self-tuning)** — whites 0.00 vs 0.36 random (z -0.64); special 0.0% vs 4.2% (z -0.21); $0 vs $5 cost over 1 draw(s).
+- **Formula (frequency + due + hot)** — whites 0.33 vs 0.36 random (z -0.07); special 0.0% vs 4.2% (z -0.36); $0 vs $15 cost over 3 draw(s).
+- **Balanced profile** — whites 0.00 vs 0.36 random (z -1.11); special 0.0% vs 4.2% (z -0.36); $0 vs $15 cost over 3 draw(s).
+- **Overdue gaps** — whites 0.33 vs 0.36 random (z -0.07); special 0.0% vs 4.2% (z -0.36); $0 vs $15 cost over 3 draw(s).
+- **Hot streak (fast decay)** — whites 0.67 vs 0.36 random (z +0.96); special 0.0% vs 4.2% (z -0.36); $0 vs $15 cost over 3 draw(s).
+- **Pair affinity** — whites 0.33 vs 0.36 random (z -0.07); special 0.0% vs 4.2% (z -0.36); $0 vs $15 cost over 3 draw(s).
+- **Adaptive (self-tuning)** — whites 0.50 vs 0.36 random (z +0.36); special 0.0% vs 4.2% (z -0.29); $0 vs $10 cost over 2 draw(s).
 
 ### 1-year number notes
 
-104 winning draw(s) from 2025-12-12 through 2026-12-12. A typical white ball shows up about 7.4 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
+105 winning draw(s) from 2025-12-12 through 2026-12-12. A typical white ball shows up about 7.5 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
 
 Red hot white balls: 30, 49.
 
 ### What we missed
 
-Winning numbers on 2026-12-08: 29 32 42 45 57 + Mega Ball 15.
-Closest logged line(s) at 0 white(s), special miss: Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity, Adaptive (self-tuning).
-Winning whites no strategy picked: **29 32 42 45 57**.
-No logged line had Mega Ball 15.
+Winning numbers on 2026-12-11: 10 19 33 40 41 + Mega Ball 01.
+Closest logged line(s) at 2 white(s), special miss: Hot streak (fast decay).
+Winning whites no strategy picked: **19 40 41**.
+No logged line had Mega Ball 01.
 
-- **29** — cold, low half, 20s, formula rank #69, not picked.
-- **32** — cold, low half, 30s, formula rank #56, not picked.
-- **42** — frequent, high half, 40s, formula rank #24, not picked.
-- **45** — cold, high half, 40s, formula rank #61, not picked.
-- **57** — hot, high half, 50s, formula rank #31, not picked.
+- **10** — hot, low half, 0s, formula rank #7, picked.
+- **19** — mid-frequency, low half, 10s, formula rank #43, not picked.
+- **33** — hot, low half, 30s, formula rank #6, picked.
+- **40** — frequent, high half, 30s, formula rank #22, not picked.
+- **41** — mid-frequency, high half, 40s, formula rank #40, not picked.
 
 ### What to try next time
 
 Do not retune off the last draw. The adaptive strategy changes a weight only when a walk-forward replay beats the default by z >= 2.5. Logged hits are not an extra training set.
 
-white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.3% vs 51.8% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=0.8, needs 2.5); winners ranked in top 48.6% on average; random = 50%
+white balls: adopted weights freq 0.25/due 0.50/hot 0.25, half-life 8 (winners ranked in top 48.0% vs 51.4% default) | bonus ball: no setting beat the default by a reliable margin (best looked like z=1.0, needs 2.5); winners ranked in top 48.0% on average; random = 50%
 
 Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears z >= 2.5.
