@@ -46,5 +46,17 @@ class CardStateTests(unittest.TestCase):
         self.assertIn("3 scored lines", banner)
 
 
+
+class PicksFeedTests(unittest.TestCase):
+    def test_feed_marks_played_lines(self):
+        feed = lotto_site.picks_feed({"updated": "now", **PAYLOAD})
+        draw = feed["draws"][0]
+        self.assertEqual(draw["game"], "powerball")
+        self.assertEqual(draw["draw_at"], "2026-12-12T22:59:00-05:00")
+        played = [line["strategy"] for line in draw["lines"] if line["played"]]
+        self.assertEqual(played, ["Adaptive (self-tuning)"])
+        self.assertEqual(draw["lines"][1]["whites"], [7, 8, 9, 10, 11])
+
+
 if __name__ == "__main__":
     unittest.main()

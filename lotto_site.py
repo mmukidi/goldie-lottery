@@ -914,6 +914,27 @@ def load_archive(report_dir):
     return payloads
 
 
+def picks_feed(payload):
+    """The upcoming draws as plain data, for the NC Lottery cart extension (extension/)."""
+    draws = []
+    for block in payload.get("upcoming") or []:
+        plan = block.get("plan") or {}
+        played = {line["strategy"] for line in plan.get("play") or []}
+        draws.append({
+            "game": block["game"],
+            "label": block.get("label"),
+            "date": block.get("date"),
+            "draw_at": block.get("draw_at"),
+            "cutoff": block.get("cutoff"),
+            "lines": [
+                {"strategy": line["strategy"], "whites": list(line["whites"]), "bonus": line["bonus"],
+                 "played": line["strategy"] in played}
+                for line in block.get("lines") or []
+            ],
+        })
+    return {"updated": payload.get("updated"), "version": 1, "draws": draws}
+
+
 def build_site(report_dir, out_dir):
     payloads = load_archive(report_dir)
     daily_path = os.path.join(report_dir, "daily.json")
@@ -927,6 +948,8 @@ def build_site(report_dir, out_dir):
     os.makedirs(os.path.join(out_dir, "archive"), exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(render_report(current, root=""))
+    with open(os.path.join(out_dir, "picks.json"), "w", encoding="utf-8") as fh:
+        json.dump(picks_feed(current), fh, indent=1)
     with open(os.path.join(out_dir, "archive", "index.html"), "w", encoding="utf-8") as fh:
         fh.write(_archive_index(payloads, root="../"))
     for payload in payloads:
