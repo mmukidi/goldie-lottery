@@ -119,13 +119,19 @@
 
   async function setAddon(cls, wanted) {
     // Add-on toggles read "Yes / No"; aria-checked says which is on.
-    const box = container() && container().querySelector(`.mwc-dbg-game-upsell-addon.${cls}`);
+    const box = document.querySelector(`.mwc-dbg-game-upsell-addon.${cls}`);
     if (!box) return false;
     const toggle = box.querySelector("[aria-checked]");
     if (!toggle) return false;
     if ((toggle.getAttribute("aria-checked") === "true") !== wanted) { toggle.click(); await sleep(300); }
     return (toggle.getAttribute("aria-checked") === "true") === wanted;
   }
+
+  // The add-ons step's Continue button lives in the widget footer on wide screens and inside
+  // the game panel on narrow ones; use whichever is visible.
+  const upsellContinue = () => [...document.querySelectorAll(
+    ".mwc-dbg-game-upsell-widget button, .mwc-dbg-game-upsell-container button")]
+    .find((b) => visible(b) && /^\s*continue\s*$/i.test(b.textContent));
 
   async function addToCart({ powerPlay = false } = {}) {
     const before = cartCount();
@@ -137,13 +143,12 @@
     const step = await waitFor(() => {
       const now = cartCount();
       if (now !== null && before !== null && now > before) return "added";
-      const upsell = container() && container().querySelector(".mwc-dbg-game-upsell-container");
-      return upsell && visible(upsell.querySelector("button.mwc-btn-add")) ? "upsell" : null;
+      return upsellContinue() ? "upsell" : null;
     }, "NC Lottery's add-ons step or the cart (if it asked you to sign in, sign in and run again)", 15000);
     if (step === "upsell") {
       if (!(await setAddon("mwc-addon-powerplay", powerPlay)) && powerPlay) log("Power Play option not found; left as is.");
       await setAddon("mwc-addon-doubleplay", false);
-      const cont = [...container().querySelectorAll(".mwc-dbg-game-upsell-container button.mwc-btn-add")].find(visible);
+      const cont = upsellContinue();
       if (!cont) throw new Error("Could not find Continue on the add-ons step.");
       cont.click();
       await waitFor(() => {
