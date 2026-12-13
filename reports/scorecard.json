@@ -4,8 +4,8 @@
       "game": "powerball",
       "label": "Powerball",
       "latest": "2026-12-09",
-      "expected": "2026-12-09",
-      "behind_days": 0
+      "expected": "2026-12-12",
+      "behind_days": 3
     },
     {
       "game": "megamillions",

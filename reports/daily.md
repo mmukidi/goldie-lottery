@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Saturday, December 12, 2026, 10:00 PM ET
+Last updated: Sunday, December 13, 2026, 1:29 AM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -14,7 +14,7 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 Monday, December 14, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$20 million**. Cash value about $8.6 million.
+Advertised jackpot **$29 million**. Cash value about $12.4 million.
 
 **Play 1 line on the next drawing.** Tonight is $2. The full cap, if you follow every date below, is $2.
 
@@ -97,7 +97,7 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 
 ### 1-year number notes
 
-156 winning draw(s) from 2025-12-12 through 2026-12-12. A typical white ball shows up about 11.3 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
+156 winning draw(s) from 2025-12-13 through 2026-12-13. A typical white ball shows up about 11.3 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
 
 Red hot white balls: 03, 18, 58, 64.
 
@@ -209,7 +209,7 @@ Last 10 draws. Best line is the logged strategy with the most white matches; a s
 
 ### 1-year number notes
 
-105 winning draw(s) from 2025-12-12 through 2026-12-12. A typical white ball shows up about 7.5 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
+104 winning draw(s) from 2025-12-13 through 2026-12-13. A typical white ball shows up about 7.4 time(s). Red Hot means at least 1.5× the typical count, Hot at least 1.15×, Warm at least 0.85×, and Cold is below that. Every combination has the same odds. Red Hot, Hot, Warm, and Cold describe how often each number appeared in the last year of winning draws. A streak is history, not a forecast.
 
 Red hot white balls: 30, 49.
 

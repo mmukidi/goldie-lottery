@@ -8,7 +8,7 @@ Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Mill
 
 ## Data
 
-- **Powerball:** latest draw 2026-12-09, current through the last expected draw 2026-12-09.
+- **Powerball:** latest draw 2026-12-09, 3 day(s) behind the last expected draw 2026-12-12.
 - **Mega Millions:** latest draw 2026-12-11, current through the last expected draw 2026-12-11.
 
 ## By strategy
