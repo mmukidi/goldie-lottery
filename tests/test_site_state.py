@@ -48,6 +48,23 @@ class CardStateTests(unittest.TestCase):
 
 
 class PicksFeedTests(unittest.TestCase):
+    def test_plan_rule_follows_the_ladder(self):
+        self.assertIn("under $100 million", lotto_site._plan_rule(29e6))
+        self.assertIn("2 lines on the next drawing", lotto_site._plan_rule(150e6))
+        self.assertIn("2 lines on each of the next 2", lotto_site._plan_rule(300e6))
+        self.assertIn("3 lines on each of the next 3", lotto_site._plan_rule(900e6))
+        self.assertIn("not known", lotto_site._plan_rule(None))
+
+    def test_site_publishes_the_extension_logic(self):
+        import os, tempfile, json as _json
+        with tempfile.TemporaryDirectory() as reports, tempfile.TemporaryDirectory() as out:
+            with open(os.path.join(reports, "daily.json"), "w") as fh:
+                _json.dump({"date": "2026-12-13", "updated": "now", **PAYLOAD}, fh)
+            lotto_site.build_site(reports, out)
+            self.assertTrue(os.path.exists(os.path.join(out, "goldie-cart.js")))
+            with open(os.path.join(out, "picks.json")) as fh:
+                self.assertEqual(_json.load(fh)["version"], 2)
+
     def test_feed_marks_played_lines(self):
         feed = lotto_site.picks_feed({"updated": "now", **PAYLOAD})
         draw = feed["draws"][0]
@@ -55,6 +72,9 @@ class PicksFeedTests(unittest.TestCase):
         self.assertEqual(draw["draw_at"], "2026-12-12T22:59:00-05:00")
         played = [line["strategy"] for line in draw["lines"] if line["played"]]
         self.assertEqual(played, ["Adaptive (self-tuning)"])
+        self.assertEqual(draw["lines"][0]["rank"], 1)
+        self.assertEqual(draw["plan"]["order"], ["Adaptive (self-tuning)"])
+        self.assertIn("1 line on the next drawing", draw["plan"]["rule"])
         self.assertEqual(draw["lines"][1]["whites"], [7, 8, 9, 10, 11])
 
 

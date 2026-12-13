@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Goldie picks \u2192 NC Lottery cart",
-  "version": "1.1.0",
-  "description": "Adds the day's Goldie lottery picks to your NC Lottery cart. It never checks out: you review the cart and buy.",
+  "version": "2.0.0",
+  "description": "Adds the Goldie lottery plan's lines to your NC Lottery cart. It never checks out: you review the cart and buy.",
   "content_scripts": [
     {
       "matches": [

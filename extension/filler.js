@@ -233,6 +233,7 @@
     const shown = pickerDrawDate();
     if (shown && shown !== draw.date) {
       closeEverything();
+      await sleep(800);
       throw new Error(`NC Lottery's next draw is ${shown}, but these picks are for ${draw.date}. Nothing added.`);
     }
     const sizes = batches(todo.length, ticketOptions().map((x) => x.n));
@@ -324,10 +325,13 @@
 
     const boxes = [];
     const status = el("div", "font-size:12px;margin-top:4px");
+    let pp = null;
     const refresh = () => {
       const n = boxes.filter(([cb]) => cb.checked).length;
       const off = n !== planned.length;
-      status.textContent = `${n} ticked · $${n * price}${off ? ` · plan says ${planned.length}` : " · matches the plan"}`;
+      const each = price + (pp && pp.checked ? 1 : 0);
+      status.textContent = `${n} ticked · $${n * each}${pp && pp.checked ? " with Power Play" : ""}` +
+        `${off ? ` · plan says ${planned.length}` : " · matches the plan"}`;
       status.style.color = off ? "#b45309" : "#15803d";
     };
     for (const line of draw.lines) {
@@ -344,10 +348,9 @@
     body.appendChild(status);
     refresh();
 
-    let pp = null;
     if (GAME === "powerball") {
       const ppRow = el("label", "display:flex;gap:6px;align-items:center;font-size:12px;color:#57534e;margin-top:4px");
-      pp = el("input"); pp.type = "checkbox";
+      pp = el("input"); pp.type = "checkbox"; pp.onchange = refresh;
       ppRow.appendChild(pp);
       ppRow.appendChild(el("span", "", "Add Power Play (+$1 per line)"));
       body.appendChild(ppRow);
@@ -361,12 +364,13 @@
       "Adds to the cart only. It never checks out; review the cart and buy yourself."));
 
     async function startRun(dryRun) {
-      const chosen = boxes.filter(([cb]) => cb.checked).map(([, line]) => line);
+      const chosen = boxes.filter(([cb]) => cb.checked).map(([, line]) => line)
+        .sort((a, b) => (a.rank || 99) - (b.rank || 99));      // plan order first
       if (!chosen.length) { log("Tick at least one line."); return; }
       go.disabled = dry.disabled = true;
       body.style.display = "none";                  // keep NC Lottery's buttons clear
       try { await run(draw, chosen, { dryRun, powerPlay: !!(pp && pp.checked) }); }
-      catch (e) { log(`Stopped: ${e.message}`); closeEverything(); }
+      catch (e) { log(`Stopped: ${e.message}`); closeEverything(); await sleep(800); }
       finally { go.disabled = dry.disabled = false; body.style.display = ""; }
     }
     go.onclick = () => startRun(false);
