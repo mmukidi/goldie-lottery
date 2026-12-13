@@ -25,7 +25,7 @@ def build(data_dir, fusion=True, days=365, last=50):
                 print(f"[{cfg['label']}] {name} produced no combo")
                 continue
             picks[name] = (sorted(c), b)
-        main_name = L.STRATEGIES[0][0]
+        main_name = "Formula (frequency + due + hot)"
         if main_name not in picks:
             print(f"[{cfg['label']}] no formula combo; skipping game")
             continue
@@ -44,7 +44,7 @@ def build(data_dir, fusion=True, days=365, last=50):
                    odds=292201338 if g == "powerball" else 290472336, window_draws=len(H), window_start=wstart.isoformat(), pool=N, bonus_pool=NB,
                    p1=main[0], p2=main[1], p3=main[2], p4=main[3], p5=main[4], bonus=mb, total=sum(main), odd=sum(x % 2 for x in main), low=sum(x <= N // 2 for x in main),
                    consec=sum(1 for i in range(4) if main[i + 1] - main[i] == 1), band_lo=lo, band_hi=hi, median_sum=statistics.median(sums))
-        for key, name in zip(["balanced", "overdue", "hot", "pairs"], [n for n, _ in L.STRATEGIES[1:]]):
+        for key, name in zip(["balanced", "overdue", "hot", "pairs"], [n for n, _ in L.STRATEGIES if n not in (main_name, L.PATTERN_NAME)]):
             if name not in picks:
                 continue
             c, b = picks[name]
