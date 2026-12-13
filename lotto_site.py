@@ -11,6 +11,7 @@ import argparse
 import html
 import json
 import os
+import shutil
 import sys
 
 import lotto_heat
@@ -914,25 +915,56 @@ def load_archive(report_dir):
     return payloads
 
 
+def _plan_rule(annuity):
+    if annuity is None:
+        return "Jackpot not known yet, so the plan stays at the minimum: 1 line on the next drawing."
+    amount = float(annuity)
+    if amount >= 500_000_000:
+        return "Jackpot $500 million or more: 3 lines on each of the next 3 drawings."
+    if amount >= 200_000_000:
+        return "Jackpot $200 million up to $500 million: 2 lines on each of the next 2 drawings."
+    if amount >= 100_000_000:
+        return "Jackpot $100 million up to $200 million: 2 lines on the next drawing."
+    return "Jackpot under $100 million: 1 line on the next drawing."
+
+
 def picks_feed(payload):
-    """The upcoming draws as plain data, for the NC Lottery cart extension (extension/)."""
+    """The upcoming draws as plain data, for the NC Lottery cart extension (extension/).
+
+    `plan` is the same spending plan the site shows (lotto_report.spend_plan): how many
+    lines to play on the next drawing, which lines (in LINE_PRIORITY order), and why.
+    """
     draws = []
     for block in payload.get("upcoming") or []:
         plan = block.get("plan") or {}
-        played = {line["strategy"] for line in plan.get("play") or []}
+        play = plan.get("play") or []
+        played = [line["strategy"] for line in play]
         draws.append({
             "game": block["game"],
             "label": block.get("label"),
             "date": block.get("date"),
             "draw_at": block.get("draw_at"),
             "cutoff": block.get("cutoff"),
+            "plan": {
+                "lines": plan.get("lines_per_drawing", len(play)),
+                "drawings": plan.get("drawings", 1),
+                "dates": plan.get("dates") or [block.get("date")],
+                "price": plan.get("price"),
+                "cost_next_draw": plan.get("tonight"),
+                "jackpot": plan.get("annuity_label"),
+                "cash": plan.get("cash_label"),
+                "jackpot_known": bool(plan.get("known")),
+                "rule": _plan_rule(plan.get("annuity")),
+                "order": played,
+            },
             "lines": [
                 {"strategy": line["strategy"], "whites": list(line["whites"]), "bonus": line["bonus"],
-                 "played": line["strategy"] in played}
+                 "played": line["strategy"] in played,
+                 "rank": played.index(line["strategy"]) + 1 if line["strategy"] in played else None}
                 for line in block.get("lines") or []
             ],
         })
-    return {"updated": payload.get("updated"), "version": 1, "draws": draws}
+    return {"updated": payload.get("updated"), "version": 2, "draws": draws}
 
 
 def build_site(report_dir, out_dir):
@@ -950,6 +982,10 @@ def build_site(report_dir, out_dir):
         fh.write(render_report(current, root=""))
     with open(os.path.join(out_dir, "picks.json"), "w", encoding="utf-8") as fh:
         json.dump(picks_feed(current), fh, indent=1)
+    # The extension loads its logic from here, so a fix ships with the site (extension/README.md).
+    script = os.path.join(HERE, "extension", "filler.js")
+    if os.path.exists(script):
+        shutil.copyfile(script, os.path.join(out_dir, "goldie-cart.js"))
     with open(os.path.join(out_dir, "archive", "index.html"), "w", encoding="utf-8") as fh:
         fh.write(_archive_index(payloads, root="../"))
     for payload in payloads:
