@@ -37,6 +37,14 @@ try:
     ctx.route('**/picks.json*', lambda r: r.fulfill(status=200, content_type='application/json', body=json.dumps(FEED)))
     ctx.route('**/goldie-cart.js*', lambda r: r.fulfill(status=404, body='nope'))
     ctx.route('http://stub.test/**', lambda r: r.fulfill(status=200, content_type='text/html', body=STUB))
+    # Stand-in for the extension's bridge: answers the page script's data requests.
+    ctx.add_init_script("""
+      window.__FEED = %s;
+      window.addEventListener('message', (e) => {
+        const m = e.data; if (!m || !m.goldieRequest) return;
+        const result = m.what === 'picks' ? {ok: true, data: window.__FEED} : {ok: false, errors: ['none']};
+        window.postMessage({goldieReply: true, id: m.id, result}, '*');
+      });""" % json.dumps(FEED))
     ctx.add_init_script("window.ng_fw={getShoppingCart:()=>({items:[]}),loadGame(){},closeAllWidgets(){},closeAllGames(){},closeAllPopups(){}};")
     for game, path in (('powerball', 'powerball'), ('megamillions', 'mega-millions')):
         pg = ctx.new_page()

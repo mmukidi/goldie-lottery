@@ -1,18 +1,14 @@
 /*
- * Goldie picks → NC Lottery cart  (logic version 2)
+ * Goldie picks → NC Lottery cart: the page script.
  *
  * Runs on nclottery.com's Powerball and Mega Millions pages. A panel shows the next
- * draw's lines from the Goldie site (picks.json) and the spending plan the site's code
- * chose (how many lines to play, which ones, and why). The planned lines start ticked.
+ * draw's Goldie lines and the spending plan from the site's code (how many lines,
+ * which ones, why), plus a "My numbers" box for your own lines. "Add ticked lines to
+ * cart" puts every ticked line on one NC Lottery ticket set, answers the Power Play /
+ * Double Play step, and checks the cart. It never checks out.
  *
- * "Add to cart" puts all ticked lines on ONE NC Lottery ticket set: it opens NC
- * Lottery's picker, checks the draw date, sets the number of tickets, fills each ticket
- * row, checks every row, presses Add To Cart, answers the Power Play / Double Play step,
- * presses Continue, and waits until the cart shows the new item. It never checks out.
- *
- * Loading: the installed extension first tries the latest copy of this file from the
- * Goldie site (goldie-cart.js), so fixes arrive without reinstalling. If that fails it
- * runs its own built-in copy.
+ * Data comes through the extension (bridge.js → background.js), never by fetching from
+ * the page. If the site's logic (goldie-cart.js) is newer than this copy, it is used.
  *
  * Built against NC Lottery's picker as it was on 2026-12-13 (AngularJS, classes "mwc-").
  */
@@ -20,25 +16,52 @@
   "use strict";
 
   const SITE = "https://mmukidi.github.io/goldie-lottery";
-  const LOGIC_VERSION = 3;
+  const LOGIC_VERSION = 4;
 
   // ---------------------------------------------------------------- page check + loader
   const PATH = location.pathname.toLowerCase();
   if (!/^\/(powerball|mega-?millions)\/?$/.test(PATH)) return;
   if (window.__goldieStarted) return;               // only one copy runs per page
 
+  // Ask the extension (bridge.js → background.js) to load "picks" or "logic".
+  // The bridge may start a moment after this script, so the request is repeated.
+  function request(what, timeout = 12000) {
+    return new Promise((resolve) => {
+      const id = `${what}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      let done = false;
+      const finish = (result) => {
+        if (done) return;
+        done = true;
+        window.removeEventListener("message", onReply);
+        clearInterval(again); clearTimeout(giveUp);
+        resolve(result);
+      };
+      const onReply = (ev) => {
+        if (ev.source === window && ev.data && ev.data.goldieReply && ev.data.id === id) finish(ev.data.result);
+      };
+      window.addEventListener("message", onReply);
+      const send = () => window.postMessage({ goldieRequest: true, id, what }, "*");
+      send();
+      const again = setInterval(send, 1500);
+      const giveUp = setTimeout(() => finish({ ok: false, errors: [
+        "the extension did not answer (open chrome://extensions, reload Goldie, then reload this page)"] }), timeout);
+    });
+  }
+
   if (!window.__goldieRemote) {
-    // Built-in copy: try the site's latest logic first.
-    window.__goldieRemote = "trying";
-    fetch(`${SITE}/goldie-cart.js?t=${Date.now()}`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((code) => {
-        if (!/LOGIC_VERSION/.test(code)) throw new Error("not the Goldie script");
-        window.__goldieRemote = "site";
-        (0, eval)(code);                            // runs the site copy (it skips this block)
-        if (!window.__goldieStarted) throw new Error("site copy did not start");
-      })
-      .catch(() => { window.__goldieRemote = "built-in"; start(); });
+    // Built-in copy: use the site's logic only when it is newer than this one.
+    window.__goldieRemote = "checking";
+    request("logic", 8000).then((res) => {
+      if (res && res.ok && res.data && res.data.version > LOGIC_VERSION) {
+        try {
+          window.__goldieRemote = "site";
+          (0, eval)(res.data.code);                 // the site copy skips this block
+          if (window.__goldieStarted) return;
+        } catch (e) { /* fall through to the built-in copy */ }
+      }
+      window.__goldieRemote = "built-in";
+      start();
+    });
     return;
   }
   start();
@@ -47,7 +70,6 @@
   if (window.__goldieStarted) return;
   window.__goldieStarted = true;
 
-  const PICKS_URL = `${SITE}/picks.json`;
   const GAME = PATH.startsWith("/mega") ? "megamillions" : "powerball";
   const LABEL = GAME === "megamillions" ? "Mega Millions" : "Powerball";
   const BONUS = GAME === "megamillions" ? "Mega Ball" : "Powerball";
@@ -231,7 +253,8 @@
     log(`Opening the ${LABEL} picker…`);
     await openPicker();
     const shown = pickerDrawDate();
-    if (shown && shown !== draw.date) {
+    if (!draw.date) log(`Using NC Lottery's next draw${shown ? ` (${shown})` : ""}.`);
+    if (draw.date && shown && shown !== draw.date) {
       closeEverything();
       await sleep(800);
       throw new Error(`NC Lottery's next draw is ${shown}, but these picks are for ${draw.date}. Nothing added.`);
@@ -347,6 +370,7 @@
   #goldie-panel .gp-body{padding:10px 12px;overflow:auto}
   #goldie-panel .gp-plan{background:#f5f5f4;border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:8px}
   #goldie-panel .gp-plan b{font-size:13px}
+  #goldie-panel .gp-plan.gp-error{background:#fef2f2}
   #goldie-panel .gp-muted{color:#78716c;font-size:11px}
   #goldie-panel .gp-warn{color:#92400e}
   #goldie-panel h4{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#57534e}
@@ -397,11 +421,8 @@
     panel.appendChild(head); panel.appendChild(body); panel.appendChild(foot);
     document.body.appendChild(panel);
 
-    let feed = null;
-    try {
-      const res = await fetch(`${PICKS_URL}?t=${Date.now()}`, { cache: "no-store" });
-      feed = await res.json();
-    } catch (e) { feed = null; }
+    const loaded = await request("picks");
+    const feed = loaded && loaded.ok ? loaded.data : null;
     const draw = feed && (feed.draws || []).find((d) => d.game === GAME);
     const plan = (draw && draw.plan) || {};
     const price = plan.price || (GAME === "megamillions" ? 5 : 2);
@@ -411,8 +432,17 @@
     // ---- plan card
     const card = el("div", "gp-plan");
     if (!draw) {
-      card.appendChild(el("b", "", feed ? "No logged picks for the next draw yet." : "Could not load picks.json from the Goldie site."));
-      card.appendChild(el("div", "gp-muted", "You can still add your own numbers below."));
+      card.classList.add("gp-error");
+      card.appendChild(el("b", "", feed ? `No Goldie picks for the next ${LABEL} draw yet.` : "Couldn't load today's Goldie picks."));
+      if (!feed) {
+        const why = (loaded && loaded.errors || []).join("; ");
+        card.appendChild(el("div", "gp-muted", why ? `Tried: ${why}.` : ""));
+      }
+      card.appendChild(el("div", "", "You can still add your own numbers below; they go on NC Lottery's next draw."));
+      const retry = el("button", "gp-btn gp-secondary", "Retry");
+      retry.style.marginTop = "6px";
+      retry.onclick = () => { panel.remove(); style.remove(); buildPanel(); };
+      card.appendChild(retry);
     } else {
       card.appendChild(el("b", "", `Plan: ${planned.length} line${planned.length === 1 ? "" : "s"} on ${draw.date} · $${planned.length * price}`));
       card.appendChild(el("div", "", `${plan.jackpot ? `Jackpot ${plan.jackpot}` : "Jackpot not known"}${plan.cash ? ` (cash ${plan.cash})` : ""}. ${plan.rule || ""}`));
@@ -566,8 +596,7 @@
       total.textContent = `${parts.join(" · ")} → ${picked.length} line${picked.length === 1 ? "" : "s"}, $${picked.length * each}` +
         `${pp && pp.checked ? " with Power Play" : ""}`;
       total.style.color = planTicked !== planned.length ? "#b45309" : "#1c1917";
-      go.disabled = dry.disabled = !picked.length || !draw;
-      if (!draw) total.textContent += " · no draw loaded, so adding is off";
+      go.disabled = dry.disabled = !picked.length;
     }
     refresh();
 
@@ -578,7 +607,7 @@
       if (!chosen.length) { log("Tick at least one line."); return; }
       go.disabled = dry.disabled = true;
       body.style.display = "none";                  // keep NC Lottery's buttons clear
-      try { await run(draw, chosen, { dryRun, powerPlay: !!(pp && pp.checked) }); }
+      try { await run(draw || { game: GAME, date: null }, chosen, { dryRun, powerPlay: !!(pp && pp.checked) }); }
       catch (e) { log(`Stopped: ${e.message}`); closeEverything(); await sleep(800); }
       finally { body.style.display = ""; refresh(); }
     }
@@ -586,7 +615,7 @@
     dry.onclick = () => startRun(true);
   }
 
-  window.goldieFill = { run, openPicker, fillBatch, addBatch, cartLines, batches, closeEverything, parseLine, parseMany, LOGIC_VERSION };
+  window.goldieFill = { request, run, openPicker, fillBatch, addBatch, cartLines, batches, closeEverything, parseLine, parseMany, LOGIC_VERSION };
   buildPanel();
   }
 })();

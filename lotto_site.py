@@ -980,8 +980,12 @@ def build_site(report_dir, out_dir):
     os.makedirs(os.path.join(out_dir, "archive"), exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(render_report(current, root=""))
-    with open(os.path.join(out_dir, "picks.json"), "w", encoding="utf-8") as fh:
-        json.dump(picks_feed(current), fh, indent=1)
+    feed = json.dumps(picks_feed(current), indent=1)
+    # Two copies: the site's, and one committed under reports/ that the extension falls
+    # back to (raw.githubusercontent.com) if GitHub Pages serves a bad copy.
+    for folder in (out_dir, report_dir):
+        with open(os.path.join(folder, "picks.json"), "w", encoding="utf-8") as fh:
+            fh.write(feed)
     # The extension loads its logic from here, so a fix ships with the site (extension/README.md).
     script = os.path.join(HERE, "extension", "filler.js")
     if os.path.exists(script):
