@@ -34,6 +34,7 @@ jobs:
         run: |
           python -m pip install "brotli>=1.1,<2"
           python -m unittest discover -s tests -v
+          node tests/js/parse.test.js
 
   refresh:
     needs: test
@@ -103,6 +104,12 @@ jobs:
           else
             gh issue create --title "$title" --body-file health.md
           fi
+      - name: Check the site files are not empty
+        run: |
+          for f in site/index.html site/picks.json site/goldie-cart.js; do
+            test -s "$f" || { echo "::error::$f is empty or missing"; exit 1; }
+          done
+          python -c "import json; d = json.load(open('site/picks.json')); assert d['draws'], 'no draws'"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload site
@@ -124,3 +131,37 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    # GitHub Pages once served empty files after a good deploy (2026-12-13). Check what
+    # the live site actually returns, and fail loudly (GitHub emails a failed run) if
+    # picks.json or the page is empty.
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check the live site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          base="https://mmukidi.github.io/goldie-lottery"
+          ok=0
+          for attempt in 1 2 3 4 5 6; do
+            sleep 20
+            picks=$(curl -fsSL "$base/picks.json?t=$(date +%s)" || true)
+            page=$(curl -fsSL "$base/?t=$(date +%s)" | wc -c || true)
+            if echo "$picks" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['draws']" 2>/dev/null && [ "${page:-0}" -gt 1000 ]; then
+              ok=1; break
+            fi
+            echo "Attempt $attempt: picks.json ${#picks} bytes, page ${page:-0} bytes"
+          done
+          if [ "$ok" != 1 ]; then
+            gh issue create --title "Live site served an empty picks.json" \
+              --body "After the deploy in run ${{ github.run_id }}, picks.json or the page came back empty. Run the workflow again (Actions > Run workflow) to redeploy." || true
+            echo "::error::The live site is serving an empty picks.json or page"
+            exit 1
+          fi
+          echo "Live site OK"

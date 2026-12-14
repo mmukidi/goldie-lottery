@@ -1,38 +1,54 @@
-# Goldie picks → NC Lottery cart
+# Goldie picks → NC Lottery cart (version 4)
 
-A small Chrome extension that adds the day's picks to your NC Lottery cart. It never checks out: you review the cart and buy.
+A small Chrome extension that adds the Goldie plan's lines, and your own numbers, to your NC Lottery cart. It never checks out: you review the cart and buy.
 
-## Install (once)
+## Install (or update)
 
-1. Download this `extension` folder: clone the repo, or use GitHub's Code → Download ZIP and unzip it.
-2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `extension` folder.
+1. In Chrome, open `chrome://extensions`. If an older "Goldie picks" is listed, click **Remove**.
+2. Turn on **Developer mode** (top right).
+3. Unzip `goldie-nc-cart-extension.zip`, click **Load unpacked**, and choose the `extension` folder.
+4. Reload any open nclottery.com tab.
 
-## Use (each draw day)
+## Use
 
-1. Sign in at nclottery.com.
-2. Open the **Powerball** page (nclottery.com/powerball) or the **Mega Millions** page (nclottery.com/mega-millions).
-3. A **Goldie picks** panel appears at the bottom right. It lists the next draw's logged lines, with the played line(s) already ticked.
-4. Optional: click **Dry run** first. It fills each line into NC Lottery's picker, checks the numbers, and clears them without adding anything.
-5. Click **Add checked lines to cart**. For each line, the extension:
-   - opens NC Lottery's number picker ("Build My Numbers")
-   - checks that the picker's next draw date matches the picks
-   - sets 1 ticket for the next draw only
-   - clicks the numbers
-   - checks the ticket shows exactly those numbers
-   - presses **Add To Cart**
-   - waits for the cart count to go up
-6. Open the cart, review it, and buy before the online cutoff (9:57 PM ET for Powerball).
+Open nclottery.com/powerball or nclottery.com/mega-millions. The **Goldie picks** panel appears at the bottom left.
+
+- **Plan.** How many lines the site's code says to play on the next drawing (`spend_plan` in `lotto_report.py`), the cost, the jackpot, the rule behind the number, and the order lines are picked in. The planned lines are ticked. "Show other picks" lists the rest of the day's logged lines.
+- **My numbers.** Type a line and press Enter:
+  - Accepted formats: `7 14 21 35 62 + 9`, `7,14,21,35,62 PB 9`, or six numbers in a row.
+  - Paste several lines at once, one per row.
+  - Mistakes are explained as you type, and Add stays off until every line is valid.
+  - Your lines are ticked for this draw. With "Remember my numbers" on, they come back next time.
+- **Total.** A running count and cost, for example "Plan 1/1 · my numbers 1 → 2 lines, $4". It turns amber if the ticked plan lines differ from the plan.
+- **Power Play** (Powerball only): +$1 per line.
+- **Dry run.** Fills and checks the lines in NC Lottery's picker without adding them.
+- **Add ticked lines to cart.** Skips lines already in the cart. It then puts the rest on one NC Lottery ticket set (5 at a time, so 6 lines become 5 + 1), checks every row, presses Add To Cart, answers the Power Play / Double Play step, presses Continue, and checks the cart. When it's done the cart opens for you to review and buy.
+
+If the day's picks can't be loaded, the panel says why and offers **Retry**. You can still add your own numbers, and they go on NC Lottery's next draw.
+
+## How it gets its data
+
+- The background worker (`background.js`) fetches `picks.json` from the Goldie site and checks it isn't empty or broken. If it is, the worker uses the copy committed in the repo (`reports/picks.json`) instead.
+- `bridge.js` passes the data to the page.
+- If the site publishes a newer version of the page logic (`goldie-cart.js`), it is used. Otherwise the built-in copy runs. The panel's bottom line says which.
 
 ## Safety checks
 
-- **It stops on any mismatch.** A wrong draw date, a number it could not click, or a ticket that doesn't show the expected numbers stops the run with a message, and nothing more is added.
-- **It won't add a line twice by accident.** It remembers lines it already added from this browser for the same draw. To add one again, tick "Add again".
-- **It never checks out.** It doesn't touch checkout, payment or your account settings.
+- **It stops on any mismatch.** A wrong draw date, a ticket row that doesn't match, or a cart that doesn't hold the lines afterwards stops the run with a message.
+- **It never adds a line already in the cart.**
+- **It never touches checkout, payment, deposits or account settings.**
+
+## Tests
+
+| Suite | Command | Covers |
+|---|---|---|
+| Parser | `node tests/js/parse.test.js` (runs in CI) | 21 cases: formats, mistakes, both games' ranges |
+| Panel | `python tests/ui/panel_ui_test.py` | 44 checks: typing, errors, add/remove, remember, totals, minimise, small window |
+| Extension end to end | `python tests/ui/extension_e2e_test.py` | 27 checks on the real unpacked extension, with a stand-in NC picker (`tests/ui/fake_nc.js`): which pages, data fallback, error and Retry, newer site logic, dry run, plan + my numbers in one ticket set, re-run, Power Play, 5 + 1 split, wrong date, Mega Millions |
+
+The two UI suites need Playwright with Chromium (`pip install playwright && playwright install chromium`).
 
 ## Notes
 
-- Picks come from `https://mmukidi.github.io/goldie-lottery/picks.json`, which the hourly workflow rewrites.
-- Add-ons such as Power Play or Double Play are left at whatever NC Lottery's picker defaults to. Change them in the cart if you want them.
-- Built against NC Lottery's picker as it was on 2026-12-13. If NC Lottery redesigns the page, the panel will say which step failed.
+- Built against NC Lottery's picker as it was on 2026-12-13. If NC Lottery redesigns the page, the panel says which step failed.
 - Check NC Lottery's online-play terms. Some lotteries restrict automated tools.

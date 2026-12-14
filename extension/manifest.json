@@ -1,16 +1,21 @@
 {
   "manifest_version": 3,
   "name": "Goldie picks → NC Lottery cart",
-  "version": "1.0.0",
-  "description": "Adds the day's Goldie lottery picks to your NC Lottery cart. It never checks out: you review the cart and buy.",
+  "version": "4.0.0",
+  "description": "Adds the Goldie lottery plan's lines and your own numbers to your NC Lottery cart. It never checks out: you review the cart and buy.",
+  "background": { "service_worker": "background.js" },
+  "host_permissions": [
+    "https://mmukidi.github.io/*",
+    "https://raw.githubusercontent.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": [
-        "https://nclottery.com/powerball*",
-        "https://www.nclottery.com/powerball*",
-        "https://nclottery.com/mega-millions*",
-        "https://www.nclottery.com/mega-millions*"
-      ],
+      "matches": ["https://nclottery.com/*", "https://www.nclottery.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://nclottery.com/*", "https://www.nclottery.com/*"],
       "js": ["filler.js"],
       "run_at": "document_idle",
       "world": "MAIN"
