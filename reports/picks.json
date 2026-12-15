@@ -1,0 +1,238 @@
+{
+ "updated": "Tuesday, December 15, 2026, 1:39 AM ET",
+ "version": 2,
+ "draws": [
+  {
+   "game": "powerball",
+   "label": "Powerball",
+   "date": "2026-12-16",
+   "draw_at": "2026-12-16T22:59:00-05:00",
+   "cutoff": "10:00 PM ET",
+   "plan": {
+    "lines": 1,
+    "drawings": 1,
+    "dates": [
+     "2026-12-16"
+    ],
+    "price": 2,
+    "cost_next_draw": 2,
+    "jackpot": "$43 million",
+    "cash": "$18.4 million",
+    "jackpot_known": true,
+    "rule": "Jackpot under $100 million: 1 line on the next drawing.",
+    "order": [
+     "Pattern match"
+    ]
+   },
+   "lines": [
+    {
+     "strategy": "Pattern match",
+     "whites": [
+      1,
+      19,
+      44,
+      51,
+      60
+     ],
+     "bonus": 19,
+     "played": true,
+     "rank": 1
+    },
+    {
+     "strategy": "Formula (frequency + due + hot)",
+     "whites": [
+      5,
+      18,
+      42,
+      55,
+      58
+     ],
+     "bonus": 14,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Balanced profile",
+     "whites": [
+      6,
+      27,
+      36,
+      48,
+      57
+     ],
+     "bonus": 12,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Overdue gaps",
+     "whites": [
+      10,
+      20,
+      30,
+      59,
+      63
+     ],
+     "bonus": 26,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Hot streak (fast decay)",
+     "whites": [
+      2,
+      33,
+      38,
+      49,
+      68
+     ],
+     "bonus": 25,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Pair affinity",
+     "whites": [
+      13,
+      14,
+      16,
+      41,
+      65
+     ],
+     "bonus": 3,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Adaptive (self-tuning)",
+     "whites": [
+      3,
+      4,
+      21,
+      56,
+      64
+     ],
+     "bonus": 23,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Random quick pick (control)",
+     "whites": [
+      17,
+      20,
+      35,
+      48,
+      63
+     ],
+     "bonus": 13,
+     "played": false,
+     "rank": null
+    }
+   ]
+  },
+  {
+   "game": "megamillions",
+   "label": "Mega Millions",
+   "date": "2026-12-15",
+   "draw_at": "2026-12-15T23:00:00-05:00",
+   "cutoff": "10:00 PM ET",
+   "plan": {
+    "lines": 1,
+    "drawings": 1,
+    "dates": [
+     "2026-12-15"
+    ],
+    "price": 5,
+    "cost_next_draw": 5,
+    "jackpot": "$60 million",
+    "cash": "$25.4 million",
+    "jackpot_known": true,
+    "rule": "Jackpot under $100 million: 1 line on the next drawing.",
+    "order": [
+     "Adaptive (self-tuning)"
+    ]
+   },
+   "lines": [
+    {
+     "strategy": "Formula (frequency + due + hot)",
+     "whites": [
+      26,
+      30,
+      48,
+      49,
+      51
+     ],
+     "bonus": 16,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Balanced profile",
+     "whites": [
+      16,
+      22,
+      34,
+      43,
+      63
+     ],
+     "bonus": 7,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Overdue gaps",
+     "whites": [
+      1,
+      9,
+      47,
+      50,
+      60
+     ],
+     "bonus": 9,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Hot streak (fast decay)",
+     "whites": [
+      10,
+      29,
+      42,
+      45,
+      57
+     ],
+     "bonus": 21,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Pair affinity",
+     "whites": [
+      5,
+      13,
+      25,
+      52,
+      68
+     ],
+     "bonus": 6,
+     "played": false,
+     "rank": null
+    },
+    {
+     "strategy": "Adaptive (self-tuning)",
+     "whites": [
+      20,
+      33,
+      36,
+      39,
+      69
+     ],
+     "bonus": 12,
+     "played": true,
+     "rank": 1
+    }
+   ]
+  }
+ ]
+}
