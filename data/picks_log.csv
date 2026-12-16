@@ -59,3 +59,11 @@ powerball,2026-12-16,Hot streak (fast decay),2 33 38 49 68,25,2026-12-15T01:38:5
 powerball,2026-12-16,Pair affinity,13 14 16 41 65,3,2026-12-15T01:38:59,2,fixed
 powerball,2026-12-16,Adaptive (self-tuning),3 4 21 56 64,23,2026-12-15T01:38:59,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0
 powerball,2026-12-16,Random quick pick (control),17 20 35 48 63,13,2026-12-15T01:38:59,2,random
+megamillions,2026-12-18,Pattern match,10 19 33 42 49,21,2026-12-16T09:22:35,2,fixed
+megamillions,2026-12-18,Formula (frequency + due + hot),5 13 36 63 68,16,2026-12-16T09:22:35,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20
+megamillions,2026-12-18,Balanced profile,11 22 34 47 62,17,2026-12-16T09:22:35,2,fixed
+megamillions,2026-12-18,Overdue gaps,1 20 39 50 69,9,2026-12-16T09:22:35,2,fixed
+megamillions,2026-12-18,Hot streak (fast decay),24 29 32 45 58,1,2026-12-16T09:22:35,2,fixed
+megamillions,2026-12-18,Pair affinity,16 21 35 40 41,24,2026-12-16T09:22:35,2,fixed
+megamillions,2026-12-18,Adaptive (self-tuning),26 30 43 48 51,12,2026-12-16T09:22:35,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0
+megamillions,2026-12-18,Random quick pick (control),1 22 26 45 52,5,2026-12-16T09:22:35,2,random
