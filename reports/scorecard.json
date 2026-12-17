@@ -671,11 +671,67 @@
       "strategy": "Random quick pick (control)",
       "whites": "1 22 26 45 52",
       "bonus": "5"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Pattern match",
+      "whites": "1 19 44 51 60",
+      "bonus": "19"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Formula (frequency + due + hot)",
+      "whites": "5 18 42 55 58",
+      "bonus": "14"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Balanced profile",
+      "whites": "6 27 36 48 57",
+      "bonus": "12"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Overdue gaps",
+      "whites": "10 20 30 59 63",
+      "bonus": "26"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Hot streak (fast decay)",
+      "whites": "2 33 38 49 68",
+      "bonus": "25"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Pair affinity",
+      "whites": "13 14 16 41 65",
+      "bonus": "3"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Adaptive (self-tuning)",
+      "whites": "3 4 21 56 64",
+      "bonus": "23"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Random quick pick (control)",
+      "whites": "39 42 51 61 62",
+      "bonus": "13"
     }
   ],
   "tuner": {
-    "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.59, needs 3.01); winners ranked in top 51.6% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.78, needs 3.01); winners ranked in top 48.2% on average; random = 50%",
-    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.11, needs 3.01); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.68, needs 3.01); winners ranked in top 53.3% on average; random = 50%"
+    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.11, needs 3.01); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.68, needs 3.01); winners ranked in top 53.3% on average; random = 50%",
+    "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.59, needs 3.01); winners ranked in top 51.6% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.78, needs 3.01); winners ranked in top 48.2% on average; random = 50%"
   },
   "max_abs_z": 2.0851,
   "z_bar": 2.87,

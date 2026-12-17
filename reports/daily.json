@@ -1,6 +1,6 @@
 {
-  "updated": "Wednesday, December 16, 2026, 9:22 AM ET",
-  "updated_display": "Wednesday, December 16, 2026, 9:22 AM ET",
+  "updated": "Wednesday, December 16, 2026, 10:15 PM ET",
+  "updated_display": "Wednesday, December 16, 2026, 10:15 PM ET",
   "date": "2026-12-16",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
@@ -307,10 +307,10 @@
       "game": "powerball",
       "label": "Powerball",
       "bonus_name": "Powerball",
-      "date": "2026-12-16",
-      "pretty": "Wednesday, December 16, 2026",
-      "following_pretty": "Saturday, December 19, 2026",
-      "draw_at": "2026-12-16T22:59:00-05:00",
+      "date": "2026-12-19",
+      "pretty": "Saturday, December 19, 2026",
+      "following_pretty": "Monday, December 21, 2026",
+      "draw_at": "2026-12-19T22:59:00-05:00",
       "draw_time": "10:59 PM ET",
       "cutoff": "10:00 PM ET",
       "lines": [
@@ -401,11 +401,11 @@
         {
           "strategy": "Random quick pick (control)",
           "whites": [
-            17,
-            20,
-            35,
-            48,
-            63
+            39,
+            42,
+            51,
+            61,
+            62
           ],
           "bonus": 13,
           "weights": "random"
@@ -423,10 +423,10 @@
         "tonight": 2,
         "total": 2,
         "dates": [
-          "2026-12-16"
+          "2026-12-19"
         ],
         "date_labels": [
-          "Wednesday, December 16, 2026"
+          "Saturday, December 19, 2026"
         ],
         "play": [
           {
@@ -8137,8 +8137,8 @@
     }
   ],
   "tuner": {
-    "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.59, needs 3.01); winners ranked in top 51.6% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.78, needs 3.01); winners ranked in top 48.2% on average; random = 50%",
-    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.11, needs 3.01); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.68, needs 3.01); winners ranked in top 53.3% on average; random = 50%"
+    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.11, needs 3.01); winners ranked in top 50.8% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.68, needs 3.01); winners ranked in top 53.3% on average; random = 50%",
+    "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.59, needs 3.01); winners ranked in top 51.6% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.78, needs 3.01); winners ranked in top 48.2% on average; random = 50%"
   },
   "site_url": "https://mmukidi.github.io/goldie-lottery/"
 }

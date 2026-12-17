@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Wednesday, December 16, 2026, 9:22 AM ET
+Last updated: Wednesday, December 16, 2026, 10:15 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -12,13 +12,13 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 ### Next draw
 
-Wednesday, December 16, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
+Saturday, December 19, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$43 million**. Cash value about $18.4 million.
 
 **Play 1 line on the next drawing.** Tonight is $2. The full cap, if you follow every date below, is $2.
 
-Dates in this cap: Wednesday, December 16, 2026.
+Dates in this cap: Saturday, December 19, 2026.
 
 The ladder uses the advertised annuity jackpot, which is the number in the headlines. The cash value is what a lump-sum prize is closer to, and it is lower. Under $100 million: 1 line on the next drawing. $100 million up to $200 million: 2 lines on that drawing. $200 million up to $500 million: 2 lines on each of the next 2 drawings. $500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots.
 
@@ -37,7 +37,7 @@ Every saved line for this draw:
 - Hot streak (fast decay): 02 33 38 49 68 + 25
 - Pair affinity: 13 14 16 41 65 + 03
 - Adaptive (self-tuning): 03 04 21 56 64 + 23
-- Random quick pick (control): 17 20 35 48 63 + 13
+- Random quick pick (control): 39 42 51 61 62 + 13
 
 ### Latest winning draw
 

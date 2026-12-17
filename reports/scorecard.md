@@ -96,3 +96,11 @@ On the latest scored draw for each game, the winning balls that nobody picked ar
 | Mega Millions | 2026-12-18 | Pair affinity | 16 21 35 40 41 | 24 |
 | Mega Millions | 2026-12-18 | Adaptive (self-tuning) | 26 30 43 48 51 | 12 |
 | Mega Millions | 2026-12-18 | Random quick pick (control) | 1 22 26 45 52 | 5 |
+| Powerball | 2026-12-19 | Pattern match | 1 19 44 51 60 | 19 |
+| Powerball | 2026-12-19 | Formula (frequency + due + hot) | 5 18 42 55 58 | 14 |
+| Powerball | 2026-12-19 | Balanced profile | 6 27 36 48 57 | 12 |
+| Powerball | 2026-12-19 | Overdue gaps | 10 20 30 59 63 | 26 |
+| Powerball | 2026-12-19 | Hot streak (fast decay) | 2 33 38 49 68 | 25 |
+| Powerball | 2026-12-19 | Pair affinity | 13 14 16 41 65 | 3 |
+| Powerball | 2026-12-19 | Adaptive (self-tuning) | 3 4 21 56 64 | 23 |
+| Powerball | 2026-12-19 | Random quick pick (control) | 39 42 51 61 62 | 13 |

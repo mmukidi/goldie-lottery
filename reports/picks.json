@@ -1,18 +1,18 @@
 {
- "updated": "Wednesday, December 16, 2026, 9:22 AM ET",
+ "updated": "Wednesday, December 16, 2026, 10:15 PM ET",
  "version": 2,
  "draws": [
   {
    "game": "powerball",
    "label": "Powerball",
-   "date": "2026-12-16",
-   "draw_at": "2026-12-16T22:59:00-05:00",
+   "date": "2026-12-19",
+   "draw_at": "2026-12-19T22:59:00-05:00",
    "cutoff": "10:00 PM ET",
    "plan": {
     "lines": 1,
     "drawings": 1,
     "dates": [
-     "2026-12-16"
+     "2026-12-19"
     ],
     "price": 2,
     "cost_next_draw": 2,
@@ -119,11 +119,11 @@
     {
      "strategy": "Random quick pick (control)",
      "whites": [
-      17,
-      20,
-      35,
-      48,
-      63
+      39,
+      42,
+      51,
+      61,
+      62
      ],
      "bonus": 13,
      "played": false,
