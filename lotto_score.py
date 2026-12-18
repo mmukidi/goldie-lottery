@@ -190,6 +190,11 @@ def commit_pick_set(path, rows, now=None, actual_known=False):
         item["version"] = item["version"] or LOG_VERSION
         item["generated_at"] = item["generated_at"] or _stamp(now)
         stamped.append(item)
+    if any("size=" in r["weights"] for r in stamped):
+        import lotto_feedback
+        issues = lotto_feedback.validate_set(game, target, stamped)
+        if issues:
+            raise ValueError("Invalid pick set: " + ", ".join(issues))
     if not os.path.exists(path):
         _write_rows(path, PICK_FIELDS, stamped)
     elif _header_fields(path) != PICK_FIELDS:
@@ -273,6 +278,7 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
     """
     import lotto_predictor as predictor
 
+    live = now is None
     now = now_et() if now is None else now
     start = predictor.default_start(now)
     messages, notes = [], {}
@@ -298,7 +304,7 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
             continue
         if tuned:
             notes[game] = predictor.learn_note(tuned)
-        added, status = commit_pick_set(log_file, rows, now=now, actual_known=known)
+        added, status = commit_pick_set(log_file, rows, now=now_et() if live else now, actual_known=known)
         messages.append(f"[{cfg['label']}] logged {added} line(s) for {target.isoformat()} ({status})")
     return messages, notes
 

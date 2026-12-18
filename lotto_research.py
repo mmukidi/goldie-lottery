@@ -33,8 +33,8 @@ def replay(game, draws, days=365, learn=True, window=60, count=12):
                 or len(plan.model.history_for(prior, target, days, data.GAMES[game])[0]) < 30):
             skipped += 1
             continue
-        rows, _ = plan.build(game, target, prior, past, days, learn, window)
-        past = rows
+        rows, _ = plan.build(game, target, prior, past, days, learn, window, simulation=True)
+        past.extend(rows)
         selected, _ = plan.active(game, target, rows)
         if not selected:
             skipped += 1

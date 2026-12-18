@@ -60,7 +60,7 @@ def controls(game, target, count, seed="control"):
     return result
 
 
-def build(game, target, draws, existing, days=365, learn=True, window=60):
+def build(game, target, draws, existing, days=365, learn=True, window=60, *, simulation=False):
     cfg = data.GAMES[game]
     prior = sorted((r for r in draws if r[0] < target), reverse=True)
     if not prior or prior[0][0] != predecessor(game, target):
@@ -80,7 +80,14 @@ def build(game, target, draws, existing, days=365, learn=True, window=60):
     candidates = model.joint_lines(history, cfg, names, tuned, previous)
     count, mode = allocation(game, target)
     by_name = {r[0]: r for r in candidates}
-    selected = [by_name[n] for n in model.JOINT_PRIORITY if n in by_name][:count]
+    import lotto_feedback
+    priority = list(model.JOINT_PRIORITY)
+    decision = "fixed policy"
+    if tuned and mode == "coverage" and count == 1:
+        lead, decision = lotto_feedback.priority(game, prior, existing, simulation)
+        priority.remove(lead)
+        priority.insert(0, lead)
+    selected = [by_name[n] for n in priority if n in by_name][:count]
     if mode == "wheel" and count >= 2:
         white, bonus = model.consensus_votes(history, cfg)
         wheel = lotto_wheel.wheel(model.rank_order(white, history), model.rank_order(bonus, history), count)
@@ -103,6 +110,11 @@ def build(game, target, draws, existing, days=365, learn=True, window=60):
             label = "wheel: " + wheel["guarantee"]
         meta = f"asof={prior[0][0]};mode={mode};slot={rank};days={days};window={window};learn={int(learn)}"
         meta += f";popularity={os.getenv('GOLDIE_POPULARITY', '1')};limit={settings()[0]};count={count}"
+        meta += f";size={len(candidates)};tuned={int(tuned is not None)};decision={decision}"
+        if tuned and name == model.ADAPTIVE_NAME:
+            for scope in ("whites", "bonus"):
+                stats = tuned[scope]
+                meta += f";{scope}_z={stats['z']:.6g};{scope}_tests={stats['n']}"
         rows.append(dict(game=game, target_date=target.isoformat(), strategy=name,
                          whites=" ".join(map(str, sorted(whites))), bonus=bonus,
                          version=VERSION, weights=f"{label};{meta}"))
@@ -122,6 +134,10 @@ def active(game, target, rows):
     if any(str(r.get("version")) != VERSION for r in rows):
         return [], "Archived legacy set · input date unverified"
     tags = [metadata(r) for r in rows]
+    if "size" in tags[0]:
+        import lotto_feedback
+        if lotto_feedback.validate_set(game, target, rows, simulation="generated_at" not in rows[0]):
+            return [], "Unverified or incomplete recommendation set"
     if any(t.get("asof") != str(predecessor(game, target)) for t in tags):
         return [], "Archived · stale inputs"
     if any(t.get("mode") != mode for t in tags):
@@ -131,7 +147,7 @@ def active(game, target, rows):
     slots = sorted((int(t["slot"]), i) for i, t in enumerate(tags) if t.get("slot", "0") != "0")
     if [s for s, _ in slots] != list(range(1, count + 1)):
         return [], "Saved set incomplete or allocation changed"
-    return [rows[i] for _, i in slots], f"v{VERSION} · {mode} · results through {tags[0]['asof']}"
+    return [rows[i] for _, i in slots], f"v{VERSION} · {mode} · results through {tags[0]['asof']} · {tags[0].get('decision', 'fixed policy')}"
 
 
 def metrics(game, lines):

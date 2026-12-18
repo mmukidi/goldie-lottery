@@ -75,6 +75,16 @@ Coverage uses distinct whites and bonuses. The first three strategies are Patter
 
 The log retains the CSV schema. Version 3 records the input date, allocation, strategy slot, mode and learning settings in weights. A settings mismatch or incomplete selection suppresses publication. A copy of each day's page is kept under reports/archive.
 
+## Draw audit and automatic feedback
+
+[Draw audit](data/draw_audit.csv) reconciles every scheduled date under the current game formats with winning numbers, logged suggestions, matched scores and the selection decision. The source records remain in the draw, pick and score CSVs. Pre-log dates predate tracking. Pending sets await a result. Gaps include 34 historic drawings with no saved suggestions from October through early December 2026. Missing predictions are never reconstructed as live picks.
+
+The scheduled run scores pending lines before making the next set. A rerun fills missing scores once, checks saved scores against results and never revises an earlier prediction. Health checks alert on incomplete sets, incorrect scores and newly missed dates. Historical gaps before December 18, 2026 stay in the audit. During a delayed result the existing grace period applies. A completed data update can be saved even if a subsequent report step fails.
+
+For each game, single-line coverage uses complete pre-cutoff v3 sets with the adaptive candidate. Candidate generation order stays fixed. After 100 eligible draws, choose a challenger using its count of draws with any prize. Validate it on the next 100 separate draws. A switch requires a one-sided exact paired test against both Pattern match and the random control in both blocks. Screening uses 0.05 divided by seven challengers. At completed block k ≥ 2 the confirmation threshold is 0.025 / (k × (k − 1)), allocating a total of 0.05 across both games and repeated reviews. Re-evaluate every 100 draws and return to the default if confirmation fails. No predictive or financial advantage is assumed.
+
+Every v3 set stores its input date, role, size and selection reason. The adaptive row also records test counts, weights and z scores. Replays use simulated history and cannot write to the live log. Wheel, random, multi-line and disabled-learning modes keep their explicit selection policies. No automation makes purchases.
+
 ## Schedule
 
 GitHub Actions runs `.github/workflows/refresh-draws.yml` every hour at :17, and whenever someone starts it with "Run workflow". Scheduled runs used to be two a day, but GitHub delayed them by hours and skipped some (runs meant for 11:20 UTC started at 04:18 and 08:15), which left the December 11 Mega Millions draw out of the record and allowed a 7-week gap in the pick log. Hourly runs make a missed slot cheap. Every run is idempotent: a logged pick set is never rewritten, and the repo gets a commit only when something under `data/` changed. The site is rebuilt and deployed on every run.
@@ -176,6 +186,6 @@ When enabled, each new set replays the last 60 draws using only earlier history,
 
 - `data/picks_log.csv`: guesses recorded before the draw. Not edited afterward.
 - `data/picks_scored.csv`: those lines after the result is in.
-- `data/learning_log.csv`: written when you run the predictor with learning on. The scheduled job records the same kind of note in the daily report instead.
+- `data/learning_log.csv`: written when you run the predictor with learning on. Both paths store frozen decisions in the pick log.
 - `reports/daily.md`, `reports/scorecard.md`: regenerated each refresh.
 - `output/`: Excel and other generated files, git-ignored. `site/` is too; Actions rebuilds it on each deploy.

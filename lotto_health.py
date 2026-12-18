@@ -82,7 +82,7 @@ def check(data_dir, now=None, games=None):
 def render(problems, now=None):
     stamp = _naive_et(now).strftime("%Y-%m-%d %I:%M %p ET")
     lines = [f"Health check at {stamp}.", ""]
-    lines += [f"- {item}" for item in problems] or ["- All draws are current and every draw has logged picks."]
+    lines += [f"- {item}" for item in problems] or ["- All draws are current. No new logging gaps. See data/draw_audit.csv for historical gaps."]
     return "\n".join(lines) + "\n"
 
 
@@ -93,6 +93,15 @@ def main(argv=None):
     ap.add_argument("--strict", action="store_true", help="exit 1 when a problem is found")
     args = ap.parse_args(argv)
     problems = check(args.data_dir)
+    import lotto_feedback
+    for row in lotto_feedback.audit(args.data_dir):
+        day = dt.date.fromisoformat(row["target_date"])
+        game = row["game"]
+        if not row["issues"] or (day < lotto_feedback.START and row["issues"] == "missing suggestions"):
+            continue
+        if day == lotto_data.last_expected_draw(game) and "missing result" in row["issues"]:
+            continue  # existing check applies a grace period for delayed feeds
+        problems.append(f"{game} {day}: {row['issues']}")
     note = render(problems)
     print(note, end="")
     if args.out:

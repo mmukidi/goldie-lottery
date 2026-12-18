@@ -26,7 +26,7 @@ HONESTY = (
 LINE_PRIORITY = lotto_plan.model.JOINT_PRIORITY
 SPEND_NOTE = ("The Monday–Sunday limit covers both games. Each draw gets one line if affordable, "
               "then extra lines in date order. The jackpot does not change the limit.")
-DIVERSIFY_NOTE = ("Coverage uses distinct white and special balls in this order: "
+DIVERSIFY_NOTE = ("Coverage assigns distinct numbers in this order before testing the single-line strategy: "
                   + ", ".join(LINE_PRIORITY) + ". Random mode samples uniform lines. "
                   "Wheel mode shares key numbers. Two whites alone pay no prize.")
 
@@ -211,6 +211,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
                 "strategy": row["strategy"],
                 "whites": _nums(row["whites"]),
                 "bonus": int(row["bonus"]),
+                "generated_at": row.get("generated_at"),
                 "version": row.get("version"),
                 "weights": row.get("weights") or "",
             } for row in logged],

@@ -11,6 +11,7 @@ import os
 import sys
 
 import lotto_data
+import lotto_feedback
 import lotto_report
 import lotto_score
 import lotto_site
@@ -41,15 +42,23 @@ def main(argv=None):
             print(f"  conflict: {line}")
         failed = failed or result["failed"]
 
+    if not args.no_score:
+        added = lotto_score.score_pending(args.data_dir)
+        print(f"Scored {added} new logged line(s).")
+
     notes = {}
     if args.log_picks:
         messages, notes = lotto_score.log_next_draws(args.data_dir, games)
         for line in messages:
             print(line)
 
-    if not args.no_score:
-        added = lotto_score.score_pending(args.data_dir)
-        print(f"Scored {added} new logged line(s).")
+    records = lotto_feedback.write(args.data_dir)
+    print(f"Draw audit: {sum(r['status']=='gap' for r in records)} dates with historical or current gaps.")
+
+    # Only mark the record complete after scoring, logging and reconciliation.
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write("record_ready=true\n")
 
     if not args.no_report:
         paths = lotto_score.write_reports(
