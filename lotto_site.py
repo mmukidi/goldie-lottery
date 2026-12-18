@@ -554,6 +554,7 @@ def _results_section(payload, game):
             f'over {lotto_report.count_phrase(row["draws"], "draw")}.</p></div>'
         )
     chunks.append("</section>")
+    chunks.append(_closeness_section(payload, game))
     chunks.append('<section class="block"><h2>What we missed</h2>')
     missed = [block for block in payload.get("missed") or [] if block["game"] == game]
     if not missed:
@@ -729,6 +730,34 @@ def _heat_section(payload, game):
     chunks.append(_pool_block(prefix + "w", "White balls", whites, bonus=False))
     chunks.append(_pool_block(prefix + "b", cfg["bonus_name"], bonus, bonus=True))
     chunks.append("</section>")
+    return "\n".join(chunks)
+
+
+def _closeness_section(payload, game):
+    board = (payload.get("closeness") or {}).get(game)
+    chunks = ['<section class="block"><h2>Closest strategies</h2>']
+    if not board or not board.get("rows"):
+        chunks.append("<p>No scored lines yet.</p></section>")
+        return "\n".join(chunks)
+    chunks.append(
+        '<p class="note">Closeness (0-100) = <strong>numbers</strong> (0-60: exact matches, near misses off by one, '
+        "the bonus ball) + <strong>shape</strong> (0-40: odd/even, low/high, sum, decades). "
+        f"A random line scores about {_e(board['chance_numbers'])} on numbers; a random line of typical shape scores "
+        f"{_e(board['chance_shape'])} on shape. Only the number part can show a strategy beating luck.</p>")
+    chunks.append('<table class="pattable"><tr><th>#</th><th>Strategy</th><th>Total</th>'
+                  '<th>Numbers</th><th class="chance">Shape</th><th class="chance">Best</th><th></th></tr>')
+    bar = payload.get("z_bar") or 3
+    for i, row in enumerate(board["rows"], 1):
+        word = "fits chance" if abs(row["z"]) < bar else ("above chance" if row["z"] > 0 else "below chance")
+        cls = "" if word == "fits chance" else " lean"
+        chunks.append(
+            f"<tr><td>{i}</td><td>{_e(row['strategy'])}<br><span class=\"note\">"
+            f"{_e(lotto_report.count_phrase(row['draws'], 'draw'))} · last 10: {_e(row['recent_avg'])}</span></td>"
+            f"<td><strong>{_e(row['avg'])}</strong></td><td>{_e(row['numbers'])}</td>"
+            f"<td class=\"chance\">{_e(row['shape'])}</td>"
+            f"<td class=\"chance\">{_e(row['best'])}<br><span class=\"note\">{_e(row['best_date'])}</span></td>"
+            f'<td><span class="verdict{cls}">{_e(word)}</span></td></tr>')
+    chunks.append("</table></section>")
     return "\n".join(chunks)
 
 
@@ -934,11 +963,16 @@ def picks_feed(payload):
     `plan` is the same spending plan the site shows (lotto_report.spend_plan): how many
     lines to play on the next drawing, which lines (in LINE_PRIORITY order), and why.
     """
+    import lotto_score
     draws = []
     for block in payload.get("upcoming") or []:
         plan = block.get("plan") or {}
         play = plan.get("play") or []
         played = [line["strategy"] for line in play]
+        wheel = next((str(line.get("weights", ""))[len("wheel: "):] for line in play
+                      if str(line.get("weights", "")).startswith("wheel: ")), None)
+        game = block["game"]
+        table = lotto_score._PB_PRIZES if game == "powerball" else lotto_score._MM_PRIZES
         draws.append({
             "game": block["game"],
             "label": block.get("label"),
@@ -956,7 +990,12 @@ def picks_feed(payload):
                 "jackpot_known": bool(plan.get("known")),
                 "rule": _plan_rule(plan.get("annuity")),
                 "order": played,
+                "wheel": wheel,
             },
+            # For checking your own numbers against the last year of draws.
+            "past_year": (payload.get("past_year") or {}).get(game, []),
+            "prizes": [{"whites": w, "bonus": b, "tier": tier, "amount": amount}
+                       for (w, b), (tier, amount) in table.items() if tier != "none"],
             "lines": [
                 {"strategy": line["strategy"], "whites": list(line["whites"]), "bonus": line["bonus"],
                  "played": line["strategy"] in played,
@@ -964,7 +1003,7 @@ def picks_feed(payload):
                 for line in block.get("lines") or []
             ],
         })
-    return {"updated": payload.get("updated"), "version": 2, "draws": draws}
+    return {"updated": payload.get("updated"), "version": 3, "draws": draws}
 
 
 def build_site(report_dir, out_dir):

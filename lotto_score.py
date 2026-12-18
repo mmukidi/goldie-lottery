@@ -265,6 +265,16 @@ def format_weights(name, tuned=None):
     return "fixed"
 
 
+def _plan_lines(game, data_dir):
+    """Lines per drawing from the spending plan, using the stored jackpot."""
+    import lotto_report
+    try:
+        jack = (lotto_data.load_jackpots(data_dir).get("games") or {}).get(game) or {}
+        return lotto_report.spend_plan(jack.get("annuity"))["lines"]
+    except Exception:
+        return 1
+
+
 def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window=60):
     """Log the next draw for each game, if the cutoff is still open and nothing is logged.
 
@@ -300,14 +310,34 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
             tuned = predictor.tune(draws, cfg, target, days, learn_window)
             strategies.append((predictor.ADAPTIVE_NAME, predictor.make_adaptive(tuned)))
             notes[game] = predictor.learn_note(tuned)
+        # Each strategy's previous line, so the new one changes at least 2 numbers.
+        previous = {}
+        for row in sorted((r for r in existing if r["game"] == game), key=lambda r: r["target_date"]):
+            previous[row["strategy"]] = [int(x) for x in str(row["whites"]).split()]
         rows = []
-        for name, combo, bonus in predictor.joint_lines(history, cfg, [n for n, _ in strategies], tuned):
+        for name, combo, bonus in predictor.joint_lines(history, cfg, [n for n, _ in strategies], tuned, previous):
             rows.append({
                 "game": game, "target_date": target.isoformat(), "strategy": name,
                 "whites": " ".join(str(n) for n in sorted(combo)), "bonus": bonus,
                 "generated_at": _stamp(now), "version": LOG_VERSION,
                 "weights": format_weights(name, tuned),
             })
+        # A multi-line plan plays a key-number wheel built from the Consensus vote.
+        n_plan = _plan_lines(game, data_dir)
+        if n_plan >= 2:
+            import lotto_wheel
+            votes, bvotes = predictor.consensus_votes(history, cfg)
+            ranked = sorted(votes, key=lambda n: (-votes[n], n))
+            ranked_b = sorted(bvotes, key=lambda n: (-bvotes[n], n))
+            built = lotto_wheel.wheel(ranked, ranked_b, n_plan)
+            if built:
+                for name, (whites, bonus) in zip(lotto_wheel.wheel_names(len(built["lines"])), built["lines"]):
+                    rows.append({
+                        "game": game, "target_date": target.isoformat(), "strategy": name,
+                        "whites": " ".join(str(n) for n in sorted(whites)), "bonus": bonus,
+                        "generated_at": _stamp(now), "version": LOG_VERSION,
+                        "weights": "wheel: " + built["guarantee"],
+                    })
         whites, bonus = predictor.control_line(game, target, cfg)
         rows.append({
             "game": game, "target_date": target.isoformat(), "strategy": predictor.CONTROL_NAME,
@@ -532,9 +562,17 @@ def build_scorecard(data_dir, tuner_notes=None, include_tuner=True, now=None):
             "behind_days": behind,
         })
     import lotto_predictor as predictor
+    import lotto_closeness
+    closeness = {}
+    for game, cfg in GAMES.items():
+        mine = [row for row in scored if row["game"] == game
+                and (game != "megamillions" or row["target_date"] >= cfg["matrix_start"].isoformat())]
+        if mine:
+            closeness[game] = lotto_closeness.leaderboard(mine, cfg["whites"], cfg["bonus"])
     zs = [abs(row["z_whites"]) for row in strategies] + [abs(row["z_special"]) for row in strategies]
     return {
         "data": data_status,
+        "closeness": closeness,
         "strategies": strategies,
         "missed": missed,
         "pending": [{key: row.get(key, "") for key in ("game", "target_date", "strategy", "whites", "bonus")}
@@ -610,6 +648,22 @@ def render_markdown(card):
         elif card["max_abs_z"] is not None:
             lines.append(
                 f"The largest |z| on this card is **{card['max_abs_z']:.2f}**. Read it against the sample size above before treating it as a pattern. The adaptive tuner does not train on these logged lines.")
+    lines.extend(["", "## Closest strategies", ""])
+    lines.append("Closeness (0-100) has two parts. **Numbers** (0-60): exact matches, near misses (off by one) "
+                 "and the bonus ball. **Shape** (0-40): the odd/even and low/high split, the sum and the decades "
+                 "of the winning numbers. Only the number part can show a strategy beating luck; shape points "
+                 "come from building typical-looking lines, which every Goldie strategy does.")
+    labels = {game: cfg["label"] for game, cfg in GAMES.items()}
+    for game, board in (card.get("closeness") or {}).items():
+        lines.extend(["", f"### {labels[game]}", "",
+                      f"Random line: numbers {board['chance_numbers']}, shape {board['chance_shape']} "
+                      f"for a random line of typical shape (total {board['chance_mean']}).", "",
+                      "| Rank | Strategy | Draws | Total | Numbers | Shape | Last 10 | Best | Numbers vs luck |",
+                      "|---:|---|---:|---:|---:|---:|---:|---|---|"])
+        for i, row in enumerate(board["rows"], 1):
+            verdict = "fits chance" if abs(row["z"]) < card["z_bar"] else ("above chance" if row["z"] > 0 else "below chance")
+            lines.append(f"| {i} | {row['strategy']} | {row['draws']} | {row['avg']} | {row['numbers']} | {row['shape']} | "
+                         f"{row['recent_avg']} | {row['best']} on {row['best_date']} ({row['best_line']}) | {verdict} (z {row['z']:+.2f}) |")
     lines.extend(["", "## What we missed", ""])
     if not card["missed"]:
         lines.append("No scored draw yet, so there is nothing to compare.")

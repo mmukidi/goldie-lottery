@@ -1,4 +1,4 @@
-# Goldie picks → NC Lottery cart (version 4)
+# Goldie picks → NC Lottery cart (version 5)
 
 A small Chrome extension that adds the Goldie plan's lines, and your own numbers, to your NC Lottery cart. It never checks out: you review the cart and buy.
 
@@ -19,6 +19,8 @@ Open nclottery.com/powerball or nclottery.com/mega-millions. The **Goldie picks*
   - Paste several lines at once, one per row.
   - Mistakes are explained as you type, and Add stays off until every line is valid.
   - Your lines are ticked for this draw. With "Remember my numbers" on, they come back next time.
+- **Past year.** Under each of your lines: how it would have done over the past year of draws (best match, how often 2+ whites came up, and what it would have won against what it would have cost), using the site's prize table.
+- **Wheel.** When the plan plays a key-number wheel, the plan card shows its guarantee, for example "if any 2 of these 7 key numbers are drawn, at least one line holds both".
 - **Total.** A running count and cost, for example "Plan 1/1 · my numbers 1 → 2 lines, $4". It turns amber if the ticked plan lines differ from the plan.
 - **Power Play** (Powerball only): +$1 per line.
 - **Dry run.** Fills and checks the lines in NC Lottery's picker without adding them.

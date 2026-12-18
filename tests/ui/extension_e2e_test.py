@@ -24,7 +24,11 @@ FAKE = open(os.path.join(os.path.dirname(__file__), "fake_nc.js")).read()
 SRC = open(os.path.join(EXT, "filler.js")).read()
 
 
-def make_feed(pb_plan=1, mm_plan=1):
+PAST_PB = [["2026-12-16", [1, 12, 15, 28, 67], 16], ["2026-12-14", [1, 2, 49, 55, 56], 11],
+           ["2026-12-12", [19, 33, 51, 54, 55], 25], ["2026-12-10", [2, 4, 6, 40, 50], 13]]
+
+
+def make_feed(pb_plan=1, mm_plan=1, wheel=False):
     def game(name, label, date, price, annuity, lines, plan_n):
         return {"game": name, "label": label, "date": date, "cutoff": "10:00 PM ET",
                 "plan": {"lines_per_drawing": plan_n, "drawings": 1, "dates": [date], "price": price,
@@ -38,9 +42,17 @@ def make_feed(pb_plan=1, mm_plan=1):
         ("Formula (frequency + due + hot)", [4, 18, 51, 56, 57], 14), ("Balanced profile", [5, 11, 36, 59, 64], 12)]]
     mm = [{"strategy": n, "whites": w, "bonus": b} for n, w, b in [
         ("Adaptive (self-tuning)", [20, 33, 36, 39, 69], 12), ("Formula (frequency + due + hot)", [26, 30, 48, 49, 51], 16)]]
-    return lotto_site.picks_feed({"updated": "TEST", "upcoming": [
-        game("powerball", "Powerball", "2026-12-14", 2, 29e6, pb, pb_plan),
-        game("megamillions", "Mega Millions", "2026-12-15", 5, 60e6, mm, mm_plan)]})
+    if wheel:
+        pb = [{"strategy": f"Key-number wheel {i}/3", "whites": w, "bonus": b,
+               "weights": "wheel: Key numbers 03, 07, 19, 33, 44, 51, 61: if any 2 of them are drawn, at least one of these 3 lines holds all 2."}
+              for i, (w, b) in enumerate([([3, 7, 19, 33, 44], 9), ([3, 7, 51, 61, 19], 12), ([33, 44, 51, 61, 7], 14)], 1)] + pb
+    upcoming = [game("powerball", "Powerball", "2026-12-14", 2, 29e6, pb, pb_plan),
+                game("megamillions", "Mega Millions", "2026-12-15", 5, 60e6, mm, mm_plan)]
+    if wheel:
+        upcoming[0]["plan"]["play"] = pb[:3]
+        upcoming[0]["plan"]["lines_per_drawing"] = 3
+    return lotto_site.picks_feed({"updated": "TEST", "upcoming": upcoming,
+                                  "past_year": {"powerball": PAST_PB, "megamillions": []}})
 
 
 PAGE = "<!doctype html><html><body><h1>NC stand-in {path}</h1><a href='javascript:ng_fw.loadGame(500)'>Buy Online</a></body></html>"
@@ -174,7 +186,7 @@ def main():
         srv.raw_picks = srv.site_picks
 
         # ---- E5 newer logic on the site is used
-        srv.logic = SRC.replace("const LOGIC_VERSION = 4;", "const LOGIC_VERSION = 99;")
+        srv.logic = SRC.replace("const LOGIC_VERSION = 5;", "const LOGIC_VERSION = 99;")
         pg = open_page("/powerball")
         txt = panel_text(pg)
         check("E5 newer site logic is used", "logic v99 · from the site" in txt, txt[-120:])
@@ -236,6 +248,21 @@ def main():
         log = run_button(pg, "Add ticked lines to cart")
         check("E11 wrong draw date stops with nothing added", "next draw is 2026-12-16, but these picks are for 2026-12-14" in log and cart(pg) == [], log)
         pg.close()
+
+        # ---- E13 wheel note and past-year check
+        srv.site_picks = srv.raw_picks = json.dumps(make_feed(wheel=True))
+        pg = open_page("/powerball")
+        txt = panel_text(pg)
+        check("E13 plan card shows the wheel guarantee", "Wheel: Key numbers 03, 07, 19, 33, 44, 51, 61" in txt, txt[:400])
+        check("E13 the 3 wheel lines are ticked", pg.locator("#goldie-panel .gp-row:visible input:checked").count() == 3)
+        pg.locator("#goldie-panel textarea").fill("2 4 6 8 60 + 13")
+        pg.locator("#goldie-panel textarea").press("Enter")
+        past = pg.locator("#goldie-panel .gp-past").first.inner_text()
+        check("E13 past-year check under my numbers",
+              "Past year (4 draws): best 3 whites + Powerball on 2026-12-10" in past and "would have won $100 on $8" in past, past)
+        pg.evaluate("localStorage.clear()")
+        pg.close()
+        srv.site_picks = srv.raw_picks = json.dumps(make_feed())
 
         # ---- E12 Mega Millions
         pg = open_page("/mega-millions")

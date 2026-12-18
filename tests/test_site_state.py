@@ -64,9 +64,9 @@ class PicksFeedTests(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(out, "goldie-cart.js")))
             # the fallback copy the extension reads from the repo
             with open(os.path.join(reports, "picks.json")) as fh:
-                self.assertEqual(_json.load(fh)["version"], 2)
+                self.assertEqual(_json.load(fh)["version"], 3)
             with open(os.path.join(out, "picks.json")) as fh:
-                self.assertEqual(_json.load(fh)["version"], 2)
+                self.assertEqual(_json.load(fh)["version"], 3)
 
     def test_feed_marks_played_lines(self):
         feed = lotto_site.picks_feed({"updated": "now", **PAYLOAD})
