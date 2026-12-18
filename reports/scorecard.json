@@ -15,6 +15,194 @@
       "behind_days": 0
     }
   ],
+  "closeness": {
+    "powerball": {
+      "chance_mean": 27.31,
+      "chance_sd": 10.12,
+      "plain_random": 24.63,
+      "chance_numbers": 6.62,
+      "chance_shape": 20.59,
+      "rows": [
+        {
+          "strategy": "Balanced profile",
+          "draws": 6,
+          "avg": 29.3,
+          "recent_avg": 29.3,
+          "numbers": 4.2,
+          "shape": 25.1,
+          "best": 40.4,
+          "best_date": "2026-12-07",
+          "best_line": "3 18 36 57 64 + 14",
+          "z": -0.97
+        },
+        {
+          "strategy": "Hot streak (fast decay)",
+          "draws": 6,
+          "avg": 28.9,
+          "recent_avg": 28.9,
+          "numbers": 6,
+          "shape": 22.9,
+          "best": 40.5,
+          "best_date": "2026-12-12",
+          "best_line": "1 19 38 60 68 + 19",
+          "z": -0.25
+        },
+        {
+          "strategy": "Pattern match",
+          "draws": 1,
+          "avg": 28.5,
+          "recent_avg": 28.5,
+          "numbers": 10,
+          "shape": 18.5,
+          "best": 28.5,
+          "best_date": "2026-12-16",
+          "best_line": "1 19 44 51 60 + 19",
+          "z": 0.55
+        },
+        {
+          "strategy": "Adaptive (self-tuning)",
+          "draws": 5,
+          "avg": 27.5,
+          "recent_avg": 27.5,
+          "numbers": 2.4,
+          "shape": 25.1,
+          "best": 38.1,
+          "best_date": "2026-12-14",
+          "best_line": "3 21 42 44 58 + 23",
+          "z": -1.53
+        },
+        {
+          "strategy": "Pair affinity",
+          "draws": 6,
+          "avg": 24.5,
+          "recent_avg": 24.5,
+          "numbers": 4,
+          "shape": 20.5,
+          "best": 31.0,
+          "best_date": "2026-12-16",
+          "best_line": "13 14 16 41 65 + 3",
+          "z": -1.04
+        },
+        {
+          "strategy": "Overdue gaps",
+          "draws": 6,
+          "avg": 24.4,
+          "recent_avg": 24.4,
+          "numbers": 4.5,
+          "shape": 19.9,
+          "best": 38.7,
+          "best_date": "2026-12-07",
+          "best_line": "10 20 30 59 63 + 26",
+          "z": -0.84
+        },
+        {
+          "strategy": "Formula (frequency + due + hot)",
+          "draws": 6,
+          "avg": 24.1,
+          "recent_avg": 24.1,
+          "numbers": 5.3,
+          "shape": 18.8,
+          "best": 36.0,
+          "best_date": "2026-12-14",
+          "best_line": "4 18 51 56 57 + 14",
+          "z": -0.51
+        },
+        {
+          "strategy": "Random quick pick (control)",
+          "draws": 1,
+          "avg": 17.1,
+          "recent_avg": 17.1,
+          "numbers": 0,
+          "shape": 17.1,
+          "best": 17.1,
+          "best_date": "2026-12-16",
+          "best_line": "17 20 35 48 63 + 13",
+          "z": -1.07
+        }
+      ]
+    },
+    "megamillions": {
+      "chance_mean": 27.29,
+      "chance_sd": 10.05,
+      "plain_random": 24.62,
+      "chance_numbers": 6.59,
+      "chance_shape": 20.65,
+      "rows": [
+        {
+          "strategy": "Pair affinity",
+          "draws": 4,
+          "avg": 36.0,
+          "recent_avg": 36.0,
+          "numbers": 9,
+          "shape": 26.9,
+          "best": 47.1,
+          "best_date": "2026-12-15",
+          "best_line": "5 13 25 52 68 + 6",
+          "z": 0.79
+        },
+        {
+          "strategy": "Hot streak (fast decay)",
+          "draws": 4,
+          "avg": 35.9,
+          "recent_avg": 35.9,
+          "numbers": 10.5,
+          "shape": 25.4,
+          "best": 49.1,
+          "best_date": "2026-12-11",
+          "best_line": "10 33 42 45 49 + 21",
+          "z": 1.28
+        },
+        {
+          "strategy": "Balanced profile",
+          "draws": 4,
+          "avg": 34.4,
+          "recent_avg": 34.4,
+          "numbers": 5.2,
+          "shape": 29.2,
+          "best": 39.6,
+          "best_date": "2026-12-08",
+          "best_line": "13 30 36 49 51 + 12",
+          "z": -0.44
+        },
+        {
+          "strategy": "Overdue gaps",
+          "draws": 4,
+          "avg": 32.0,
+          "recent_avg": 32.0,
+          "numbers": 8,
+          "shape": 24.1,
+          "best": 37.8,
+          "best_date": "2026-12-15",
+          "best_line": "1 9 47 50 60 + 9",
+          "z": 0.46
+        },
+        {
+          "strategy": "Adaptive (self-tuning)",
+          "draws": 3,
+          "avg": 25.6,
+          "recent_avg": 25.6,
+          "numbers": 6,
+          "shape": 19.6,
+          "best": 36.3,
+          "best_date": "2026-12-11",
+          "best_line": "20 33 36 39 69 + 12",
+          "z": -0.17
+        },
+        {
+          "strategy": "Formula (frequency + due + hot)",
+          "draws": 4,
+          "avg": 23.0,
+          "recent_avg": 23.0,
+          "numbers": 5.5,
+          "shape": 17.5,
+          "best": 28.3,
+          "best_date": "2026-12-08",
+          "best_line": "10 30 33 48 49 + 12",
+          "z": -0.36
+        }
+      ]
+    }
+  },
   "strategies": [
     {
       "draws": 1,

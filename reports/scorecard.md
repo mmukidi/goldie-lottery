@@ -33,6 +33,38 @@ Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Mill
 Across every scored line: **$5** in base prizes against **$189** in ticket cost.
 The largest |z| on this card is **2.09**, under the 2.91 bar. That is what chance looks like on this sample.
 
+## Closest strategies
+
+Closeness (0-100) has two parts. **Numbers** (0-60): exact matches, near misses (off by one) and the bonus ball. **Shape** (0-40): the odd/even and low/high split, the sum and the decades of the winning numbers. Only the number part can show a strategy beating luck; shape points come from building typical-looking lines, which every Goldie strategy does.
+
+### Powerball
+
+Random line: numbers 6.62, shape 20.59 for a random line of typical shape (total 27.31).
+
+| Rank | Strategy | Draws | Total | Numbers | Shape | Last 10 | Best | Numbers vs luck |
+|---:|---|---:|---:|---:|---:|---:|---|---|
+| 1 | Balanced profile | 6 | 29.3 | 4.2 | 25.1 | 29.3 | 40.4 on 2026-12-07 (3 18 36 57 64 + 14) | fits chance (z -0.97) |
+| 2 | Hot streak (fast decay) | 6 | 28.9 | 6 | 22.9 | 28.9 | 40.5 on 2026-12-12 (1 19 38 60 68 + 19) | fits chance (z -0.25) |
+| 3 | Pattern match | 1 | 28.5 | 10 | 18.5 | 28.5 | 28.5 on 2026-12-16 (1 19 44 51 60 + 19) | fits chance (z +0.55) |
+| 4 | Adaptive (self-tuning) | 5 | 27.5 | 2.4 | 25.1 | 27.5 | 38.1 on 2026-12-14 (3 21 42 44 58 + 23) | fits chance (z -1.53) |
+| 5 | Pair affinity | 6 | 24.5 | 4 | 20.5 | 24.5 | 31.0 on 2026-12-16 (13 14 16 41 65 + 3) | fits chance (z -1.04) |
+| 6 | Overdue gaps | 6 | 24.4 | 4.5 | 19.9 | 24.4 | 38.7 on 2026-12-07 (10 20 30 59 63 + 26) | fits chance (z -0.84) |
+| 7 | Formula (frequency + due + hot) | 6 | 24.1 | 5.3 | 18.8 | 24.1 | 36.0 on 2026-12-14 (4 18 51 56 57 + 14) | fits chance (z -0.51) |
+| 8 | Random quick pick (control) | 1 | 17.1 | 0 | 17.1 | 17.1 | 17.1 on 2026-12-16 (17 20 35 48 63 + 13) | fits chance (z -1.07) |
+
+### Mega Millions
+
+Random line: numbers 6.59, shape 20.65 for a random line of typical shape (total 27.29).
+
+| Rank | Strategy | Draws | Total | Numbers | Shape | Last 10 | Best | Numbers vs luck |
+|---:|---|---:|---:|---:|---:|---:|---|---|
+| 1 | Pair affinity | 4 | 36.0 | 9 | 26.9 | 36.0 | 47.1 on 2026-12-15 (5 13 25 52 68 + 6) | fits chance (z +0.79) |
+| 2 | Hot streak (fast decay) | 4 | 35.9 | 10.5 | 25.4 | 35.9 | 49.1 on 2026-12-11 (10 33 42 45 49 + 21) | fits chance (z +1.28) |
+| 3 | Balanced profile | 4 | 34.4 | 5.2 | 29.2 | 34.4 | 39.6 on 2026-12-08 (13 30 36 49 51 + 12) | fits chance (z -0.44) |
+| 4 | Overdue gaps | 4 | 32.0 | 8 | 24.1 | 32.0 | 37.8 on 2026-12-15 (1 9 47 50 60 + 9) | fits chance (z +0.46) |
+| 5 | Adaptive (self-tuning) | 3 | 25.6 | 6 | 19.6 | 25.6 | 36.3 on 2026-12-11 (20 33 36 39 69 + 12) | fits chance (z -0.17) |
+| 6 | Formula (frequency + due + hot) | 4 | 23.0 | 5.5 | 17.5 | 23.0 | 28.3 on 2026-12-08 (10 30 33 48 49 + 12) | fits chance (z -0.36) |
+
 ## What we missed
 
 ### Powerball 2026-12-16
