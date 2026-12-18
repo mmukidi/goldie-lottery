@@ -107,6 +107,37 @@ python3 -m http.server 8765 --directory site
 
 The site publishes `picks.json` with the next draw's lines for each game. The Chrome extension in `extension/` reads it on nclottery.com's Powerball and Mega Millions pages and adds the ticked lines to your cart. It never checks out. See `extension/README.md` to install it.
 
+## Better suggestions (December 2026)
+
+- **Closeness score (0-100)** on the scorecard and the site.
+  - **Numbers part (0-60):** exact matches, near misses (off by one) and the bonus ball. It is compared with a random line (chance about 6.6), and only this part can show a strategy beating luck.
+  - **Shape part (0-40):** the odd/even and low/high split, the sum and the decades of the winning numbers. It is compared with a random line of the same typical shape (about 20.6). Every Goldie strategy builds typical-looking lines, so shape points are earned by design.
+  - See `lotto_closeness.py`.
+- **Consensus vote** is a new strategy, played second after Pattern match. Every strategy ranks all the numbers and each number collects Borda votes. The line uses the top vote-getters that best fit the shape of recent draws.
+- **Key-number wheel** (`lotto_wheel.py`). When the jackpot plan plays 2 or more lines, the lines come from the Consensus vote's top numbers, arranged so that small groups of them share a line:
+  - 3 lines: 7 key numbers, and any 2 drawn sit on one line.
+  - 4 lines: 6 keys with any 3 drawn on one line, or 8 keys with any 2.
+  - 5 lines: 7 keys, and any 3 drawn sit on one line.
+  - 2 lines can't guarantee anything: the best is 14 of 15 pairs from 6 keys. A wheel is played only when its size matches the plan.
+- **Freshness rule.** Each strategy's line changes at least 2 numbers from its previous line. Before this, the Dec 19 Powerball lines were identical to Dec 16's.
+- **Fewer co-winners.** Among lines whose value is within 2% of the best, the one with the fewest popular patterns wins: birthdays, 7 or 11, rows of multiples of 5, runs, even spacing, shared last digits, a past winning line. It doesn't change the odds, only how many people would share a prize.
+- **Past-year check for your numbers.** `picks.json` now carries the last year of draws and the prize table. The extension shows under each of your lines how it would have done over the past year.
+
+Walk-forward backtest, every draw since October 2015 (Powerball, 1,407 draws) and since April 2025 (Mega Millions, 137 draws), one line per strategy per draw:
+
+| Powerball | White matches (chance 0.362) | Number closeness (chance 6.62) | Shape (typical random 20.6) |
+|---|---|---|---|
+| Pattern match | 0.381 | 7.04 (z +2.5) | 20.1 |
+| Balanced profile | 0.372 | 7.00 (z +2.3) | 23.2 |
+| Hot streak | 0.376 | 6.86 (z +1.4) | 20.6 |
+| Consensus vote | 0.362 | 6.85 (z +1.4) | 20.6 |
+| Formula | 0.370 | 6.80 (z +1.1) | 20.6 |
+| Pair affinity | 0.353 | 6.65 (z +0.2) | 20.2 |
+| Overdue gaps | 0.360 | 6.35 (z -1.7) | 20.6 |
+| Random line | 0.345 | 6.49 | 18.1 |
+
+With 16 strategy tests across the two games, none clears the corrected bar (about z 3). Every strategy is consistent with chance.
+
 ## Patterns
 
 `lotto_patterns.py` scans the last 10, 25, 50 and 100 draws of each game for:

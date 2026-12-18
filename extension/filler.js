@@ -16,7 +16,7 @@
   "use strict";
 
   const SITE = "https://mmukidi.github.io/goldie-lottery";
-  const LOGIC_VERSION = 4;
+  const LOGIC_VERSION = 5;
 
   // ---------------------------------------------------------------- page check + loader
   const PATH = location.pathname.toLowerCase();
@@ -336,6 +336,38 @@
     catch (e) { /* ignore */ }
   }
 
+  /**
+   * How a line would have done on every draw of the past year, using the site's
+   * prize table. Returns null when there is no history.
+   */
+  function pastYear(line, draw) {
+    const hist = (draw && draw.past_year) || [];
+    const prizes = (draw && draw.prizes) || [];
+    if (!hist.length || !prizes.length) return null;
+    const mine = new Set(line.whites);
+    let won = 0, wins = 0, jackpots = 0, best = null, twoPlus = 0;
+    for (const [date, whites, bonus] of hist) {
+      const w = whites.filter((n) => mine.has(n)).length;
+      const b = bonus === line.bonus;
+      if (w >= 2) twoPlus++;
+      const tier = prizes.find((p) => p.whites === w && p.bonus === b);
+      if (tier) { wins++; if (tier.amount == null) jackpots++; else won += tier.amount; }
+      const rank = w * 2 + (b ? 1 : 0);
+      if (!best || rank > best.rank || (rank === best.rank && date > best.date)) best = { rank, w, b, date };
+    }
+    const price = (draw.plan && draw.plan.price) || (GAME === "megamillions" ? 5 : 2);
+    return { draws: hist.length, wins, won, jackpots, twoPlus, best, cost: hist.length * price };
+  }
+  function pastYearText(r) {
+    if (!r) return "";
+    const best = r.best && (r.best.w || r.best.b)
+      ? `best ${r.best.w} white${r.best.w === 1 ? "" : "s"}${r.best.b ? ` + ${BONUS}` : ""} on ${r.best.date}`
+      : "never matched a number";
+    const money = r.jackpots ? `a JACKPOT plus $${r.won}` : `$${r.won.toLocaleString()}`;
+    return `Past year (${r.draws} draws): ${best}; 2+ whites ${r.twoPlus}×; ` +
+      `would have won ${money} on $${r.cost.toLocaleString()} of tickets.`;
+  }
+
   // ---------------------------------------------------------------- the panel
   let logBox;
   function log(text) {
@@ -371,6 +403,8 @@
   #goldie-panel .gp-plan{background:#f5f5f4;border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:8px}
   #goldie-panel .gp-plan b{font-size:13px}
   #goldie-panel .gp-plan.gp-error{background:#fef2f2}
+  #goldie-panel .gp-wheel{color:#065f46;margin:2px 0}
+  #goldie-panel .gp-past{display:block;font-size:11px;color:#57534e;margin-top:1px}
   #goldie-panel .gp-muted{color:#78716c;font-size:11px}
   #goldie-panel .gp-warn{color:#92400e}
   #goldie-panel h4{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#57534e}
@@ -449,6 +483,7 @@
       if ((plan.drawings || 1) > 1 && (plan.dates || []).length > 1) {
         card.appendChild(el("div", "gp-warn", `The plan also covers ${plan.dates.slice(1).join(", ")}. Those picks are logged on their own day; run this again then.`));
       }
+      if (plan.wheel) card.appendChild(el("div", "gp-wheel", `Wheel: ${plan.wheel}`));
       if ((plan.order || []).length) card.appendChild(el("div", "gp-muted", `Order: ${plan.order.join(" → ")}`));
       card.appendChild(el("div", "gp-muted", `Sales close ${draw.cutoff || "10:00 PM ET"}.`));
     }
@@ -513,6 +548,10 @@
       text.appendChild(balls(line));
       const name = kind === "mine" ? "My numbers" : `${line.strategy}${line.played ? ` · plan #${line.rank}` : ""}`;
       text.appendChild(el("span", "gp-name", name));
+      if (kind === "mine") {
+        const past = pastYearText(pastYear(line, draw));
+        if (past) text.appendChild(el("span", "gp-past", past));
+      }
       row.appendChild(text);
       const entryRef = [cb, line, kind, row];
       if (kind === "mine") {
@@ -615,7 +654,7 @@
     dry.onclick = () => startRun(true);
   }
 
-  window.goldieFill = { request, run, openPicker, fillBatch, addBatch, cartLines, batches, closeEverything, parseLine, parseMany, LOGIC_VERSION };
+  window.goldieFill = { request, pastYear, run, openPicker, fillBatch, addBatch, cartLines, batches, closeEverything, parseLine, parseMany, LOGIC_VERSION };
   buildPanel();
   }
 })();

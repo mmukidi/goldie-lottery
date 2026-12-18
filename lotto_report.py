@@ -26,7 +26,12 @@ HONESTY = (
 # Under $100M: 1 drawing, 1 line. $100–200M: 1 drawing, 2 lines.
 # $200–500M: 2 drawings, 2 lines. $500M and up: 3 drawings, 3 lines.
 LINE_PRIORITY = [
+    "Key-number wheel 1/5", "Key-number wheel 2/5", "Key-number wheel 3/5", "Key-number wheel 4/5", "Key-number wheel 5/5",
+    "Key-number wheel 1/4", "Key-number wheel 2/4", "Key-number wheel 3/4", "Key-number wheel 4/4",
+    "Key-number wheel 1/3", "Key-number wheel 2/3", "Key-number wheel 3/3",
+    "Key-number wheel 1/2", "Key-number wheel 2/2",
     "Pattern match",
+    "Consensus vote",
     "Adaptive (self-tuning)",
     "Formula (frequency + due + hot)",
     "Balanced profile",
@@ -93,6 +98,10 @@ def format_pot(amount):
 
 
 def choose_lines(lines, count):
+    # A logged key-number wheel is used only when its size matches the plan; a partial
+    # wheel would break its guarantee.
+    lines = [row for row in lines if not row["strategy"].startswith("Key-number wheel")
+             or row["strategy"].endswith(f"/{count}")]
     by_name = {row["strategy"]: row for row in lines}
     ordered = [by_name[name] for name in LINE_PRIORITY if name in by_name]
     seen = {row["strategy"] for row in ordered}
@@ -220,6 +229,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
     import lotto_predictor as predictor
     start = predictor.default_start(clock)
     latest, results, upcoming, recent, heat, patterns = [], [], [], [], [], []
+    past_year = {}
     for game, cfg in GAMES.items():
         details = load_details(game, data_dir)
         if details:
@@ -297,6 +307,10 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
             "bonus": lotto_heat.number_heat(
                 [(draw["date"], [draw["bonus"]]) for draw in details], cfg["bonus"], 1, as_of),
         })
+        # The last year of draws, for the extension's "how would my numbers have done" check.
+        year_ago = clock.date() - dt.timedelta(days=365)
+        past_year[game] = [[draw["date"].isoformat(), list(draw["whites"]), int(draw["bonus"])]
+                           for draw in details if draw["date"] >= year_ago]
         pattern_H = [(draw["whites"], draw["bonus"]) for draw in details]
         if len(pattern_H) >= 10:
             found = lotto_patterns.find_patterns(pattern_H, cfg["whites"], cfg["bonus"])
@@ -351,6 +365,8 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         "z_bar": scorecard.get("z_bar", lotto_score.Z_BAR),
         "z_adopt": scorecard.get("z_adopt", lotto_score.Z_BAR),
         "missed": scorecard.get("missed") or [],
+        "closeness": scorecard.get("closeness") or {},
+        "past_year": past_year,
         "tuner": scorecard.get("tuner") or {},
         "site_url": SITE_URL,
     }

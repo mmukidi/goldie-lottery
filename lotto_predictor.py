@@ -188,9 +188,50 @@ def s_pattern(H, cfg):
     return whites, bonus
 
 PATTERN_NAME = "Pattern match"
+CONSENSUS_NAME = "Consensus vote"
+VOTERS = ["Pattern match", "Formula (frequency + due + hot)", "Balanced profile", "Overdue gaps",
+          "Hot streak (fast decay)", "Pair affinity"]
+
+
+def consensus_votes(H, cfg):
+    """Borda votes: each strategy ranks every number; a number gets (pool - rank) points
+    from each. Returns (white votes, bonus votes)."""
+    white, bonus = Counter(), Counter()
+    for name in VOTERS:
+        ws, bonus_of, _value, _limit, _tie = _profile(name, H, cfg, None)
+        for rank, n in enumerate(sorted(ws, key=lambda x: (-ws[x], x))):
+            white[n] += cfg["whites"] - rank
+        bs = bonus_of(())
+        if any(bs.values()):
+            for rank, n in enumerate(sorted(bs, key=lambda x: (-bs[x], x))):
+                bonus[n] += cfg["bonus"] - rank
+    return ({n: white.get(n, 0) for n in range(1, cfg["whites"] + 1)},
+            {n: bonus.get(n, 0) for n in range(1, cfg["bonus"] + 1)})
+
+
+def _consensus_profile(H, cfg):
+    import lotto_patterns
+    votes, bvotes = consensus_votes(H, cfg)
+    prof = lotto_patterns.profile(H, cfg["whites"], cfg["bonus"])
+    top = max(votes.values()) or 1
+    # Votes first; the recent-pattern fit breaks near ties (one fit point ~ 4% of a top vote).
+    return (votes, (lambda combo: bvotes),
+            (lambda c: sum(votes[x] for x in c) / top + 0.2 * lotto_patterns.fit(c, prof)), 18, False)
+
+
+def s_consensus(H, cfg):
+    """Numbers most strategies agree on, shaped like recent draws."""
+    ws, bonus_of, value, limit, _ = _consensus_profile(H, cfg)
+    lo, hi = sum_band(H)
+    cands = sorted(ws, key=lambda n: (-ws[n], n))[:limit]
+    combo = best_combo(cands, value, lo, hi, cfg["whites"]) or sorted(cands[:5])
+    bs = bonus_of(combo)
+    return list(combo), max(bs, key=lambda n: (bs[n], -n))
+
 
 STRATEGIES = [
     (PATTERN_NAME, s_pattern),
+    (CONSENSUS_NAME, s_consensus),
     ("Formula (frequency + due + hot)", s_formula),
     ("Balanced profile", s_balanced),
     ("Overdue gaps", s_overdue),
@@ -198,6 +239,7 @@ STRATEGIES = [
     ("Pair affinity", s_pairs),
 ]
 STRATEGY_HELP = {
+    "Consensus vote": "Every strategy ranks all the numbers; each number collects votes (Borda count). The line uses the top vote-getters that best fit the shape of recent draws.",
     "Pattern match": "Fits what the last 25 draws mostly looked like (odd/even, low/high, sum, consecutive pair or not, repeats from the last draw, decades, shared last digits), using numbers strong in the last 10/25/50/100 draws, numbers that tend to follow the latest draw's numbers, and recurring pairs.",
     "Formula (frequency + due + hot)": "45% frequency + 25% due + 30% hot-streak score; best combo passing shape filters.",
     "Balanced profile": "Frequent numbers; most decade variety, sum near the median.",
@@ -318,6 +360,7 @@ def make_adaptive(tuned):
 # combo. Balanced, overdue, hot, and pairs follow, each with its own objective.
 JOINT_PRIORITY = [
     "Pattern match",
+    "Consensus vote",
     ADAPTIVE_NAME,
     "Formula (frequency + due + hot)",
     "Balanced profile",
@@ -325,6 +368,44 @@ JOINT_PRIORITY = [
     "Hot streak (fast decay)",
     "Pair affinity",
 ]
+
+LUCKY = (7, 11)
+
+
+def popularity_flags(combo, pool, previous=()):
+    """Patterns many players pick. A line with fewer flags is less likely to share a jackpot.
+    Same odds of winning; this only matters for how many people would split a prize."""
+    c = sorted(combo)
+    flags = []
+    low = sum(1 for x in c if x <= 31)
+    if low >= 4:
+        flags.append(f"{low} numbers 31 or under (birthdays)")
+    flags.extend(f"has {x}" for x in LUCKY if x in c)
+    if sum(1 for x in c if x % 5 == 0) >= 3:
+        flags.append("3+ multiples of 5")
+    run = best = 1
+    for a, b in zip(c, c[1:]):
+        run = run + 1 if b - a == 1 else 1
+        best = max(best, run)
+    if best >= 3:
+        flags.append(f"run of {best}")
+    d = [b - a for a, b in zip(c, c[1:])]
+    if any(d[i] == d[i + 1] == d[i + 2] for i in range(2)):
+        flags.append("evenly spaced")
+    if max(Counter(x % 10 for x in c).values()) >= 3:
+        flags.append("3+ same last digit")
+    if max(Counter((x - 1) // 10 for x in c).values()) >= 4:
+        flags.append("4+ in one decade")
+    if set(c) in [set(p) for p in previous]:
+        flags.append("a past winning line")
+    return flags
+
+
+# A logged line must change at least this many numbers from the same strategy's previous line.
+FRESH_CHANGES = 2
+# Among lines within this share of the best value, prefer the one with fewer popularity flags.
+POPULAR_TOLERANCE = 0.02
+
 
 def _passes(combo, lo, hi, pool, level):
     """Shape filters, loosened one constraint at a time. Level 5 is any 5 distinct numbers."""
@@ -343,28 +424,46 @@ def _passes(combo, lo, hi, pool, level):
         return False
     return True
 
-def _best_in(cands, value, lo, hi, pool, level):
-    best, bv = None, -1e18
+def _best_in(cands, value, lo, hi, pool, level, previous=None, past=()):
+    """Best combo at this filter level.
+
+    previous: the strategy's last logged line; a combo sharing more than
+      5 - FRESH_CHANGES numbers with it is skipped, so lines don't go stale.
+    Among combos whose value is within POPULAR_TOLERANCE of the best, the one with
+    the fewest popularity flags wins (fewer people would share a prize).
+    """
     if len(cands) < 5:
         return None
+    keep = 5 - FRESH_CHANGES
+    prev = set(previous or ())
+    scored = []
     for combo in itertools.combinations(cands, 5):
         if not _passes(combo, lo, hi, pool, level):
             continue
-        v = value(combo)
-        if best is None or v > bv:
-            best, bv = tuple(sorted(combo)), v
-    return best
+        if prev and len(prev & set(combo)) > keep:
+            continue
+        scored.append((value(combo), tuple(sorted(combo))))
+    if not scored:
+        return None
+    top = max(v for v, _ in scored)
+    low = min(v for v, _ in scored)
+    cutoff = top - POPULAR_TOLERANCE * max(abs(top - low), 1e-9)
+    near = [(v, c) for v, c in scored if v >= cutoff]
+    near.sort(key=lambda vc: (len(popularity_flags(vc[1], pool, past)), -vc[0], vc[1]))
+    return near[0][1]
 
-def _select_whites(scores, value, limit, lo, hi, pool, blocked):
-    """Best remaining combo. Filters loosen before a white ball may repeat."""
+def _select_whites(scores, value, limit, lo, hi, pool, blocked, previous=None, past=()):
+    """Best remaining combo. Filters loosen before a white ball may repeat;
+    the freshness rule is dropped only if nothing else fits."""
     ranked = sorted(scores, key=lambda n: (-scores[n], n))
     unused = [n for n in ranked if n not in blocked]
-    for level in range(6):
-        width = limit if level == 0 else min(len(unused), max(limit, 12) + level * 4)
-        width = min(len(unused), max(width, 5), 26)
-        found = _best_in(unused[:width], value, lo, hi, pool, level)
-        if found:
-            return found
+    for prev in ((previous, None) if previous else (None,)):
+        for level in range(6):
+            width = limit if level == 0 else min(len(unused), max(limit, 12) + level * 4)
+            width = min(len(unused), max(width, 5), 26)
+            found = _best_in(unused[:width], value, lo, hi, pool, level, prev, past)
+            if found:
+                return found
     chosen = []
     for n in unused + ranked:
         if n in chosen:
@@ -435,6 +534,8 @@ def _pattern_profile(H, cfg):
 def _profile(name, H, cfg, tuned):
     if name == "Pattern match":
         return _pattern_profile(H, cfg)
+    if name == CONSENSUS_NAME:
+        return _consensus_profile(H, cfg)
     if name in (ADAPTIVE_NAME, "Formula (frequency + due + hot)"):
         if name == ADAPTIVE_NAME and tuned:
             return _formula_profile(H, cfg, tuned["whites"]["params"], tuned["bonus"]["params"])
@@ -449,14 +550,18 @@ def _profile(name, H, cfg, tuned):
         return _pairs_profile(H, cfg)
     raise KeyError(name)
 
-def joint_lines(H, cfg, names, tuned=None):
+def joint_lines(H, cfg, names, tuned=None, previous=None):
     """One line per name, spread across the pool.
 
     Whites are not shared, and each line gets a different bonus ball, as long
     as the pool allows it. A strategy keeps its own ranking and takes the best
     combo still available. Shape filters loosen before any number is repeated.
+    previous: {strategy: last logged whites}; each line changes at least
+    FRESH_CHANGES numbers from it. Near-equal lines prefer fewer popular patterns.
     Backtests do not call this.
     """
+    previous = previous or {}
+    past = [tuple(sorted(w)) for w, _ in H]
     lo, hi = sum_band(H)
     order = [name for name in JOINT_PRIORITY if name in names]
     order.extend(name for name in names if name not in order)
@@ -464,7 +569,7 @@ def joint_lines(H, cfg, names, tuned=None):
     picked = {}
     for name in order:
         ws, bonus_of, value, limit, high_tie = _profile(name, H, cfg, tuned)
-        combo = _select_whites(ws, value, limit, lo, hi, cfg["whites"], used_w)
+        combo = _select_whites(ws, value, limit, lo, hi, cfg["whites"], used_w, previous.get(name), past)
         bonus = _select_bonus(bonus_of(combo), used_b, high_tie)
         picked[name] = (list(combo), int(bonus))
         used_w.update(combo)
