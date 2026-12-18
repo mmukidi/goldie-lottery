@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Friday, December 18, 2026, 8:52 AM ET
+Last updated: Friday, December 18, 2026, 1:55 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -14,7 +14,7 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 Saturday, December 19, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$60 million**. Cash value about $25.7 million.
+Advertised jackpot **$60 million**. Cash value about $25.3 million.
 
 v3 · coverage · results through 2026-12-16 · collecting 0/200 · weekly limit $20 across both games. 5 distinct whites, 0 repeats, 1 special balls. Any prize 4.0214% · jackpot 1 in 292,201,338. No proven predictive advantage.
 Planned cost for this draw **$2**.

@@ -1,5 +1,5 @@
 {
- "updated": "Friday, December 18, 2026, 8:52 AM ET",
+ "updated": "Friday, December 18, 2026, 1:55 PM ET",
  "version": 3,
  "draws": [
   {
@@ -25,7 +25,7 @@
     "price": 2,
     "cost_next_draw": 2,
     "jackpot": "$60 million",
-    "cash": "$25.7 million",
+    "cash": "$25.3 million",
     "jackpot_known": true,
     "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-16 \u00b7 collecting 0/200",
     "order": [
