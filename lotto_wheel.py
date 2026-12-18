@@ -1,12 +1,7 @@
 """Key-number wheels: spread a few strong numbers over the plan's lines in a set pattern.
 
-When the plan plays several lines, choosing "key numbers" (the Consensus vote's top
-numbers) and arranging them so that small groups of them always share a line turns
-"close" into small wins more often than unrelated lines. It does not change the odds
-of any one line, and it is not a promise of a prize.
-
-What a wheel can guarantee depends on the number of lines (checked by search, see
-tests/test_wheel.py):
+A wheel concentrates exposure. Covering a pair does not imply a prize.
+Two matching whites without a matching bonus pay zero in both games.
 
   2 lines: no full guarantee. 6 keys, two lines sharing 4: 14 of the 15 pairs share a line.
   3 lines: 7 keys. If any 2 of the 7 are drawn, one line holds both.
