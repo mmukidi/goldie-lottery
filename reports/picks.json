@@ -1,5 +1,5 @@
 {
- "updated": "Thursday, December 17, 2026, 10:35 PM ET",
+ "updated": "Thursday, December 17, 2026, 11:31 PM ET",
  "version": 3,
  "draws": [
   {
@@ -8,21 +8,27 @@
    "date": "2026-12-19",
    "draw_at": "2026-12-19T22:59:00-05:00",
    "cutoff": "10:00 PM ET",
+   "coverage": {
+    "whites": 0,
+    "bonuses": 0,
+    "repeated_whites": 0,
+    "any_prize": 0.0,
+    "jackpot": 0.0
+   },
+   "weekly_limit": 20,
    "plan": {
-    "lines": 1,
+    "lines": 0,
     "drawings": 1,
     "dates": [
      "2026-12-19"
     ],
     "price": 2,
-    "cost_next_draw": 2,
+    "cost_next_draw": 0,
     "jackpot": "$60 million",
     "cash": "$25.7 million",
     "jackpot_known": true,
-    "rule": "Jackpot under $100 million: 1 line on the next drawing.",
-    "order": [
-     "Pattern match"
-    ],
+    "rule": "Archived legacy set \u00b7 input date unverified",
+    "order": [],
     "wheel": null
    },
    "past_year": [
@@ -1810,112 +1816,7 @@
      "amount": 4
     }
    ],
-   "lines": [
-    {
-     "strategy": "Pattern match",
-     "whites": [
-      1,
-      19,
-      44,
-      51,
-      60
-     ],
-     "bonus": 19,
-     "played": true,
-     "rank": 1
-    },
-    {
-     "strategy": "Formula (frequency + due + hot)",
-     "whites": [
-      5,
-      18,
-      42,
-      55,
-      58
-     ],
-     "bonus": 14,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Balanced profile",
-     "whites": [
-      6,
-      27,
-      36,
-      48,
-      57
-     ],
-     "bonus": 12,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Overdue gaps",
-     "whites": [
-      10,
-      20,
-      30,
-      59,
-      63
-     ],
-     "bonus": 26,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Hot streak (fast decay)",
-     "whites": [
-      2,
-      33,
-      38,
-      49,
-      68
-     ],
-     "bonus": 25,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Pair affinity",
-     "whites": [
-      13,
-      14,
-      16,
-      41,
-      65
-     ],
-     "bonus": 3,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Adaptive (self-tuning)",
-     "whites": [
-      3,
-      4,
-      21,
-      56,
-      64
-     ],
-     "bonus": 23,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Random quick pick (control)",
-     "whites": [
-      39,
-      42,
-      51,
-      61,
-      62
-     ],
-     "bonus": 13,
-     "played": false,
-     "rank": null
-    }
-   ]
+   "lines": []
   },
   {
    "game": "megamillions",
@@ -1923,21 +1824,27 @@
    "date": "2026-12-18",
    "draw_at": "2026-12-18T23:00:00-05:00",
    "cutoff": "10:00 PM ET",
+   "coverage": {
+    "whites": 0,
+    "bonuses": 0,
+    "repeated_whites": 0,
+    "any_prize": 0.0,
+    "jackpot": 0.0
+   },
+   "weekly_limit": 20,
    "plan": {
-    "lines": 1,
+    "lines": 0,
     "drawings": 1,
     "dates": [
      "2026-12-18"
     ],
     "price": 5,
-    "cost_next_draw": 5,
+    "cost_next_draw": 0,
     "jackpot": "$70 million",
     "cash": "$29.6 million",
     "jackpot_known": true,
-    "rule": "Jackpot under $100 million: 1 line on the next drawing.",
-    "order": [
-     "Pattern match"
-    ],
+    "rule": "Archived legacy set \u00b7 input date unverified",
+    "order": [],
     "wheel": null
    },
    "past_year": [
@@ -3142,112 +3049,7 @@
      "amount": 5
     }
    ],
-   "lines": [
-    {
-     "strategy": "Pattern match",
-     "whites": [
-      10,
-      19,
-      33,
-      42,
-      49
-     ],
-     "bonus": 21,
-     "played": true,
-     "rank": 1
-    },
-    {
-     "strategy": "Formula (frequency + due + hot)",
-     "whites": [
-      5,
-      13,
-      36,
-      63,
-      68
-     ],
-     "bonus": 16,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Balanced profile",
-     "whites": [
-      11,
-      22,
-      34,
-      47,
-      62
-     ],
-     "bonus": 17,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Overdue gaps",
-     "whites": [
-      1,
-      20,
-      39,
-      50,
-      69
-     ],
-     "bonus": 9,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Hot streak (fast decay)",
-     "whites": [
-      24,
-      29,
-      32,
-      45,
-      58
-     ],
-     "bonus": 1,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Pair affinity",
-     "whites": [
-      16,
-      21,
-      35,
-      40,
-      41
-     ],
-     "bonus": 24,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Adaptive (self-tuning)",
-     "whites": [
-      26,
-      30,
-      43,
-      48,
-      51
-     ],
-     "bonus": 12,
-     "played": false,
-     "rank": null
-    },
-    {
-     "strategy": "Random quick pick (control)",
-     "whites": [
-      1,
-      22,
-      26,
-      45,
-      52
-     ],
-     "bonus": 5,
-     "played": false,
-     "rank": null
-    }
-   ]
+   "lines": []
   }
  ]
 }

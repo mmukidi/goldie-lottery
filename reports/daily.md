@@ -1,10 +1,10 @@
 # Daily report
 
-Last updated: Thursday, December 17, 2026, 10:35 PM ET
+Last updated: Thursday, December 17, 2026, 11:31 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
-Powerball and Mega Millions are separate sections. The website opens with both games together, then a tab for each: past draws beside the logged lines, and a one-year hot and cold tally. Each section here opens with the next draw and a spending cap based on the advertised jackpot.
+Powerball and Mega Millions are separate sections. The website opens with both games together, then a tab for each: past draws beside the logged lines, and a one-year hot and cold tally. Each section here opens with the next draw and a shared weekly limit.
 
 Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).
 
@@ -16,17 +16,18 @@ Saturday, December 19, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$60 million**. Cash value about $25.7 million.
 
-**Play 1 line on the next drawing.** Tonight is $2. The full cap, if you follow every date below, is $2.
+Archived legacy set · input date unverified · weekly limit $20 across both games. No proven predictive advantage.
+Planned cost for this draw **$0**.
 
-Dates in this cap: Saturday, December 19, 2026.
+**Logged plan vs random**
 
-The ladder uses the advertised annuity jackpot, which is the number in the headlines. The cash value is what a lump-sum prize is closer to, and it is lower. Under $100 million: 1 line on the next drawing. $100 million up to $200 million: 2 lines on that drawing. $200 million up to $500 million: 2 lines on each of the next 2 drawings. $500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots.
+No completed v3 sets yet. Legacy lines stay in the separate strategy history.
 
-Lines saved for the same draw do not share a white ball, and each line uses a different bonus ball. Adaptive picks first, then the formula, then balanced, overdue, hot, and pairs. Each later line takes its best numbers that are still free, and keeps its shape filters until those filters have to loosen. Spreading the lines covers more of the pool. Each line still has the same jackpot odds; this is more coverage, not a better ticket.
+The Monday–Sunday limit covers both games. Each draw gets one line if affordable, then extra lines in date order. The jackpot does not change the limit.
 
-Lines inside the cap:
+Coverage assigns distinct numbers in this order before testing the single-line strategy: Pattern match, Consensus vote, Adaptive (self-tuning), Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity. Random mode samples uniform lines. Wheel mode shares key numbers. Two whites alone pay no prize.
 
-**Pattern match** — 01 19 44 51 60 + 19
+No active recommendation for this draw.
 
 Every saved line for this draw:
 
@@ -196,17 +197,18 @@ Friday, December 18, 2026. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$70 million**. Cash value about $29.6 million.
 
-**Play 1 line on the next drawing.** Tonight is $5. The full cap, if you follow every date below, is $5.
+Archived legacy set · input date unverified · weekly limit $20 across both games. No proven predictive advantage.
+Planned cost for this draw **$0**.
 
-Dates in this cap: Friday, December 18, 2026.
+**Logged plan vs random**
 
-The ladder uses the advertised annuity jackpot, which is the number in the headlines. The cash value is what a lump-sum prize is closer to, and it is lower. Under $100 million: 1 line on the next drawing. $100 million up to $200 million: 2 lines on that drawing. $200 million up to $500 million: 2 lines on each of the next 2 drawings. $500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots.
+No completed v3 sets yet. Legacy lines stay in the separate strategy history.
 
-Lines saved for the same draw do not share a white ball, and each line uses a different bonus ball. Adaptive picks first, then the formula, then balanced, overdue, hot, and pairs. Each later line takes its best numbers that are still free, and keeps its shape filters until those filters have to loosen. Spreading the lines covers more of the pool. Each line still has the same jackpot odds; this is more coverage, not a better ticket.
+The Monday–Sunday limit covers both games. Each draw gets one line if affordable, then extra lines in date order. The jackpot does not change the limit.
 
-Lines inside the cap:
+Coverage assigns distinct numbers in this order before testing the single-line strategy: Pattern match, Consensus vote, Adaptive (self-tuning), Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity. Random mode samples uniform lines. Wheel mode shares key numbers. Two whites alone pay no prize.
 
-**Pattern match** — 10 19 33 42 49 + 21
+No active recommendation for this draw.
 
 Every saved line for this draw:
 

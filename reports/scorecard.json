@@ -210,16 +210,16 @@
       "random_whites": 0.3623,
       "z_whites": 1.1339,
       "ci_whites": [
-        -0.1023,
-        2.1023
+        0.0,
+        2.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.2,
       "ci_special": [
-        -0.3769,
-        0.3769
+        0.0,
+        0.975
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -240,16 +240,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.1262,
       "ci_whites": [
-        -0.1167,
-        0.7833
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -270,16 +270,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.8521,
       "ci_whites": [
-        -0.2833,
-        0.6167
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -300,16 +300,16 @@
       "random_whites": 0.3623,
       "z_whites": -1.578,
       "ci_whites": [
-        -0.45,
-        0.45
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -330,16 +330,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.1262,
       "ci_whites": [
-        -0.1167,
-        0.7833
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -360,16 +360,16 @@
       "random_whites": 0.3623,
       "z_whites": -1.578,
       "ci_whites": [
-        -0.45,
-        0.45
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -390,16 +390,16 @@
       "random_whites": 0.3623,
       "z_whites": -1.4406,
       "ci_whites": [
-        -0.493,
-        0.493
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4472,
       "ci_special": [
-        -0.1686,
-        0.1686
+        0.0,
+        0.521824
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -420,16 +420,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.6442,
       "ci_whites": [
-        -1.1023,
-        1.1023
+        0.0,
+        2.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.2,
       "ci_special": [
-        -0.3769,
-        0.3769
+        0.0,
+        0.975
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -450,16 +450,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.3834,
       "ci_whites": [
-        -0.2978,
-        0.7978
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -480,16 +480,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.3834,
       "ci_whites": [
-        -0.2978,
-        0.7978
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -510,16 +510,16 @@
       "random_whites": 0.3571,
       "z_whites": 0.5112,
       "ci_whites": [
-        -0.0478,
-        1.0478
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -540,16 +540,16 @@
       "random_whites": 0.3571,
       "z_whites": 1.4057,
       "ci_whites": [
-        0.2022,
-        1.2978
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -570,16 +570,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.3834,
       "ci_whites": [
-        -0.2978,
-        0.7978
+        0.0,
+        1.0
       ],
       "special_hits": 1,
       "special_rate": 0.25,
       "random_special": 0.0417,
       "z_special": 2.0851,
       "ci_special": [
-        0.0542,
-        0.4458
+        0.006309,
+        0.80588
       ],
       "prize_dollars": 5,
       "jackpots": 0,
@@ -600,16 +600,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.0738,
       "ci_whites": [
-        -0.2992,
-        0.9658
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.3612,
       "ci_special": [
-        -0.2261,
-        0.2261
+        0.0,
+        0.707598
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -926,7 +926,7 @@
     "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.59, needs 3.01); winners ranked in top 51.6% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.78, needs 3.01); winners ranked in top 48.2% on average; random = 50%"
   },
   "max_abs_z": 2.0851,
-  "z_bar": 2.91,
+  "z_bar": 3.12,
   "z_tests": 28,
   "z_adopt": 3.01,
   "z_candidates": 38,

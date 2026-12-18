@@ -1,6 +1,6 @@
 {
-  "updated": "Thursday, December 17, 2026, 10:35 PM ET",
-  "updated_display": "Thursday, December 17, 2026, 10:35 PM ET",
+  "updated": "Thursday, December 17, 2026, 11:31 PM ET",
+  "updated_display": "Thursday, December 17, 2026, 11:31 PM ET",
   "date": "2026-12-17",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
@@ -343,6 +343,158 @@
       "bonus_name": "Powerball",
       "date": "2026-12-19",
       "pretty": "Saturday, December 19, 2026",
+      "windows": {
+        "10": {
+          "draws": 10,
+          "frequency": [
+            [
+              1,
+              5
+            ],
+            [
+              19,
+              3
+            ],
+            [
+              44,
+              3
+            ],
+            [
+              28,
+              2
+            ],
+            [
+              67,
+              2
+            ]
+          ]
+        },
+        "30": {
+          "draws": 30,
+          "frequency": [
+            [
+              1,
+              7
+            ],
+            [
+              51,
+              7
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              44,
+              5
+            ],
+            [
+              56,
+              4
+            ]
+          ]
+        },
+        "60": {
+          "draws": 60,
+          "frequency": [
+            [
+              1,
+              7
+            ],
+            [
+              15,
+              7
+            ],
+            [
+              55,
+              7
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              51,
+              7
+            ]
+          ]
+        },
+        "100": {
+          "draws": 100,
+          "frequency": [
+            [
+              44,
+              14
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              55,
+              11
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              56,
+              10
+            ]
+          ]
+        },
+        "365 days": {
+          "draws": 156,
+          "frequency": [
+            [
+              56,
+              17
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              18,
+              17
+            ],
+            [
+              64,
+              17
+            ],
+            [
+              36,
+              16
+            ]
+          ]
+        },
+        "current matrix": {
+          "draws": 1447,
+          "frequency": [
+            [
+              21,
+              128
+            ],
+            [
+              61,
+              127
+            ],
+            [
+              64,
+              126
+            ],
+            [
+              28,
+              123
+            ],
+            [
+              36,
+              121
+            ]
+          ]
+        }
+      },
       "following_pretty": "Monday, December 21, 2026",
       "draw_at": "2026-12-19T22:59:00-05:00",
       "draw_time": "10:59 PM ET",
@@ -358,6 +510,8 @@
             60
           ],
           "bonus": 19,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -370,6 +524,8 @@
             58
           ],
           "bonus": 14,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
         },
         {
@@ -382,6 +538,8 @@
             57
           ],
           "bonus": 12,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -394,6 +552,8 @@
             63
           ],
           "bonus": 26,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -406,6 +566,8 @@
             68
           ],
           "bonus": 25,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -418,6 +580,8 @@
             65
           ],
           "bonus": 3,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -430,6 +594,8 @@
             64
           ],
           "bonus": 23,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0"
         },
         {
@@ -442,40 +608,38 @@
             62
           ],
           "bonus": 13,
+          "generated_at": "2026-12-16T22:15:36",
+          "version": "2",
           "weights": "random"
         }
       ],
       "plan": {
+        "status": "Archived legacy set \u00b7 input date unverified",
+        "weekly_limit": 20,
+        "coverage": {
+          "whites": 0,
+          "bonuses": 0,
+          "repeated_whites": 0,
+          "any_prize": 0.0,
+          "jackpot": 0.0
+        },
         "annuity": 60000000,
         "cash": 25700000,
         "annuity_label": "$60 million",
         "cash_label": "$25.7 million",
         "drawings": 1,
-        "lines_per_drawing": 1,
+        "lines_per_drawing": 0,
         "known": true,
         "price": 2,
-        "tonight": 2,
-        "total": 2,
+        "tonight": 0,
+        "total": 0,
         "dates": [
           "2026-12-19"
         ],
         "date_labels": [
           "Saturday, December 19, 2026"
         ],
-        "play": [
-          {
-            "strategy": "Pattern match",
-            "whites": [
-              1,
-              19,
-              44,
-              51,
-              60
-            ],
-            "bonus": 19,
-            "weights": "fixed"
-          }
-        ],
+        "play": [],
         "source": "powerball.com"
       }
     },
@@ -485,6 +649,158 @@
       "bonus_name": "Mega Ball",
       "date": "2026-12-18",
       "pretty": "Friday, December 18, 2026",
+      "windows": {
+        "10": {
+          "draws": 10,
+          "frequency": [
+            [
+              10,
+              5
+            ],
+            [
+              33,
+              5
+            ],
+            [
+              22,
+              2
+            ],
+            [
+              58,
+              2
+            ],
+            [
+              19,
+              2
+            ]
+          ]
+        },
+        "30": {
+          "draws": 30,
+          "frequency": [
+            [
+              10,
+              7
+            ],
+            [
+              33,
+              7
+            ],
+            [
+              58,
+              5
+            ],
+            [
+              68,
+              5
+            ],
+            [
+              57,
+              4
+            ]
+          ]
+        },
+        "60": {
+          "draws": 60,
+          "frequency": [
+            [
+              48,
+              10
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              33,
+              8
+            ],
+            [
+              26,
+              8
+            ],
+            [
+              30,
+              8
+            ]
+          ]
+        },
+        "100": {
+          "draws": 100,
+          "frequency": [
+            [
+              49,
+              12
+            ],
+            [
+              30,
+              12
+            ],
+            [
+              48,
+              11
+            ],
+            [
+              68,
+              11
+            ],
+            [
+              51,
+              11
+            ]
+          ]
+        },
+        "365 days": {
+          "draws": 104,
+          "frequency": [
+            [
+              49,
+              13
+            ],
+            [
+              30,
+              12
+            ],
+            [
+              48,
+              11
+            ],
+            [
+              68,
+              11
+            ],
+            [
+              51,
+              11
+            ]
+          ]
+        },
+        "current matrix": {
+          "draws": 177,
+          "frequency": [
+            [
+              10,
+              22
+            ],
+            [
+              49,
+              21
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              42,
+              20
+            ],
+            [
+              18,
+              19
+            ]
+          ]
+        }
+      },
       "following_pretty": "Tuesday, December 22, 2026",
       "draw_at": "2026-12-18T23:00:00-05:00",
       "draw_time": "11:00 PM ET",
@@ -500,6 +816,8 @@
             49
           ],
           "bonus": 21,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -512,6 +830,8 @@
             68
           ],
           "bonus": 16,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20"
         },
         {
@@ -524,6 +844,8 @@
             62
           ],
           "bonus": 17,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -536,6 +858,8 @@
             69
           ],
           "bonus": 9,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -548,6 +872,8 @@
             58
           ],
           "bonus": 1,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -560,6 +886,8 @@
             41
           ],
           "bonus": 24,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "fixed"
         },
         {
@@ -572,6 +900,8 @@
             51
           ],
           "bonus": 12,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0"
         },
         {
@@ -584,40 +914,38 @@
             52
           ],
           "bonus": 5,
+          "generated_at": "2026-12-16T09:22:35",
+          "version": "2",
           "weights": "random"
         }
       ],
       "plan": {
+        "status": "Archived legacy set \u00b7 input date unverified",
+        "weekly_limit": 20,
+        "coverage": {
+          "whites": 0,
+          "bonuses": 0,
+          "repeated_whites": 0,
+          "any_prize": 0.0,
+          "jackpot": 0.0
+        },
         "annuity": 70000000,
         "cash": 29600000,
         "annuity_label": "$70 million",
         "cash_label": "$29.6 million",
         "drawings": 1,
-        "lines_per_drawing": 1,
+        "lines_per_drawing": 0,
         "known": true,
         "price": 5,
-        "tonight": 5,
-        "total": 5,
+        "tonight": 0,
+        "total": 0,
         "dates": [
           "2026-12-18"
         ],
         "date_labels": [
           "Friday, December 18, 2026"
         ],
-        "play": [
-          {
-            "strategy": "Pattern match",
-            "whites": [
-              10,
-              19,
-              33,
-              42,
-              49
-            ],
-            "bonus": 21,
-            "weights": "fixed"
-          }
-        ],
+        "play": [],
         "source": "megamillions.com"
       }
     }
@@ -7959,6 +8287,42 @@
       "behind_days": 0
     }
   ],
+  "prospective": {
+    "powerball": {
+      "draws": 0,
+      "skipped": 0,
+      "mode": "prospective",
+      "cost_each": 0,
+      "plan": {
+        "prize_draws": 0,
+        "base_dollars": 0,
+        "jackpots": 0
+      },
+      "control": {
+        "prize_draws": 0,
+        "base_dollars": 0,
+        "jackpots": 0
+      },
+      "paired_two_sided_p": 1
+    },
+    "megamillions": {
+      "draws": 0,
+      "skipped": 0,
+      "mode": "prospective",
+      "cost_each": 0,
+      "plan": {
+        "prize_draws": 0,
+        "base_dollars": 0,
+        "jackpots": 0
+      },
+      "control": {
+        "prize_draws": 0,
+        "base_dollars": 0,
+        "jackpots": 0
+      },
+      "paired_two_sided_p": 1
+    }
+  },
   "summary": [
     {
       "draws": 1,
@@ -7966,16 +8330,16 @@
       "random_whites": 0.3623,
       "z_whites": 1.1339,
       "ci_whites": [
-        -0.1023,
-        2.1023
+        0.0,
+        2.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.2,
       "ci_special": [
-        -0.3769,
-        0.3769
+        0.0,
+        0.975
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -7996,16 +8360,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.1262,
       "ci_whites": [
-        -0.1167,
-        0.7833
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8026,16 +8390,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.8521,
       "ci_whites": [
-        -0.2833,
-        0.6167
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8056,16 +8420,16 @@
       "random_whites": 0.3623,
       "z_whites": -1.578,
       "ci_whites": [
-        -0.45,
-        0.45
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8086,16 +8450,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.1262,
       "ci_whites": [
-        -0.1167,
-        0.7833
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8116,16 +8480,16 @@
       "random_whites": 0.3623,
       "z_whites": -1.578,
       "ci_whites": [
-        -0.45,
-        0.45
+        0.0,
+        0.8333
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4899,
       "ci_special": [
-        -0.1539,
-        0.1539
+        0.0,
+        0.459258
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8146,16 +8510,16 @@
       "random_whites": 0.3623,
       "z_whites": -1.4406,
       "ci_whites": [
-        -0.493,
-        0.493
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.4472,
       "ci_special": [
-        -0.1686,
-        0.1686
+        0.0,
+        0.521824
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8176,16 +8540,16 @@
       "random_whites": 0.3623,
       "z_whites": -0.6442,
       "ci_whites": [
-        -1.1023,
-        1.1023
+        0.0,
+        2.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
       "z_special": -0.2,
       "ci_special": [
-        -0.3769,
-        0.3769
+        0.0,
+        0.975
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8206,16 +8570,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.3834,
       "ci_whites": [
-        -0.2978,
-        0.7978
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8236,16 +8600,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.3834,
       "ci_whites": [
-        -0.2978,
-        0.7978
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8266,16 +8630,16 @@
       "random_whites": 0.3571,
       "z_whites": 0.5112,
       "ci_whites": [
-        -0.0478,
-        1.0478
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8296,16 +8660,16 @@
       "random_whites": 0.3571,
       "z_whites": 1.4057,
       "ci_whites": [
-        0.2022,
-        1.2978
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.417,
       "ci_special": [
-        -0.1958,
-        0.1958
+        0.0,
+        0.602365
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8326,16 +8690,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.3834,
       "ci_whites": [
-        -0.2978,
-        0.7978
+        0.0,
+        1.0
       ],
       "special_hits": 1,
       "special_rate": 0.25,
       "random_special": 0.0417,
       "z_special": 2.0851,
       "ci_special": [
-        0.0542,
-        0.4458
+        0.006309,
+        0.80588
       ],
       "prize_dollars": 5,
       "jackpots": 0,
@@ -8356,16 +8720,16 @@
       "random_whites": 0.3571,
       "z_whites": -0.0738,
       "ci_whites": [
-        -0.2992,
-        0.9658
+        0.0,
+        1.0
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0417,
       "z_special": -0.3612,
       "ci_special": [
-        -0.2261,
-        0.2261
+        0.0,
+        0.707598
       ],
       "prize_dollars": 0,
       "jackpots": 0,
@@ -8382,7 +8746,7 @@
     }
   ],
   "max_abs_z": 2.0851,
-  "z_bar": 2.91,
+  "z_bar": 3.12,
   "z_adopt": 3.01,
   "missed": [
     {
