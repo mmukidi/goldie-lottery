@@ -44,7 +44,11 @@ def replay(game, draws, days=365, learn=True, window=60, count=12):
         assert len(selected) == len(control)
         pairs.append((len(selected), *(grade(game, tickets(group), set(whites), bonus)
                                       for group in (selected, control))))
-    out = dict(draws=len(pairs), skipped=skipped, mode=plan.settings()[2],
+    return summarize(game, pairs, skipped, plan.settings()[2])
+
+
+def summarize(game, pairs, skipped, mode):
+    out = dict(draws=len(pairs), skipped=skipped, mode=mode,
                cost_each=sum(p[0] for p in pairs)*data.GAMES[game]["ticket_cost"])
     for i, key in enumerate(("plan", "control"), 1):
         out[key] = dict(prize_draws=sum(bool(p[i][0]) for p in pairs),
@@ -54,6 +58,42 @@ def replay(game, draws, days=365, learn=True, window=60, count=12):
     n = wins + losses
     out["paired_two_sided_p"] = min(1, 2*sum(math.comb(n, k) for k in range(min(wins, losses)+1))/2**n)
     return out
+
+
+def prospective(game, picks, draws):
+    """Read frozen roles directly, independent of subsequent changes to the budget."""
+    groups = {}
+    for row in picks:
+        if row["game"] == game and str(row["version"]) == plan.VERSION:
+            groups.setdefault(row["target_date"], []).append(row)
+    pairs = []
+    skipped = 0
+    for day, whites, bonus in draws:
+        rows = groups.get(str(day), [])
+        if not rows:
+            continue
+        count = int(plan.metadata(rows[0]).get("count", "0"))
+        if not count:
+            continue
+        selected = [r for r in rows if int(plan.metadata(r).get("slot", "0"))]
+        controls = [r for r in rows if r["strategy"] == plan.model.CONTROL_NAME
+                    or r["strategy"].startswith("Control ")]
+        if len(selected) != count or len(controls) != count:
+            skipped += 1
+            continue
+        pairs.append((count, *(grade(game, tickets(group), set(whites), bonus)
+                               for group in (selected, controls))))
+    return summarize(game, pairs, skipped, "prospective")
+
+
+def comparison_text(result):
+    n = result["draws"]
+    if not n:
+        return "No completed v3 sets yet. Legacy lines stay in the separate strategy history."
+    return (f"Across {n} drawings at ${result['cost_each']} per group, the plan won a prize on "
+            f"{result['plan']['prize_draws']} draws and the equal-cost random set on "
+            f"{result['control']['prize_draws']}. Paired two-sided p = {result['paired_two_sided_p']:.3g}. "
+            + ("Insufficient data for conclusions." if n < 30 else "Exploratory comparison."))
 
 
 def simulate(game, rows, trials, seed=17):

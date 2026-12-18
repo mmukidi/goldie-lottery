@@ -126,6 +126,8 @@ def active(game, target, rows):
         return [], "Archived · stale inputs"
     if any(t.get("mode") != mode for t in tags):
         return [], "Settings changed · next new set will use them"
+    if any(t.get("count") != str(count) for t in tags):
+        return [], "Saved allocation changed"
     slots = sorted((int(t["slot"]), i) for i, t in enumerate(tags) if t.get("slot", "0") != "0")
     if [s for s, _ in slots] != list(range(1, count + 1)):
         return [], "Saved set incomplete or allocation changed"

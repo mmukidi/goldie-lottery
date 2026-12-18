@@ -56,6 +56,16 @@ class Policy(unittest.TestCase):
                 self.assertEqual(rows, plan.build(self.game, self.day,
                     [(self.day,[1,2,3,4,5],1)]+self.draws, rows, learn=False)[0])
 
+    def test_prospective_uses_frozen_slots(self):
+        day, whites, bonus = self.draws[0]
+        rows, _ = plan.build(self.game, day, self.draws, [], learn=False)
+        with patch.dict(os.environ, GOLDIE_WEEKLY_LIMIT="0"):
+            result = research.prospective(self.game, rows, self.draws)
+            self.assertEqual(result["cost_each"], 2)
+            self.assertEqual(result["draws"], 1)
+            self.assertIn("Insufficient", research.comparison_text(result))
+            self.assertEqual(research.prospective(self.game, rows[:-1], self.draws)["skipped"], 1)
+
     def test_exact(self):
         lines = [dict(whites=list(range(i, i+5)), bonus=i) for i in (1,6)]
         self.assertAlmostEqual(plan.metrics(self.game, lines)["any_prize"], .080287496835)

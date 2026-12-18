@@ -308,6 +308,8 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         "heat": heat,
         "patterns": patterns,
         "freshness": scorecard.get("data") or [],
+        "prospective": {game: lotto_research.prospective(game, picks, lotto_data.load_draws(game, data_dir))
+                        for game in GAMES},
         "summary": summary,
         "max_abs_z": scorecard.get("max_abs_z"),
         "z_bar": scorecard.get("z_bar", lotto_score.Z_BAR),
@@ -394,6 +396,9 @@ def _game_md(game, payload):
             lines.append("Jackpot unavailable.")
         lines.extend(["", lotto_plan.describe(plan) if "coverage" in plan else "Historical plan",
                       f"Planned cost for this draw **${plan.get('tonight', 0)}**.", ""])
+        if game in payload.get("prospective", {}):
+            lines.extend(["**Logged plan vs random**", "",
+                          lotto_research.comparison_text(payload["prospective"][game]), ""])
         lines.append(SPEND_NOTE)
         lines.append("")
         lines.append(DIVERSIFY_NOTE)

@@ -16,6 +16,7 @@ import sys
 
 import lotto_heat
 import lotto_plan
+import lotto_research
 import lotto_patterns
 import lotto_report
 from lotto_data import GAMES
@@ -531,6 +532,9 @@ def _results_section(payload, game):
     for row in compare:
         chunks.append(_draw_card(row, kind, started))
     chunks.append("</section>")
+    if game in payload.get("prospective", {}):
+        result = lotto_research.comparison_text(payload["prospective"][game])
+        chunks.append(f'<section class="block"><h2>Logged plan vs random</h2><p>{_e(result)}</p></section>')
     chunks.append('<section class="block"><h2>Scorecard vs random</h2>')
     chunks.append(
         "<p class=\"note\">Each strategy is scored on its own logged lines. "
