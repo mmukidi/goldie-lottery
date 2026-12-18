@@ -1,5 +1,5 @@
 {
- "updated": "Thursday, December 17, 2026, 11:31 PM ET",
+ "updated": "Thursday, December 17, 2026, 11:54 PM ET",
  "version": 3,
  "draws": [
   {
@@ -9,26 +9,28 @@
    "draw_at": "2026-12-19T22:59:00-05:00",
    "cutoff": "10:00 PM ET",
    "coverage": {
-    "whites": 0,
-    "bonuses": 0,
+    "whites": 5,
+    "bonuses": 1,
     "repeated_whites": 0,
-    "any_prize": 0.0,
-    "jackpot": 0.0
+    "any_prize": 0.040213840499251925,
+    "jackpot": 3.4222978130237033e-09
    },
    "weekly_limit": 20,
    "plan": {
-    "lines": 0,
+    "lines": 1,
     "drawings": 1,
     "dates": [
      "2026-12-19"
     ],
     "price": 2,
-    "cost_next_draw": 0,
+    "cost_next_draw": 2,
     "jackpot": "$60 million",
     "cash": "$25.7 million",
     "jackpot_known": true,
-    "rule": "Archived legacy set \u00b7 input date unverified",
-    "order": [],
+    "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-16 \u00b7 collecting 0/200",
+    "order": [
+     "Pattern match"
+    ],
     "wheel": null
    },
    "past_year": [
@@ -1816,7 +1818,21 @@
      "amount": 4
     }
    ],
-   "lines": []
+   "lines": [
+    {
+     "strategy": "Pattern match",
+     "whites": [
+      1,
+      3,
+      44,
+      55,
+      68
+     ],
+     "bonus": 19,
+     "played": true,
+     "rank": 1
+    }
+   ]
   },
   {
    "game": "megamillions",
@@ -1825,26 +1841,28 @@
    "draw_at": "2026-12-18T23:00:00-05:00",
    "cutoff": "10:00 PM ET",
    "coverage": {
-    "whites": 0,
-    "bonuses": 0,
+    "whites": 5,
+    "bonuses": 1,
     "repeated_whites": 0,
-    "any_prize": 0.0,
-    "jackpot": 0.0
+    "any_prize": 0.04333945247026897,
+    "jackpot": 3.4426686333393206e-09
    },
    "weekly_limit": 20,
    "plan": {
-    "lines": 0,
+    "lines": 1,
     "drawings": 1,
     "dates": [
      "2026-12-18"
     ],
     "price": 5,
-    "cost_next_draw": 0,
+    "cost_next_draw": 5,
     "jackpot": "$70 million",
     "cash": "$29.6 million",
     "jackpot_known": true,
-    "rule": "Archived legacy set \u00b7 input date unverified",
-    "order": [],
+    "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-15 \u00b7 collecting 0/200",
+    "order": [
+     "Pattern match"
+    ],
     "wheel": null
    },
    "past_year": [
@@ -3049,7 +3067,21 @@
      "amount": 5
     }
    ],
-   "lines": []
+   "lines": [
+    {
+     "strategy": "Pattern match",
+     "whites": [
+      10,
+      19,
+      33,
+      42,
+      49
+     ],
+     "bonus": 21,
+     "played": true,
+     "rank": 1
+    }
+   ]
   }
  ]
 }

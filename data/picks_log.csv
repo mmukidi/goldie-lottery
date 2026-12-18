@@ -59,19 +59,21 @@ powerball,2026-12-16,Hot streak (fast decay),2 33 38 49 68,25,2026-12-15T01:38:5
 powerball,2026-12-16,Pair affinity,13 14 16 41 65,3,2026-12-15T01:38:59,2,fixed
 powerball,2026-12-16,Adaptive (self-tuning),3 4 21 56 64,23,2026-12-15T01:38:59,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0
 powerball,2026-12-16,Random quick pick (control),17 20 35 48 63,13,2026-12-15T01:38:59,2,random
-megamillions,2026-12-18,Pattern match,10 19 33 42 49,21,2026-12-16T09:22:35,2,fixed
-megamillions,2026-12-18,Formula (frequency + due + hot),5 13 36 63 68,16,2026-12-16T09:22:35,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20
-megamillions,2026-12-18,Balanced profile,11 22 34 47 62,17,2026-12-16T09:22:35,2,fixed
-megamillions,2026-12-18,Overdue gaps,1 20 39 50 69,9,2026-12-16T09:22:35,2,fixed
-megamillions,2026-12-18,Hot streak (fast decay),24 29 32 45 58,1,2026-12-16T09:22:35,2,fixed
-megamillions,2026-12-18,Pair affinity,16 21 35 40 41,24,2026-12-16T09:22:35,2,fixed
-megamillions,2026-12-18,Adaptive (self-tuning),26 30 43 48 51,12,2026-12-16T09:22:35,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0
-megamillions,2026-12-18,Random quick pick (control),1 22 26 45 52,5,2026-12-16T09:22:35,2,random
-powerball,2026-12-19,Pattern match,1 19 44 51 60,19,2026-12-16T22:15:36,2,fixed
-powerball,2026-12-19,Formula (frequency + due + hot),5 18 42 55 58,14,2026-12-16T22:15:36,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20
-powerball,2026-12-19,Balanced profile,6 27 36 48 57,12,2026-12-16T22:15:36,2,fixed
-powerball,2026-12-19,Overdue gaps,10 20 30 59 63,26,2026-12-16T22:15:36,2,fixed
-powerball,2026-12-19,Hot streak (fast decay),2 33 38 49 68,25,2026-12-16T22:15:36,2,fixed
-powerball,2026-12-19,Pair affinity,13 14 16 41 65,3,2026-12-16T22:15:36,2,fixed
-powerball,2026-12-19,Adaptive (self-tuning),3 4 21 56 64,23,2026-12-16T22:15:36,2,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0
-powerball,2026-12-19,Random quick pick (control),39 42 51 61 62,13,2026-12-16T22:15:36,2,random
+powerball,2026-12-19,Pattern match,1 3 44 55 68,19,2026-12-17T23:53:58,3,fixed;asof=2026-12-16;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Consensus vote,4 19 42 51 57,14,2026-12-17T23:53:58,3,fixed;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Formula (frequency + due + hot),14 17 36 63 64,20,2026-12-17T23:53:58,3,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Balanced profile,6 16 28 59 65,12,2026-12-17T23:53:58,3,fixed;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Overdue gaps,10 20 37 52 53,26,2026-12-17T23:53:58,3,fixed;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Hot streak (fast decay),2 15 49 60 67,16,2026-12-17T23:53:58,3,fixed;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Pair affinity,13 34 41 45 48,25,2026-12-17T23:53:58,3,fixed;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+powerball,2026-12-19,Adaptive (self-tuning),5 18 21 56 58,23,2026-12-17T23:53:58,3,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200;whites_z=2.1149;whites_tests=60;bonus_z=1.5571;bonus_tests=60
+powerball,2026-12-19,Random quick pick (control),49 53 56 57 69,25,2026-12-17T23:53:58,3,random;asof=2026-12-16;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Pattern match,10 19 33 42 49,21,2026-12-17T23:53:59,3,fixed;asof=2026-12-15;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Consensus vote,13 26 30 43 51,12,2026-12-17T23:53:59,3,fixed;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Formula (frequency + due + hot),22 34 36 47 57,3,2026-12-17T23:53:59,3,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Balanced profile,16 21 40 41 58,17,2026-12-17T23:53:59,3,fixed;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Overdue gaps,1 20 39 50 69,9,2026-12-17T23:53:59,3,fixed;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Hot streak (fast decay),24 29 32 45 60,1,2026-12-17T23:53:59,3,fixed;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Pair affinity,3 27 44 53 62,22,2026-12-17T23:53:59,3,fixed;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200
+megamillions,2026-12-18,Adaptive (self-tuning),2 5 48 63 68,16,2026-12-17T23:53:59,3,w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200;whites_z=2.58739;whites_tests=60;bonus_z=0.775912;bonus_tests=60
+megamillions,2026-12-18,Random quick pick (control),18 22 25 28 30,14,2026-12-17T23:53:59,3,random;asof=2026-12-15;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 0/200

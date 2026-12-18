@@ -114,19 +114,21 @@ On the latest scored draw for each game, the winning balls that nobody picked ar
 
 | Game | Draw | Strategy | Whites | Special |
 |---|---|---|---|---:|
+| Powerball | 2026-12-19 | Pattern match | 1 3 44 55 68 | 19 |
+| Powerball | 2026-12-19 | Consensus vote | 4 19 42 51 57 | 14 |
+| Powerball | 2026-12-19 | Formula (frequency + due + hot) | 14 17 36 63 64 | 20 |
+| Powerball | 2026-12-19 | Balanced profile | 6 16 28 59 65 | 12 |
+| Powerball | 2026-12-19 | Overdue gaps | 10 20 37 52 53 | 26 |
+| Powerball | 2026-12-19 | Hot streak (fast decay) | 2 15 49 60 67 | 16 |
+| Powerball | 2026-12-19 | Pair affinity | 13 34 41 45 48 | 25 |
+| Powerball | 2026-12-19 | Adaptive (self-tuning) | 5 18 21 56 58 | 23 |
+| Powerball | 2026-12-19 | Random quick pick (control) | 49 53 56 57 69 | 25 |
 | Mega Millions | 2026-12-18 | Pattern match | 10 19 33 42 49 | 21 |
-| Mega Millions | 2026-12-18 | Formula (frequency + due + hot) | 5 13 36 63 68 | 16 |
-| Mega Millions | 2026-12-18 | Balanced profile | 11 22 34 47 62 | 17 |
+| Mega Millions | 2026-12-18 | Consensus vote | 13 26 30 43 51 | 12 |
+| Mega Millions | 2026-12-18 | Formula (frequency + due + hot) | 22 34 36 47 57 | 3 |
+| Mega Millions | 2026-12-18 | Balanced profile | 16 21 40 41 58 | 17 |
 | Mega Millions | 2026-12-18 | Overdue gaps | 1 20 39 50 69 | 9 |
-| Mega Millions | 2026-12-18 | Hot streak (fast decay) | 24 29 32 45 58 | 1 |
-| Mega Millions | 2026-12-18 | Pair affinity | 16 21 35 40 41 | 24 |
-| Mega Millions | 2026-12-18 | Adaptive (self-tuning) | 26 30 43 48 51 | 12 |
-| Mega Millions | 2026-12-18 | Random quick pick (control) | 1 22 26 45 52 | 5 |
-| Powerball | 2026-12-19 | Pattern match | 1 19 44 51 60 | 19 |
-| Powerball | 2026-12-19 | Formula (frequency + due + hot) | 5 18 42 55 58 | 14 |
-| Powerball | 2026-12-19 | Balanced profile | 6 27 36 48 57 | 12 |
-| Powerball | 2026-12-19 | Overdue gaps | 10 20 30 59 63 | 26 |
-| Powerball | 2026-12-19 | Hot streak (fast decay) | 2 33 38 49 68 | 25 |
-| Powerball | 2026-12-19 | Pair affinity | 13 14 16 41 65 | 3 |
-| Powerball | 2026-12-19 | Adaptive (self-tuning) | 3 4 21 56 64 | 23 |
-| Powerball | 2026-12-19 | Random quick pick (control) | 39 42 51 61 62 | 13 |
+| Mega Millions | 2026-12-18 | Hot streak (fast decay) | 24 29 32 45 60 | 1 |
+| Mega Millions | 2026-12-18 | Pair affinity | 3 27 44 53 62 | 22 |
+| Mega Millions | 2026-12-18 | Adaptive (self-tuning) | 2 5 48 63 68 | 16 |
+| Mega Millions | 2026-12-18 | Random quick pick (control) | 18 22 25 28 30 | 14 |

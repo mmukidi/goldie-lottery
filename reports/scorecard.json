@@ -809,6 +809,69 @@
   ],
   "pending": [
     {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Pattern match",
+      "whites": "1 3 44 55 68",
+      "bonus": "19"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Consensus vote",
+      "whites": "4 19 42 51 57",
+      "bonus": "14"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Formula (frequency + due + hot)",
+      "whites": "14 17 36 63 64",
+      "bonus": "20"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Balanced profile",
+      "whites": "6 16 28 59 65",
+      "bonus": "12"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Overdue gaps",
+      "whites": "10 20 37 52 53",
+      "bonus": "26"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Hot streak (fast decay)",
+      "whites": "2 15 49 60 67",
+      "bonus": "16"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Pair affinity",
+      "whites": "13 34 41 45 48",
+      "bonus": "25"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Adaptive (self-tuning)",
+      "whites": "5 18 21 56 58",
+      "bonus": "23"
+    },
+    {
+      "game": "powerball",
+      "target_date": "2026-12-19",
+      "strategy": "Random quick pick (control)",
+      "whites": "49 53 56 57 69",
+      "bonus": "25"
+    },
+    {
       "game": "megamillions",
       "target_date": "2026-12-18",
       "strategy": "Pattern match",
@@ -818,15 +881,22 @@
     {
       "game": "megamillions",
       "target_date": "2026-12-18",
+      "strategy": "Consensus vote",
+      "whites": "13 26 30 43 51",
+      "bonus": "12"
+    },
+    {
+      "game": "megamillions",
+      "target_date": "2026-12-18",
       "strategy": "Formula (frequency + due + hot)",
-      "whites": "5 13 36 63 68",
-      "bonus": "16"
+      "whites": "22 34 36 47 57",
+      "bonus": "3"
     },
     {
       "game": "megamillions",
       "target_date": "2026-12-18",
       "strategy": "Balanced profile",
-      "whites": "11 22 34 47 62",
+      "whites": "16 21 40 41 58",
       "bonus": "17"
     },
     {
@@ -840,85 +910,29 @@
       "game": "megamillions",
       "target_date": "2026-12-18",
       "strategy": "Hot streak (fast decay)",
-      "whites": "24 29 32 45 58",
+      "whites": "24 29 32 45 60",
       "bonus": "1"
     },
     {
       "game": "megamillions",
       "target_date": "2026-12-18",
       "strategy": "Pair affinity",
-      "whites": "16 21 35 40 41",
-      "bonus": "24"
+      "whites": "3 27 44 53 62",
+      "bonus": "22"
     },
     {
       "game": "megamillions",
       "target_date": "2026-12-18",
       "strategy": "Adaptive (self-tuning)",
-      "whites": "26 30 43 48 51",
-      "bonus": "12"
+      "whites": "2 5 48 63 68",
+      "bonus": "16"
     },
     {
       "game": "megamillions",
       "target_date": "2026-12-18",
       "strategy": "Random quick pick (control)",
-      "whites": "1 22 26 45 52",
-      "bonus": "5"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Pattern match",
-      "whites": "1 19 44 51 60",
-      "bonus": "19"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Formula (frequency + due + hot)",
-      "whites": "5 18 42 55 58",
+      "whites": "18 22 25 28 30",
       "bonus": "14"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Balanced profile",
-      "whites": "6 27 36 48 57",
-      "bonus": "12"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Overdue gaps",
-      "whites": "10 20 30 59 63",
-      "bonus": "26"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Hot streak (fast decay)",
-      "whites": "2 33 38 49 68",
-      "bonus": "25"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Pair affinity",
-      "whites": "13 14 16 41 65",
-      "bonus": "3"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Adaptive (self-tuning)",
-      "whites": "3 4 21 56 64",
-      "bonus": "23"
-    },
-    {
-      "game": "powerball",
-      "target_date": "2026-12-19",
-      "strategy": "Random quick pick (control)",
-      "whites": "39 42 51 61 62",
-      "bonus": "13"
     }
   ],
   "tuner": {

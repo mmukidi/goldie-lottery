@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Thursday, December 17, 2026, 11:31 PM ET
+Last updated: Thursday, December 17, 2026, 11:54 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -16,8 +16,8 @@ Saturday, December 19, 2026. Draw at 10:59 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$60 million**. Cash value about $25.7 million.
 
-Archived legacy set · input date unverified · weekly limit $20 across both games. No proven predictive advantage.
-Planned cost for this draw **$0**.
+v3 · coverage · results through 2026-12-16 · collecting 0/200 · weekly limit $20 across both games. 5 distinct whites, 0 repeats, 1 special balls. Any prize 4.0214% · jackpot 1 in 292,201,338. No proven predictive advantage.
+Planned cost for this draw **$2**.
 
 **Logged plan vs random**
 
@@ -27,18 +27,21 @@ The Monday–Sunday limit covers both games. Each draw gets one line if affordab
 
 Coverage assigns distinct numbers in this order before testing the single-line strategy: Pattern match, Consensus vote, Adaptive (self-tuning), Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity. Random mode samples uniform lines. Wheel mode shares key numbers. Two whites alone pay no prize.
 
-No active recommendation for this draw.
+Lines inside the cap:
+
+**Pattern match** — 01 03 44 55 68 + 19
 
 Every saved line for this draw:
 
-- Pattern match: 01 19 44 51 60 + 19
-- Formula (frequency + due + hot): 05 18 42 55 58 + 14
-- Balanced profile: 06 27 36 48 57 + 12
-- Overdue gaps: 10 20 30 59 63 + 26
-- Hot streak (fast decay): 02 33 38 49 68 + 25
-- Pair affinity: 13 14 16 41 65 + 03
-- Adaptive (self-tuning): 03 04 21 56 64 + 23
-- Random quick pick (control): 39 42 51 61 62 + 13
+- Pattern match: 01 03 44 55 68 + 19
+- Consensus vote: 04 19 42 51 57 + 14
+- Formula (frequency + due + hot): 14 17 36 63 64 + 20
+- Balanced profile: 06 16 28 59 65 + 12
+- Overdue gaps: 10 20 37 52 53 + 26
+- Hot streak (fast decay): 02 15 49 60 67 + 16
+- Pair affinity: 13 34 41 45 48 + 25
+- Adaptive (self-tuning): 05 18 21 56 58 + 23
+- Random quick pick (control): 49 53 56 57 69 + 25
 
 ### Latest winning draw
 
@@ -197,8 +200,8 @@ Friday, December 18, 2026. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$70 million**. Cash value about $29.6 million.
 
-Archived legacy set · input date unverified · weekly limit $20 across both games. No proven predictive advantage.
-Planned cost for this draw **$0**.
+v3 · coverage · results through 2026-12-15 · collecting 0/200 · weekly limit $20 across both games. 5 distinct whites, 0 repeats, 1 special balls. Any prize 4.3339% · jackpot 1 in 290,472,336. No proven predictive advantage.
+Planned cost for this draw **$5**.
 
 **Logged plan vs random**
 
@@ -208,18 +211,21 @@ The Monday–Sunday limit covers both games. Each draw gets one line if affordab
 
 Coverage assigns distinct numbers in this order before testing the single-line strategy: Pattern match, Consensus vote, Adaptive (self-tuning), Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity. Random mode samples uniform lines. Wheel mode shares key numbers. Two whites alone pay no prize.
 
-No active recommendation for this draw.
+Lines inside the cap:
+
+**Pattern match** — 10 19 33 42 49 + 21
 
 Every saved line for this draw:
 
 - Pattern match: 10 19 33 42 49 + 21
-- Formula (frequency + due + hot): 05 13 36 63 68 + 16
-- Balanced profile: 11 22 34 47 62 + 17
+- Consensus vote: 13 26 30 43 51 + 12
+- Formula (frequency + due + hot): 22 34 36 47 57 + 03
+- Balanced profile: 16 21 40 41 58 + 17
 - Overdue gaps: 01 20 39 50 69 + 09
-- Hot streak (fast decay): 24 29 32 45 58 + 01
-- Pair affinity: 16 21 35 40 41 + 24
-- Adaptive (self-tuning): 26 30 43 48 51 + 12
-- Random quick pick (control): 01 22 26 45 52 + 05
+- Hot streak (fast decay): 24 29 32 45 60 + 01
+- Pair affinity: 03 27 44 53 62 + 22
+- Adaptive (self-tuning): 02 05 48 63 68 + 16
+- Random quick pick (control): 18 22 25 28 30 + 14
 
 ### Latest winning draw
 
