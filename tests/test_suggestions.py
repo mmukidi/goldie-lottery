@@ -7,7 +7,9 @@ import unittest
 
 import lotto_closeness as C
 import lotto_predictor as P
-import lotto_report
+import lotto_plan
+from unittest.mock import patch
+import os
 import lotto_score
 import lotto_wheel as W
 from lotto_data import GAMES
@@ -88,11 +90,17 @@ class WheelTests(unittest.TestCase):
         self.assertIsNone(W.wheel(list(range(1, 70)), list(range(1, 27)), 1))
         self.assertEqual(len(W.wheel(list(range(1, 70)), list(range(1, 27)), 9)["lines"]), 5)
 
+    @patch.dict(os.environ, GOLDIE_LINES="3", GOLDIE_WEEKLY_LIMIT="50", GOLDIE_MODE="wheel")
     def test_partial_wheel_never_played(self):
-        lines = [{"strategy": n} for n in W.wheel_names(3)] + [{"strategy": "Pattern match"}]
-        self.assertEqual([r["strategy"] for r in lotto_report.choose_lines(lines, 2)],
-                         ["Pattern match"])
-        self.assertEqual([r["strategy"] for r in lotto_report.choose_lines(lines, 3)], W.wheel_names(3))
+        lines = [dict(strategy=name, version="3", weights=f"asof=2026-12-16;mode=wheel;slot={i};count=3")
+                 for i, name in enumerate(W.wheel_names(3), 1)]
+        def active(rows):
+            return lotto_plan.active("powerball", dt.date(2026,12,19), rows)[0]
+        self.assertEqual(active(lines[:2]), [])
+        self.assertEqual(active(lines), lines)
+        with patch.dict(os.environ, GOLDIE_LINES="2"):
+            self.assertEqual(active(lines), [])
+            self.assertEqual(active(lines[:2]), [])
 
 
 class PopularityAndFreshnessTests(unittest.TestCase):
@@ -141,13 +149,16 @@ class ConsensusTests(unittest.TestCase):
 
 
 class LoggingTests(unittest.TestCase):
+    @patch.dict(os.environ, GOLDIE_LINES="3", GOLDIE_WEEKLY_LIMIT="50", GOLDIE_MODE="wheel")
     def test_multi_line_plan_logs_a_wheel(self):
         from zoneinfo import ZoneInfo
-        import json, os, shutil
+        import json, os
         ET = ZoneInfo("America/New_York")
         with tempfile.TemporaryDirectory() as folder:
             for name in ("powerball_draws.csv",):
-                shutil.copy(os.path.join("data", name), folder)
+                import lotto_data
+                draws = [r for r in lotto_data.load_draws("powerball", "data") if r[0] < dt.date(2026, 12, 19)]
+                lotto_data.save_draws("powerball", folder, draws)
             with open(os.path.join(folder, "jackpots.json"), "w") as fh:
                 json.dump({"games": {"powerball": {"annuity": 650_000_000, "cash": 300_000_000}}}, fh)
             now = dt.datetime(2026, 12, 19, 9, 0, tzinfo=ET)

@@ -35,25 +35,28 @@ class CardStateTests(unittest.TestCase):
 
     def test_fold_lists_only_unplayed_lines(self):
         html = lotto_site._next_card(PAYLOAD, "powerball", dt.datetime(2026, 12, 12, 3, 0, tzinfo=ET))
-        self.assertEqual(html.count("Adaptive (self-tuning)"), 1)
+        self.assertEqual(html.count("<h3>Adaptive (self-tuning)</h3>"), 1)
         self.assertIn("Other 1 logged line (not played)", html)
         self.assertIn("Random quick pick (control)", html)
 
     def test_money_banner(self):
         banner = lotto_site._money_banner({"summary": [
             {"game": "powerball", "cost_dollars": 6, "prize_dollars": 4, "draws": 3, "jackpots": 0}]})
-        self.assertIn("$4 won on $6 of tickets", banner)
+        self.assertIn("$4 in base prizes on $6 of tickets", banner)
         self.assertIn("3 scored lines", banner)
 
 
 
 class PicksFeedTests(unittest.TestCase):
-    def test_plan_rule_follows_the_ladder(self):
-        self.assertIn("under $100 million", lotto_site._plan_rule(29e6))
-        self.assertIn("2 lines on the next drawing", lotto_site._plan_rule(150e6))
-        self.assertIn("2 lines on each of the next 2", lotto_site._plan_rule(300e6))
-        self.assertIn("3 lines on each of the next 3", lotto_site._plan_rule(900e6))
-        self.assertIn("not known", lotto_site._plan_rule(None))
+    def test_plan_rule_uses_frozen_status(self):
+        from copy import deepcopy
+        payload = deepcopy(PAYLOAD)
+        plan = payload["upcoming"][0]["plan"]
+        for amount in (29e6, 150e6, 300e6, 900e6, None):
+            plan.update(annuity=amount, status="v3 coverage")
+            feed = lotto_site.picks_feed(payload)["draws"][0]
+            self.assertEqual(feed["plan"]["rule"], "v3 coverage")
+            self.assertEqual(feed["plan"]["cost_next_draw"], 2)
 
     def test_site_publishes_the_extension_logic(self):
         import os, tempfile, json as _json
@@ -77,8 +80,8 @@ class PicksFeedTests(unittest.TestCase):
         self.assertEqual(played, ["Adaptive (self-tuning)"])
         self.assertEqual(draw["lines"][0]["rank"], 1)
         self.assertEqual(draw["plan"]["order"], ["Adaptive (self-tuning)"])
-        self.assertIn("1 line on the next drawing", draw["plan"]["rule"])
-        self.assertEqual(draw["lines"][1]["whites"], [7, 8, 9, 10, 11])
+        self.assertEqual(draw["plan"]["rule"], "Archived plan")
+        self.assertEqual(len(draw["lines"]), 1)  # never export controls
 
 
 if __name__ == "__main__":

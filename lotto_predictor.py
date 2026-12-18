@@ -5,7 +5,7 @@ Lottery predictor (for fun) - Powerball and Mega Millions
 One script that:
   1. UPDATES its data files from the official NY Open Data lottery feeds
      (data.ny.gov), appending only draws it doesn't have yet.
-  2. Builds 5 guesses per game for the next draw using 5 strategies.
+  2. Builds a budgeted set and separate experimental lines.
   3. LOGS every guess before the draw, and SCORES them automatically on the
      next run once the real results arrive.
   4. Rebuilds an Excel workbook (draws, frequency, next picks, scorecard).
@@ -193,20 +193,49 @@ VOTERS = ["Pattern match", "Formula (frequency + due + hot)", "Balanced profile"
           "Hot streak (fast decay)", "Pair affinity"]
 
 
+def midranks(scores):
+    """Zero-based average ranks, including ties."""
+    order = sorted(scores, key=scores.get, reverse=True)
+    result = {}
+    for _, group in itertools.groupby(order, key=scores.get):
+        tied = list(group)
+        rank = len(result) + (len(tied) - 1) / 2
+        result.update(dict.fromkeys(tied, rank))
+    return result
+
+
+def rank_order(scores, history):
+    order = sorted(scores)
+    random.Random(repr(history[:3])).shuffle(order)
+    return sorted(order, key=scores.get, reverse=True)
+
+
+def combined(vectors, pool):
+    # Collapse duplicates, then discount positively correlated rank signals.
+    ranks = list({tuple(sorted(r.items())): r for r in map(midranks, vectors)}.values())
+    center = (pool - 1) / 2
+    norms = [math.sqrt(sum((v-center)**2 for v in r.values())) for r in ranks]
+    votes = Counter()
+    for i, r in enumerate(ranks):
+        if not norms[i]:
+            continue
+        redundancy = sum(max(0, sum((r[k]-center)*(other[k]-center) for k in r)
+                             / (norms[i]*norms[j]))
+                         for j, other in enumerate(ranks) if norms[j])
+        for k, rank in r.items():
+            votes[k] += (pool-rank) / redundancy
+    return {n: votes[n] for n in range(1, pool+1)}
+
+
 def consensus_votes(H, cfg):
-    """Borda votes: each strategy ranks every number; a number gets (pool - rank) points
-    from each. Returns (white votes, bonus votes)."""
-    white, bonus = Counter(), Counter()
+    white, bonus = [], []
     for name in VOTERS:
-        ws, bonus_of, _value, _limit, _tie = _profile(name, H, cfg, None)
-        for rank, n in enumerate(sorted(ws, key=lambda x: (-ws[x], x))):
-            white[n] += cfg["whites"] - rank
+        ws, bonus_of, *_ = _profile(name, H, cfg, None)
+        white.append(ws)
         bs = bonus_of(())
         if any(bs.values()):
-            for rank, n in enumerate(sorted(bs, key=lambda x: (-bs[x], x))):
-                bonus[n] += cfg["bonus"] - rank
-    return ({n: white.get(n, 0) for n in range(1, cfg["whites"] + 1)},
-            {n: bonus.get(n, 0) for n in range(1, cfg["bonus"] + 1)})
+            bonus.append(bs)
+    return combined(white, cfg["whites"]), combined(bonus, cfg["bonus"])
 
 
 def _consensus_profile(H, cfg):
@@ -214,9 +243,10 @@ def _consensus_profile(H, cfg):
     votes, bvotes = consensus_votes(H, cfg)
     prof = lotto_patterns.profile(H, cfg["whites"], cfg["bonus"])
     top = max(votes.values()) or 1
+    pair = _pairs_profile(H, cfg)[2]
     # Votes first; the recent-pattern fit breaks near ties (one fit point ~ 4% of a top vote).
     return (votes, (lambda combo: bvotes),
-            (lambda c: sum(votes[x] for x in c) / top + 0.2 * lotto_patterns.fit(c, prof)), 18, False)
+            (lambda c: sum(votes[x] for x in c) / top + 0.2 * lotto_patterns.fit(c, prof) + 0.02 * pair(c)), 18, False)
 
 
 def s_consensus(H, cfg):
@@ -298,9 +328,8 @@ def bonferroni_z(tests, alpha=0.05, floor=2.5):
 Z_ADOPT = bonferroni_z(N_CANDIDATES)
 
 def rank_pct(scores, winners):
-    order = sorted(scores, key=scores.get, reverse=True)
-    pos = {n: i for i, n in enumerate(order)}
-    return statistics.mean(pos[w] for w in winners) / (len(order) - 1)
+    pos = midranks(scores)
+    return statistics.mean(pos[w] for w in winners) / (len(pos) - 1)
 
 def build_tests(draws, cfg, target, days, window):
     chrono = sorted([x for x in draws if x[0] < target], key=lambda x: x[0])
@@ -310,34 +339,39 @@ def build_tests(draws, cfg, target, days, window):
         if len(H) >= 30: tests.append((H, w, b))
     return tests
 
-def eval_params(params, tests, cfg, bonus):
+def eval_params(params, tests, cfg, bonus, cache=None):
     wf, wd, wh, half = params
     out = []
-    for H, w, b in tests:
-        if bonus:
-            sc = score_pool([[bb] for _, bb in H], cfg["bonus"], wf, wd, wh, half)
-            out.append(rank_pct(sc, [b]))
-        else:
-            sc = score_pool([ww for ww, _ in H], cfg["whites"], wf, wd, wh, half)
-            out.append(rank_pct(sc, w))
+    cache = {} if cache is None else cache
+    for index, (H, w, b) in enumerate(tests):
+        key = index, half, bonus
+        if key not in cache:
+            sample = [[bb] for _, bb in H] if bonus else [ww for ww, _ in H]
+            cache[key] = score_components(sample, cfg["bonus" if bonus else "whites"], half)
+        f, d, h = cache[key]
+        sc = {n: wf*f[n]+wd*d[n]+wh*h[n] for n in f}
+        out.append(rank_pct(sc, [b] if bonus else w))
     return out
 
 def tune(draws, cfg, target, days, window=60):
     tests = build_tests(draws, cfg, target, days, window)
+    if not tests:
+        raise ValueError("not enough prior draws to tune")
     res = {}
+    cache = {}
     for key, bonus in (("whites", False), ("bonus", True)):
-        base = eval_params(DEFAULT_PARAMS, tests, cfg, bonus)
+        base = eval_params(DEFAULT_PARAMS, tests, cfg, bonus, cache)
         best, best_z, best_vals = DEFAULT_PARAMS, 0.0, base
         for wts in GRID_WEIGHTS:
             for half in GRID_HALF:
                 p = (*wts, half)
                 if p == DEFAULT_PARAMS: continue
-                vals = eval_params(p, tests, cfg, bonus)
+                vals = eval_params(p, tests, cfg, bonus, cache)
                 diffs = [a - b for a, b in zip(base, vals)]      # >0 means candidate ranks winners better
                 sd = statistics.pstdev(diffs) or 1e-9
                 z = statistics.mean(diffs) / (sd / math.sqrt(len(diffs)))
                 if z > best_z: best, best_z, best_vals = p, z, vals
-        adopted = best_z >= Z_ADOPT
+        adopted = len(tests) >= 30 and best_z >= Z_ADOPT
         res[key] = dict(params=best if adopted else DEFAULT_PARAMS, adopted=adopted, z=best_z,
                         best_candidate=best, default_metric=statistics.mean(base),
                         chosen_metric=statistics.mean(best_vals if adopted else base),
@@ -354,10 +388,7 @@ def make_adaptive(tuned):
         return combo, max(ss, key=ss.get)
     return s_adaptive
 
-# Lines played on the same draw claim numbers in this order. Adaptive is first
-# because the spending cap buys it before any other line, so it keeps the pick
-# it would have made alone. Formula is the same family and takes its next-best
-# combo. Balanced, overdue, hot, and pairs follow, each with its own objective.
+# Canonical order for coverage selection and display.
 JOINT_PRIORITY = [
     "Pattern match",
     "Consensus vote",
@@ -449,13 +480,15 @@ def _best_in(cands, value, lo, hi, pool, level, previous=None, past=()):
     low = min(v for v, _ in scored)
     cutoff = top - POPULAR_TOLERANCE * max(abs(top - low), 1e-9)
     near = [(v, c) for v, c in scored if v >= cutoff]
+    if os.getenv("GOLDIE_POPULARITY", "1") == "0":
+        return max(near, key=lambda vc: vc[0])[1]
     near.sort(key=lambda vc: (len(popularity_flags(vc[1], pool, past)), -vc[0], vc[1]))
     return near[0][1]
 
 def _select_whites(scores, value, limit, lo, hi, pool, blocked, previous=None, past=()):
     """Best remaining combo. Filters loosen before a white ball may repeat;
     the freshness rule is dropped only if nothing else fits."""
-    ranked = sorted(scores, key=lambda n: (-scores[n], n))
+    ranked = rank_order(scores, past)
     unused = [n for n in ranked if n not in blocked]
     for prev in ((previous, None) if previous else (None,)):
         for level in range(6):
@@ -591,7 +624,10 @@ def learn_note(tuned):
 def audit(game, draws, days, n_test, window):
     """Honest out-of-sample test of self-tuning: tune using only data before each test draw."""
     cfg = GAMES[game]
-    chrono = sorted(draws, key=lambda x: x[0])[-n_test:]
+    chrono = [r for r in sorted(draws, key=lambda x: x[0])[-n_test:] if build_tests(draws, cfg, r[0], days, window)]
+    if not chrono:
+        print("Insufficient history for audit")
+        return
     adap_w, base_w, adap_rank, base_rank, adopted = [], [], [], [], 0
     for d, w, b in chrono:
         tuned = tune(draws, cfg, d, days, window)
@@ -709,9 +745,9 @@ def write_workbook(path, all_draws, preds, scored, days, asof_start):
             cell = ws.cell(r + 2, c, h); cell.font = hf; cell.fill = hfill; cell.alignment = ctr; cell.border = box
         for i, (name, combo, bonus) in enumerate(p["picks"]):
             rr = r + 3 + i
-            ws.cell(rr, 1, name)
+            ws.cell(rr, 1, ("* " if name in p.get("active", ()) else "") + name)
             for c, v in enumerate(combo, start=2): ws.cell(rr, c, v)
-            ws.cell(rr, 7, bonus); ws.cell(rr, 8, f"=SUM(B{rr}:F{rr})"); ws.cell(rr, 9, STRATEGY_HELP[name])
+            ws.cell(rr, 7, bonus); ws.cell(rr, 8, f"=SUM(B{rr}:F{rr})"); ws.cell(rr, 9, STRATEGY_HELP.get(name, "Additional sample or wheel line"))
             for c in range(1, 10):
                 cell = ws.cell(rr, c); cell.border = box
                 cell.font = blue if 2 <= c <= 7 else body
@@ -719,7 +755,7 @@ def write_workbook(path, all_draws, preds, scored, days, asof_start):
             ws.cell(rr, 7).fill = PatternFill("solid", fgColor=bfill[g])
         if p.get("learn_note"):
             ws.cell(r + 3 + len(p["picks"]), 1, "Learning check: " + p["learn_note"]).font = Font(name=F, italic=True, size=9)
-        r += 13
+        r += max(13, len(p["picks"])+5)
     for col, w in zip("ABCDEFGHI", [34, 8, 8, 8, 8, 8, 12, 8, 70]): ws.column_dimensions[col].width = w
 
     # ---- Draw sheets
@@ -849,6 +885,7 @@ def main(argv=None):
     ap.add_argument("--days", type=int, default=365, help="history window in days (default 365)")
     ap.add_argument("--no-update", action="store_true", help="skip downloading new draws")
     ap.add_argument("--date", help="predict for the first draw on/after this date (YYYY-MM-DD); past dates allowed")
+    ap.add_argument("--replay-count", type=int, default=12, help="recent replay draws, 0 for full history")
     ap.add_argument("--backtest", action="store_true", help="walk-forward test of every strategy")
     ap.add_argument("--data-dir", default=os.path.join(HERE, "data"))
     ap.add_argument("--out", default=os.path.join(HERE, "output"))
@@ -877,16 +914,9 @@ def main(argv=None):
         all_draws[g] = load_draws(g, a.data_dir)
 
     if a.backtest:
+        import lotto_research
         for g in games:
-            res, rw, rb = backtest(g, all_draws[g], a.days)
-            cfg = GAMES[g]; n = len(rw)
-            print(f"\n{cfg['label']} walk-forward backtest over {n} draws (uses only earlier draws):")
-            print(f"  {'Strategy':34s} white/draw  bonus hit%  draws w/ 2+ whites")
-            for name, _ in STRATEGIES:
-                w, b = res[name]["w"], res[name]["b"]
-                print(f"  {name:34s} {statistics.mean(w):8.3f}   {100 * sum(b) / n:7.1f}%   {sum(x >= 2 for x in w)}")
-            print(f"  {'Random picks (sample)':34s} {statistics.mean(rw):8.3f}   {100 * sum(rb) / n:7.1f}%   {sum(x >= 2 for x in rw)}")
-            print(f"  {'Theoretical random':34s} {25 / cfg['whites']:8.3f}   {100 / cfg['bonus']:7.1f}%")
+            print(g, lotto_research.replay(g, all_draws[g], a.days, not a.no_learn, a.learn_window, a.replay_count))
         return 0
 
     if a.study:
@@ -918,33 +948,37 @@ def main(argv=None):
         H, wstart = history_for(all_draws[g], target, a.days, cfg)
         if len(H) < 30:
             print(f"[{cfg['label']}] not enough history ({len(H)} draws) - need at least 30."); continue
-        strategies = list(STRATEGIES); tuned = None; note = ""
-        if not a.no_learn:
-            tuned = tune(all_draws[g], cfg, target, a.days, a.learn_window)
-            strategies.append((ADAPTIVE_NAME, make_adaptive(tuned)))
-            note = learn_note(tuned)
-        picks = joint_lines(H, cfg, [name for name, _ in strategies], tuned)
+        import lotto_plan, lotto_score
+        existing = lotto_score.read_picks(log_path)
+        rows = [r for r in existing if r["game"] == g and r["target_date"] == str(target)]
+        tuned = note = None
+        fresh = not rows
+        if fresh:
+            try:
+                rows, tuned = lotto_plan.build(g, target, all_draws[g], existing, a.days, not a.no_learn, a.learn_window)
+            except ValueError as error:
+                print(cfg["label"], error)
+                continue
+            if tuned:
+                note = learn_note(tuned)
+        play, status = lotto_plan.active(g, target, rows)
+        print(status, "· * marks planned lines. Other lines are research only.")
+        picks = [(r["strategy"], list(map(int, r["whites"].split())), int(r["bonus"])) for r in rows]
         dates = [d for d, _, _ in all_draws[g] if wstart <= d < target]
-        preds[g] = dict(target=target, picks=picks, n=len(H), start=min(dates), last=max(dates), learn_note=note)
-        if tuned and not a.no_log:
+        preds[g] = dict(target=target, picks=picks, active={r["strategy"] for r in play}, status=status, n=len(H), start=min(dates), last=max(dates), learn_note=note)
+        if tuned and not a.no_log and not a.date:
             append_learning_log(os.path.join(a.data_dir, "learning_log.csv"), g, target, tuned)
         window_start = wstart if window_start is None else min(window_start, wstart)
         print(f"\n{cfg['label']} - draw {target:%a %Y-%m-%d} ({cfg['draw_time']}); {len(H)} draws from {min(dates)} to {max(dates)}")
         for name, combo, bonus in picks:
-            print(f"  {name:34s} {' '.join(f'{x:02d}' for x in combo)}  + {bonus:02d}   (sum {sum(combo)})")
+            print("*" if any(r["strategy"] == name for r in play) else " ", f" {name:34s} {' '.join(f'{x:02d}' for x in combo)}  + {bonus:02d}   (sum {sum(combo)})")
         if note: print(f"  Learning check: {note}")
         actual = next(((w, b) for d, w, b in all_draws[g] if d == target), None)
         if actual:
             print(f"  Actual result for {target}: {' '.join(f'{x:02d}' for x in actual[0])} + {actual[1]:02d}")
             for name, combo, bonus in picks:
                 print(f"    {name:34s} white matches {len(set(combo) & set(actual[0]))}, {cfg['bonus_name']} {'hit' if bonus == actual[1] else 'miss'}")
-        if not a.no_log and picks:
-            import lotto_score
-            rows = [dict(game=g, target_date=target.isoformat(), strategy=name,
-                         whites=" ".join(str(n) for n in combo), bonus=bonus,
-                         generated_at=dt.datetime.now().isoformat(timespec="seconds"),
-                         version=lotto_score.LOG_VERSION,
-                         weights=lotto_score.format_weights(name, tuned)) for name, combo, bonus in picks]
+        if not a.no_log and picks and fresh and target == next_draw_date(g, default_start()):
             added, status = lotto_score.commit_pick_set(log_path, rows, now=now_et(), actual_known=actual is not None)
             if added:
                 print(f"\nLogged {added} new guess(es) to {log_path}")
@@ -969,7 +1003,10 @@ def main(argv=None):
             cfg = GAMES[g]
             lines.append(f"{cfg['label']} draw TOMORROW, {p['target']:%a %b %d} at {cfg['draw_time']}. "
                          f"Based on {p['n']} draws ({p['start']} to {p['last']}).")
+            lines.append(p["status"])
             for name, combo, bonus in p["picks"]:
+                if name not in p["active"]:
+                    continue
                 lines.append(f"  {name}: {' '.join(f'{x:02d}' for x in combo)} + {cfg['bonus_name']} {bonus:02d}")
             if p.get("learn_note"): lines.append("  Learning: " + p["learn_note"])
         msg = "\n".join(lines)

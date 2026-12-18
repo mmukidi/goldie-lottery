@@ -190,6 +190,11 @@ def commit_pick_set(path, rows, now=None, actual_known=False):
         item["version"] = item["version"] or LOG_VERSION
         item["generated_at"] = item["generated_at"] or _stamp(now)
         stamped.append(item)
+    if any("size=" in r["weights"] for r in stamped):
+        import lotto_feedback
+        issues = lotto_feedback.validate_set(game, target, stamped)
+        if issues:
+            raise ValueError("Invalid pick set: " + ", ".join(issues))
     if not os.path.exists(path):
         _write_rows(path, PICK_FIELDS, stamped)
     elif _header_fields(path) != PICK_FIELDS:
@@ -265,16 +270,6 @@ def format_weights(name, tuned=None):
     return "fixed"
 
 
-def _plan_lines(game, data_dir):
-    """Lines per drawing from the spending plan, using the stored jackpot."""
-    import lotto_report
-    try:
-        jack = (lotto_data.load_jackpots(data_dir).get("games") or {}).get(game) or {}
-        return lotto_report.spend_plan(jack.get("annuity"))["lines"]
-    except Exception:
-        return 1
-
-
 def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window=60):
     """Log the next draw for each game, if the cutoff is still open and nothing is logged.
 
@@ -283,6 +278,7 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
     """
     import lotto_predictor as predictor
 
+    live = now is None
     now = now_et() if now is None else now
     start = predictor.default_start(now)
     messages, notes = [], {}
@@ -300,51 +296,15 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
             messages.append(
                 f"[{cfg['label']}] not logging {target.isoformat()}: sales cutoff has passed or the draw is already stored")
             continue
-        history, _ = predictor.history_for(draws, target, days, cfg)
-        if len(history) < 30:
-            messages.append(f"[{cfg['label']}] not enough history to log {target.isoformat()}")
+        import lotto_plan
+        try:
+            rows, tuned = lotto_plan.build(game, target, draws, existing, days, learn, learn_window)
+        except ValueError as error:
+            messages.append(f"[{cfg['label']}] {error}")
             continue
-        tuned = None
-        strategies = list(predictor.STRATEGIES)
-        if learn:
-            tuned = predictor.tune(draws, cfg, target, days, learn_window)
-            strategies.append((predictor.ADAPTIVE_NAME, predictor.make_adaptive(tuned)))
+        if tuned:
             notes[game] = predictor.learn_note(tuned)
-        # Each strategy's previous line, so the new one changes at least 2 numbers.
-        previous = {}
-        for row in sorted((r for r in existing if r["game"] == game), key=lambda r: r["target_date"]):
-            previous[row["strategy"]] = [int(x) for x in str(row["whites"]).split()]
-        rows = []
-        for name, combo, bonus in predictor.joint_lines(history, cfg, [n for n, _ in strategies], tuned, previous):
-            rows.append({
-                "game": game, "target_date": target.isoformat(), "strategy": name,
-                "whites": " ".join(str(n) for n in sorted(combo)), "bonus": bonus,
-                "generated_at": _stamp(now), "version": LOG_VERSION,
-                "weights": format_weights(name, tuned),
-            })
-        # A multi-line plan plays a key-number wheel built from the Consensus vote.
-        n_plan = _plan_lines(game, data_dir)
-        if n_plan >= 2:
-            import lotto_wheel
-            votes, bvotes = predictor.consensus_votes(history, cfg)
-            ranked = sorted(votes, key=lambda n: (-votes[n], n))
-            ranked_b = sorted(bvotes, key=lambda n: (-bvotes[n], n))
-            built = lotto_wheel.wheel(ranked, ranked_b, n_plan)
-            if built:
-                for name, (whites, bonus) in zip(lotto_wheel.wheel_names(len(built["lines"])), built["lines"]):
-                    rows.append({
-                        "game": game, "target_date": target.isoformat(), "strategy": name,
-                        "whites": " ".join(str(n) for n in sorted(whites)), "bonus": bonus,
-                        "generated_at": _stamp(now), "version": LOG_VERSION,
-                        "weights": "wheel: " + built["guarantee"],
-                    })
-        whites, bonus = predictor.control_line(game, target, cfg)
-        rows.append({
-            "game": game, "target_date": target.isoformat(), "strategy": predictor.CONTROL_NAME,
-            "whites": " ".join(str(n) for n in whites), "bonus": bonus,
-            "generated_at": _stamp(now), "version": LOG_VERSION, "weights": "random",
-        })
-        added, status = commit_pick_set(log_file, rows, now=now, actual_known=known)
+        added, status = commit_pick_set(log_file, rows, now=now_et() if live else now, actual_known=known)
         messages.append(f"[{cfg['label']}] logged {added} line(s) for {target.isoformat()} ({status})")
     return messages, notes
 
@@ -412,6 +372,7 @@ def _strategy_order():
 
 
 def _summary_stats(rows, pool, bonus_pool):
+    import lotto_research
     whites = [int(row["white_matches"]) for row in rows]
     specials = [int(row["special_match"]) for row in rows]
     mean, var = white_mean_var(pool)
@@ -434,12 +395,12 @@ def _summary_stats(rows, pool, bonus_pool):
         "avg_whites": round(avg, 4),
         "random_whites": round(mean, 4),
         "z_whites": round(z_white, 4),
-        "ci_whites": [round(avg - 1.96 * se, 4), round(avg + 1.96 * se, 4)],
+        "ci_whites": lotto_research.chance_band(pool, n),
         "special_hits": int(sum(specials)),
         "special_rate": round(rate, 4),
         "random_special": round(p, 4),
         "z_special": round(z_special, 4),
-        "ci_special": [round(rate - 1.96 * se_s, 4), round(rate + 1.96 * se_s, 4)],
+        "ci_special": lotto_research.binomial_interval(sum(specials), n),
         "prize_dollars": prize,
         "jackpots": jackpots,
         "cost_dollars": cost,
@@ -580,7 +541,7 @@ def build_scorecard(data_dir, tuner_notes=None, include_tuner=True, now=None):
         "tuner": notes,
         "max_abs_z": round(max(zs), 4) if zs else None,
         # Several z-scores are on the card, so the bar is corrected for how many there are.
-        "z_bar": predictor.bonferroni_z(len(zs), floor=Z_BAR) if zs else Z_BAR,
+        "z_bar": predictor.bonferroni_z(2*len(zs), floor=Z_BAR) if zs else Z_BAR,
         "z_tests": len(zs),
         "z_adopt": predictor.Z_ADOPT,
         "z_candidates": predictor.N_CANDIDATES,
@@ -602,7 +563,7 @@ def render_markdown(card):
         "",
         f"Logged lines compared with the draws that actually happened. This is a record, not evidence that the next draw can be predicted. Every combination of a given game has the same odds. A result is treated as chance unless it clears **z >= {card['z_bar']}**. That bar is corrected for the {card.get('z_tests', 0)} z-scores on this card: the best of many scores clears a single-test bar by luck far more often than one score does.",
         "",
-        "White-ball chance is **25/69** for Powerball and **25/70** for Mega Millions (five picked numbers times five winning numbers, over the pool). The special ball hits with chance **1/26** and **1/24**. z uses the hypergeometric variance for white matches and the binomial variance for the special ball. The 95% interval is a normal approximation; with only a few scored draws it is wide and can fall outside the possible range.",
+        "White-ball chance is **25/69** for Powerball and **25/70** for Mega Millions (five picked numbers times five winning numbers, over the pool). The special ball hits with chance **1/26** and **1/24**. z uses the hypergeometric variance for white matches and the binomial variance for the special ball. White ranges are central 95% chance bands from the hypergeometric convolution. Special rates use exact 95% binomial intervals. Small samples are inconclusive.",
         "",
         card["prize_note"],
         "",
@@ -627,9 +588,9 @@ def render_markdown(card):
         labels = {game: cfg["label"] for game, cfg in GAMES.items()}
         for row in card["strategies"]:
             white = (f"{row['avg_whites']:.2f} vs {row['random_whites']:.2f}, "
-                     f"z={_fmt_z(row['z_whites'])}, CI {row['ci_whites'][0]:.2f} to {row['ci_whites'][1]:.2f}")
+                     f"z={_fmt_z(row['z_whites'])}, chance band {row['ci_whites'][0]:.2f} to {row['ci_whites'][1]:.2f}")
             special = (f"{row['special_hits']}/{row['draws']} ({100 * row['special_rate']:.1f}%) "
-                       f"vs {100 * row['random_special']:.1f}%, z={_fmt_z(row['z_special'])}")
+                       f"CI {row['ci_special'][0]:.1%}–{row['ci_special'][1]:.1%} vs {100 * row['random_special']:.1f}%, z={_fmt_z(row['z_special'])}")
             prize = _money(row["prize_dollars"])
             if row["jackpots"]:
                 prize += f" + {row['jackpots']} jackpot"
@@ -641,7 +602,7 @@ def render_markdown(card):
         jackpots = sum(row["jackpots"] for row in card["strategies"])
         extra = f", plus {jackpots} jackpot hit(s) not given a dollar value" if jackpots else ""
         lines.extend(["",
-                      f"Across every scored line: **{_money(total_prize)}** in base prizes against **{_money(total_cost)}** in ticket cost{extra}."])
+                      f"Hypothetical cost of all experiments, including controls: **{_money(total_prize)}** in base prizes against **{_money(total_cost)}** in ticket cost{extra}."])
         if card["max_abs_z"] is not None and card["max_abs_z"] < card["z_bar"]:
             lines.append(
                 f"The largest |z| on this card is **{card['max_abs_z']:.2f}**, under the {card['z_bar']} bar. That is what chance looks like on this sample.")

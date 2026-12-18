@@ -10,6 +10,8 @@ import os
 
 import lotto_data
 import lotto_heat
+import lotto_plan
+import lotto_research
 import lotto_patterns
 import lotto_score
 from lotto_data import GAMES, load_details
@@ -21,55 +23,12 @@ HONESTY = (
     "not a forecast. A result is treated as chance unless it clears a z bar corrected for how many "
     "results were tested (about z >= 3)."
 )
-# Advertised annuity jackpot → how many upcoming drawings to budget, and how many
-# lines on each. The cap stops at 3 and 3 so a huge pot does not become an open spend.
-# Under $100M: 1 drawing, 1 line. $100–200M: 1 drawing, 2 lines.
-# $200–500M: 2 drawings, 2 lines. $500M and up: 3 drawings, 3 lines.
-LINE_PRIORITY = [
-    "Key-number wheel 1/5", "Key-number wheel 2/5", "Key-number wheel 3/5", "Key-number wheel 4/5", "Key-number wheel 5/5",
-    "Key-number wheel 1/4", "Key-number wheel 2/4", "Key-number wheel 3/4", "Key-number wheel 4/4",
-    "Key-number wheel 1/3", "Key-number wheel 2/3", "Key-number wheel 3/3",
-    "Key-number wheel 1/2", "Key-number wheel 2/2",
-    "Pattern match",
-    "Consensus vote",
-    "Adaptive (self-tuning)",
-    "Formula (frequency + due + hot)",
-    "Balanced profile",
-    "Overdue gaps",
-    "Hot streak (fast decay)",
-    "Pair affinity",
-]
-SPEND_NOTE = (
-    "The ladder uses the advertised annuity jackpot, which is the number in the headlines. "
-    "The cash value is what a lump-sum prize is closer to, and it is lower. "
-    "Under $100 million: 1 line on the next drawing. "
-    "$100 million up to $200 million: 2 lines on that drawing. "
-    "$200 million up to $500 million: 2 lines on each of the next 2 drawings. "
-    "$500 million and up: 3 lines on each of the next 3 drawings, and it does not go past that. "
-    "Extra lines cost extra money and raise the chance roughly in proportion. They are still separate long shots."
-)
-DIVERSIFY_NOTE = (
-    "Lines saved for the same draw do not share a white ball, and each line uses a different bonus ball. "
-    "Adaptive picks first, then the formula, then balanced, overdue, hot, and pairs. "
-    "Each later line takes its best numbers that are still free, and keeps its shape filters until those filters have to loosen. "
-    "Spreading the lines covers more of the pool. Each line still has the same jackpot odds; this is more coverage, not a better ticket."
-)
-
-
-def spend_plan(annuity):
-    """How many drawings and lines to budget from an advertised annuity jackpot."""
-    if annuity is None:
-        return {"drawings": 1, "lines": 1, "known": False}
-    amount = float(annuity)
-    if amount >= 500_000_000:
-        drawings, lines = 3, 3
-    elif amount >= 200_000_000:
-        drawings, lines = 2, 2
-    elif amount >= 100_000_000:
-        drawings, lines = 1, 2
-    else:
-        drawings, lines = 1, 1
-    return {"drawings": drawings, "lines": lines, "known": True}
+LINE_PRIORITY = lotto_plan.model.JOINT_PRIORITY
+SPEND_NOTE = ("The Monday–Sunday limit covers both games. Each draw gets one line if affordable, "
+              "then extra lines in date order. The jackpot does not change the limit.")
+DIVERSIFY_NOTE = ("Coverage assigns distinct numbers in this order before testing the single-line strategy: "
+                  + ", ".join(LINE_PRIORITY) + ". Random mode samples uniform lines. "
+                  "Wheel mode shares key numbers. Two whites alone pay no prize.")
 
 
 def _draw_at(game, day):
@@ -95,18 +54,6 @@ def format_pot(amount):
     if abs(millions - round(millions)) < 0.05:
         return f"${round(millions):,.0f} million"
     return f"${millions:,.1f} million"
-
-
-def choose_lines(lines, count):
-    # A logged key-number wheel is used only when its size matches the plan; a partial
-    # wheel would break its guarantee.
-    lines = [row for row in lines if not row["strategy"].startswith("Key-number wheel")
-             or row["strategy"].endswith(f"/{count}")]
-    by_name = {row["strategy"]: row for row in lines}
-    ordered = [by_name[name] for name in LINE_PRIORITY if name in by_name]
-    seen = {row["strategy"] for row in ordered}
-    ordered.extend(row for row in lines if row["strategy"] not in seen)
-    return ordered[:count]
 
 
 def _future_draw_dates(game, first, count):
@@ -256,6 +203,7 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         upcoming.append({
             "game": game, "label": cfg["label"], "bonus_name": cfg["bonus_name"],
             "date": target.isoformat(), "pretty": _pretty_date(target),
+            "windows": lotto_research.windows(lotto_data.load_draws(game, data_dir), target),
             "following_pretty": _pretty_date(following),
             "draw_at": _draw_at(game, target),
             "draw_time": cfg["draw_time"], "cutoff": "10:00 PM ET",
@@ -263,6 +211,8 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
                 "strategy": row["strategy"],
                 "whites": _nums(row["whites"]),
                 "bonus": int(row["bonus"]),
+                "generated_at": row.get("generated_at"),
+                "version": row.get("version"),
                 "weights": row.get("weights") or "",
             } for row in logged],
         })
@@ -322,24 +272,23 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
     jackpots = jackpots or {}
     for block in upcoming:
         pot = jackpots.get(block["game"]) or {}
-        plan = spend_plan(pot.get("annuity"))
         first = dt.date.fromisoformat(block["date"])
-        dates = _future_draw_dates(block["game"], first, plan["drawings"])
         price = lotto_score.ticket_cost(block["game"], first)
-        chosen = choose_lines(block["lines"], plan["lines"])
+        chosen, status = lotto_plan.active(block["game"], first, block["lines"])
+        if chosen and not any(r[0] == lotto_plan.predecessor(block["game"], first)
+                              for r in lotto_data.load_draws(block["game"], data_dir)):
+            chosen, status = [], "Missing previous result"
         block["plan"] = {
+            "status": status, "weekly_limit": lotto_plan.settings()[0],
+            "coverage": lotto_plan.metrics(block["game"], chosen),
             "annuity": pot.get("annuity"),
             "cash": pot.get("cash"),
             "annuity_label": format_pot(pot.get("annuity")),
             "cash_label": format_pot(pot.get("cash")),
-            "drawings": plan["drawings"],
-            "lines_per_drawing": plan["lines"],
-            "known": plan["known"],
-            "price": price,
-            "tonight": len(chosen) * price,
-            "total": plan["drawings"] * plan["lines"] * price,
-            "dates": [day.isoformat() for day in dates],
-            "date_labels": [_pretty_date(day) for day in dates],
+            "drawings": 1, "lines_per_drawing": len(chosen),
+            "known": pot.get("annuity") is not None, "price": price,
+            "tonight": len(chosen)*price, "total": len(chosen)*price,
+            "dates": [first.isoformat()], "date_labels": [_pretty_date(first)],
             "play": chosen,
             "source": pot.get("source"),
         }
@@ -360,6 +309,8 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         "heat": heat,
         "patterns": patterns,
         "freshness": scorecard.get("data") or [],
+        "prospective": {game: lotto_research.prospective(game, picks, lotto_data.load_draws(game, data_dir))
+                        for game in GAMES},
         "summary": summary,
         "max_abs_z": scorecard.get("max_abs_z"),
         "z_bar": scorecard.get("z_bar", lotto_score.Z_BAR),
@@ -443,33 +394,18 @@ def _game_md(game, payload):
             cash = f" Cash value about {plan['cash_label']}." if plan.get("cash_label") else ""
             lines.append(f"Advertised jackpot **{plan['annuity_label']}**.{cash}")
         else:
-            lines.append("Advertised jackpot was not available, so the plan stays at the smallest step: 1 line on the next drawing.")
-        lines.append("")
-        drawings = plan.get("drawings", 1)
-        per = plan.get("lines_per_drawing", 1)
-        if drawings == 1:
-            headline = f"Play {count_phrase(per, 'line')} on the next drawing."
-        else:
-            headline = (
-                f"Play {count_phrase(per, 'line')} on each of the next {count_phrase(drawings, 'drawing')}.")
-        lines.append(
-            f"**{headline}** Tonight is ${plan.get('tonight', 0):,.0f}. "
-            f"The full cap, if you follow every date below, is ${plan.get('total', 0):,.0f}.")
-        lines.append("")
-        if plan.get("date_labels"):
-            lines.append("Dates in this cap: " + "; ".join(plan["date_labels"]) + ".")
-            lines.append("")
-        if drawings > 1:
-            lines.append(
-                "Only the first date is logged tonight. Later dates keep the same line count in the budget. "
-                "Their numbers are written the morning of that draw, after the results in between are in.")
-            lines.append("")
+            lines.append("Jackpot unavailable.")
+        lines.extend(["", lotto_plan.describe(plan) if "coverage" in plan else "Historical plan",
+                      f"Planned cost for this draw **${plan.get('tonight', 0)}**.", ""])
+        if game in payload.get("prospective", {}):
+            lines.extend(["**Logged plan vs random**", "",
+                          lotto_research.comparison_text(payload["prospective"][game]), ""])
         lines.append(SPEND_NOTE)
         lines.append("")
         lines.append(DIVERSIFY_NOTE)
         lines.append("")
         if not plan.get("play"):
-            lines.append("No lines are logged for the next draw yet.")
+            lines.append("No active recommendation for this draw.")
             lines.append("")
         else:
             lines.append("Lines inside the cap:")
@@ -595,7 +531,7 @@ def render_daily_md(payload):
         "",
         "Powerball and Mega Millions are separate sections. The website opens with both games together, "
         "then a tab for each: past draws beside the logged lines, and a one-year hot and cold tally. "
-        "Each section here opens with the next draw and a spending cap based on the advertised jackpot.",
+        "Each section here opens with the next draw and a shared weekly limit.",
         "",
         payload["honesty"],
         "",

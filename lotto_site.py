@@ -15,6 +15,8 @@ import shutil
 import sys
 
 import lotto_heat
+import lotto_plan
+import lotto_research
 import lotto_patterns
 import lotto_report
 from lotto_data import GAMES
@@ -392,29 +394,15 @@ def _next_card(payload, game, built_at=None):
         chunks.append(f'<p class="pot">{_e(plan["annuity_label"])}</p>')
         if plan.get("cash_label"):
             chunks.append(f'<p class="cash">Cash value about {_e(plan["cash_label"])}.</p>')
-        chunks.append('<p class="note">Advertised annuity jackpot. The ladder uses this headline number.</p>')
-    else:
-        chunks.append("<p>Advertised jackpot was not available, so the plan stays at 1 line on the next drawing.</p>")
     drawings = plan.get("drawings", 1)
-    per = plan.get("lines_per_drawing", 1)
-    if drawings == 1:
-        headline = f"Play {lotto_report.count_phrase(per, 'line')} on the next drawing."
+    if "coverage" in plan:
+        chunks.append(f'<p class="note">{_e(lotto_plan.describe(plan))}</p>')
+        chunks.append(f'<p><strong>Planned cost for this draw · ${plan["tonight"]}</strong></p>')
     else:
-        headline = (
-            f"Play {lotto_report.count_phrase(per, 'line')} on each of the next "
-            f"{lotto_report.count_phrase(drawings, 'drawing')}.")
-    chunks.append(
-        f'<p><strong>{_e(headline)}</strong> '
-        f'Tonight ${plan.get("tonight", 0):,.0f}. '
-        f'Full cap ${plan.get("total", 0):,.0f} if you follow every date.</p>'
-    )
-    labels = plan.get("date_labels") or []
-    pretty = upcoming.get("pretty")
-    if labels and not (len(labels) == 1 and labels[0] == pretty):
-        chunks.append('<p class="note">' + _e("; ".join(labels)) + "</p>")
+        chunks.append("<p>Archived plan</p>")
     play = plan.get("play") or []
     if not play:
-        chunks.append("<p>No lines are logged for the next draw yet.</p>")
+        chunks.append("<p>No active recommendation for this draw.</p>")
     else:
         chunks.append("<p class=\"col-label\">Inside the cap</p>")
         for line in play:
@@ -423,6 +411,14 @@ def _next_card(payload, game, built_at=None):
             chunks.append(_ball_row(line["whites"], line["bonus"], kind))
             chunks.append("</div>")
     in_cap = {line["strategy"] for line in play}
+    windows = upcoming.get("windows", {})
+    if windows:
+        chunks.append('<details class="fold"><summary>Research · historical frequency</summary>'
+                      '<p class="note">Most frequent whites and counts. Ties truncated. These are descriptive.</p>')
+        for label, sample in windows.items():
+            top = ", ".join(f"{x:02d} ({n})" for x, n in sample["frequency"])
+            chunks.append(f'<p>{_e(label)} · {sample["draws"]} draws · {_e(top)}</p>')
+        chunks.append("</details>")
     saved = [line for line in (upcoming.get("lines") or []) if line["strategy"] not in in_cap]
     if saved:
         chunks.append("<details class=\"fold\">")
@@ -536,6 +532,9 @@ def _results_section(payload, game):
     for row in compare:
         chunks.append(_draw_card(row, kind, started))
     chunks.append("</section>")
+    if game in payload.get("prospective", {}):
+        result = lotto_research.comparison_text(payload["prospective"][game])
+        chunks.append(f'<section class="block"><h2>Logged plan vs random</h2><p>{_e(result)}</p></section>')
     chunks.append('<section class="block"><h2>Scorecard vs random</h2>')
     chunks.append(
         "<p class=\"note\">Each strategy is scored on its own logged lines. "
@@ -544,6 +543,8 @@ def _results_section(payload, game):
     rows = [row for row in payload.get("summary") or [] if row["game"] == game]
     if not rows:
         chunks.append("<p>No logged lines have been scored yet.</p>")
+    elif max(r["draws"] for r in rows) < 30:
+        chunks.append("<p>Insufficient data for strategy comparisons.</p>")
     for row in rows:
         chunks.append(
             f'<div class="pick"><h3>{_e(row["strategy"])}</h3>'
@@ -841,8 +842,8 @@ def _money_banner(payload):
     jackpot_txt = f" plus {lotto_report.count_phrase(jackpots, 'jackpot')}" if jackpots else ""
     return (
         '<section class="block money">'
-        '<p class="kicker">Running total</p>'
-        f'<p class="pot">{_e(_money(won))} won on {_e(_money(spent))} of tickets{jackpot_txt}</p>'
+        '<p class="kicker">All experiments · hypothetical</p>'
+        f'<p class="pot">{_e(_money(won))} in base prizes on {_e(_money(spent))} of tickets{jackpot_txt}</p>'
         f'<p class="note">Net {"+" if net >= 0 else "−"}{_e(_money(abs(net)))} across '
         f'{lotto_report.count_phrase(lines, "scored line")}, counted as if every logged line was played. '
         f'{"; ".join(per_game)}. Base prizes only.</p>'
@@ -944,23 +945,10 @@ def load_archive(report_dir):
     return payloads
 
 
-def _plan_rule(annuity):
-    if annuity is None:
-        return "Jackpot not known yet, so the plan stays at the minimum: 1 line on the next drawing."
-    amount = float(annuity)
-    if amount >= 500_000_000:
-        return "Jackpot $500 million or more: 3 lines on each of the next 3 drawings."
-    if amount >= 200_000_000:
-        return "Jackpot $200 million up to $500 million: 2 lines on each of the next 2 drawings."
-    if amount >= 100_000_000:
-        return "Jackpot $100 million up to $200 million: 2 lines on the next drawing."
-    return "Jackpot under $100 million: 1 line on the next drawing."
-
-
 def picks_feed(payload):
     """The upcoming draws as plain data, for the NC Lottery cart extension (extension/).
 
-    `plan` is the same spending plan the site shows (lotto_report.spend_plan): how many
+    `plan` is the same spending plan the site shows: how many
     lines to play on the next drawing, which lines (in LINE_PRIORITY order), and why.
     """
     import lotto_score
@@ -969,7 +957,7 @@ def picks_feed(payload):
         plan = block.get("plan") or {}
         play = plan.get("play") or []
         played = [line["strategy"] for line in play]
-        wheel = next((str(line.get("weights", ""))[len("wheel: "):] for line in play
+        wheel = next((str(line.get("weights", ""))[len("wheel: "):].split(";asof=")[0] for line in play
                       if str(line.get("weights", "")).startswith("wheel: ")), None)
         game = block["game"]
         table = lotto_score._PB_PRIZES if game == "powerball" else lotto_score._MM_PRIZES
@@ -979,6 +967,7 @@ def picks_feed(payload):
             "date": block.get("date"),
             "draw_at": block.get("draw_at"),
             "cutoff": block.get("cutoff"),
+            "coverage": plan.get("coverage"), "weekly_limit": plan.get("weekly_limit"),
             "plan": {
                 "lines": plan.get("lines_per_drawing", len(play)),
                 "drawings": plan.get("drawings", 1),
@@ -988,7 +977,7 @@ def picks_feed(payload):
                 "jackpot": plan.get("annuity_label"),
                 "cash": plan.get("cash_label"),
                 "jackpot_known": bool(plan.get("known")),
-                "rule": _plan_rule(plan.get("annuity")),
+                "rule": plan.get("status", "Archived plan"),
                 "order": played,
                 "wheel": wheel,
             },
@@ -1000,7 +989,7 @@ def picks_feed(payload):
                 {"strategy": line["strategy"], "whites": list(line["whites"]), "bonus": line["bonus"],
                  "played": line["strategy"] in played,
                  "rank": played.index(line["strategy"]) + 1 if line["strategy"] in played else None}
-                for line in block.get("lines") or []
+                for line in play
             ],
         })
     return {"updated": payload.get("updated"), "version": 3, "draws": draws}

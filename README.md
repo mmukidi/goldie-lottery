@@ -21,7 +21,7 @@ Python 3.9 or newer. The script itself is the standard library only. `pip instal
 | `--remind` | Only acts if a draw is tomorrow (ET) |
 | `--review [K]` | Where the model ranked the last K winning draws |
 | `--audit [N]` | Does self-tuning beat the default on the last N draws? |
-| `--backtest` | Walk-forward test of the five fixed strategies |
+| `--backtest` | Replay the deployed policy against equal-cost random lines |
 | `--date YYYY-MM-DD` | What would it have guessed for that date? |
 | `--ingest GAME FILE` | Add current-matrix draws from a text or JSON file |
 | `--no-update`, `--no-learn`, `--no-workbook`, `--game`, `--days`, `--learn-window` | Options |
@@ -56,11 +56,34 @@ Guesses are appended to `data/picks_log.csv` only before **10:00 PM ET** on the 
 
 After the refresh, new results are scored into `data/picks_scored.csv`: white matches, special-ball match, numbers hit and missed, prize tier, and the published base prize. Powerball is the $2 base chart (Power Play is extra and is not included). Mega Millions since 2025-04-08 is the $5 base chart. The $5 ticket's per-play multiplier is not in the draw feed, so it is not applied. Scoring a file twice does not add a second row.
 
-`reports/scorecard.md` is the long scorecard (averages against 25/69 and 25/70, special-ball rates against 1/26 and 1/24, prize versus cost, and a z-score). `reports/daily.md` is the short page, with Powerball and Mega Millions in separate sections. The website opens on both games together, then one tab per game. Each game opens with the next draw: the advertised jackpot, how many lines to play, and how many upcoming drawings that budget covers. Under $100 million the cap is 1 line on the next drawing. From $100 million to $200 million it is 2 lines on that drawing. From $200 million to $500 million it is 2 lines on each of the next 2 drawings. At $500 million and above it is 3 lines on each of the next 3 drawings, and it stops there. Only the nearest draw's lines are logged. Later drawings stay in the budget and get their numbers the morning of that draw.
+`reports/scorecard.md` is the long scorecard (averages against 25/69 and 25/70, special-ball rates against 1/26 and 1/24, prize versus cost, and a z-score). `reports/daily.md` is the short page, with Powerball and Mega Millions in separate sections. The website compares both games and shows each proposed set separately from research lines. The site and the CLI read the same frozen set. The CLI marks planned lines with an asterisk. Legacy rows without a recorded input date remain available for scoring but have no active recommendation. A new policy takes effect on the next unlogged target after the preceding result arrives.
 
-Lines logged for the same draw do not share a white ball, and each line uses a different bonus ball. Adaptive claims numbers first, then the formula, then balanced, overdue, hot, and pairs. A later strategy takes its best combo from what is left and keeps its shape filters until those filters have to loosen. That covers more numbers. Each line still has the same jackpot odds. Backtests still score each strategy on its own, without this spread. The rest of each section is the latest result, how the logged lines did, the last 10 draws, the scorecard against random, what we missed, and what the adaptive tuner would do. The tuner adopts a weight only at z >= 3.01, a bar corrected for the 38 settings it tries.
+## Recommendation settings
 
-Every pick set also logs **Random quick pick (control)**: a uniform random line seeded by game and draw date. It is never inside the spending cap. It is scored like any strategy, so the scorecard compares each strategy with a line you could have bought at the counter, not only with the theoretical average. A copy of each day's page is kept at `reports/archive/YYYY-MM-DD.md`.
+Set these environment variables consistently for generation and reporting. Defaults apply to the scheduled job.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| GOLDIE_WEEKLY_LIMIT | 20 | Whole dollars across both games, Monday to Sunday ET. Zero pauses recommendations. |
+| GOLDIE_LINES | 1 | Maximum lines per draw, from 1 through 3 |
+| GOLDIE_MODE | coverage | coverage, wheel or random |
+| GOLDIE_POPULARITY | 1 | Set to 0 to disable the experimental popularity tie breaker |
+
+The limit is a ceiling on hypothetical suggestions, not a spending tracker. One line per scheduled drawing costs $16 in a full current week. Allocate affordable lines in date order before a second or third round. No jackpot-based increases. Keep settings fixed through Sunday. Changing settings cannot undo prior purchases. No purchases or account data are recorded.
+
+Coverage uses distinct whites and bonuses. The first three strategies are Pattern match, Consensus vote and Adaptive when enabled. The optional wheel concentrates exposure on a smaller pool. Covering a pair does not guarantee a prize. Random mode samples distinct complete lines. A separate matched random set is always excluded from the plan. Only active lines are exported in picks.json. Exact any-prize odds count outcomes matching a bonus or at least three whites on any one line. Each distinct complete line contributes equally to jackpot probability.
+
+The log retains the CSV schema. Version 3 records the input date, allocation, strategy slot, mode and learning settings in weights. A settings mismatch or incomplete selection suppresses publication. A copy of each day's page is kept under reports/archive.
+
+## Draw audit and automatic feedback
+
+[Draw audit](data/draw_audit.csv) reconciles every scheduled date under the current game formats with winning numbers, logged suggestions, matched scores and the selection decision. The source records remain in the draw, pick and score CSVs. Pre-log dates predate tracking. Pending sets await a result. Gaps include 34 historic drawings with no saved suggestions from October through early December 2026. Missing predictions are never reconstructed as live picks.
+
+The scheduled run scores pending lines before making the next set. A rerun fills missing scores once, checks saved scores against results and never revises an earlier prediction. Health checks alert on incomplete sets, incorrect scores and newly missed dates. Historical gaps before December 18, 2026 stay in the audit. During a delayed result the existing grace period applies. A completed data update can be saved even if a subsequent report step fails.
+
+For each game, single-line coverage uses complete pre-cutoff v3 sets with the adaptive candidate. Candidate generation order stays fixed. After 100 eligible draws, choose a challenger using its count of draws with any prize. Validate it on the next 100 separate draws. A switch requires a one-sided exact paired test against both Pattern match and the random control in both blocks. Screening uses 0.05 divided by seven challengers. At completed block k ≥ 2 the confirmation threshold is 0.025 / (k × (k − 1)), allocating a total of 0.05 across both games and repeated reviews. Re-evaluate every 100 draws and return to the default if confirmation fails. No predictive or financial advantage is assumed.
+
+Every v3 set stores its input date, role, size and selection reason. The adaptive row also records test counts, weights and z scores. Replays use simulated history and cannot write to the live log. Wheel, random, multi-line and disabled-learning modes keep their explicit selection policies. No automation makes purchases.
 
 ## Schedule
 
@@ -107,36 +130,21 @@ python3 -m http.server 8765 --directory site
 
 The site publishes `picks.json` with the next draw's lines for each game. The Chrome extension in `extension/` reads it on nclottery.com's Powerball and Mega Millions pages and adds the ticked lines to your cart. It never checks out. See `extension/README.md` to install it.
 
-## Better suggestions (December 2026)
+## Evaluation
 
-- **Closeness score (0-100)** on the scorecard and the site.
-  - **Numbers part (0-60):** exact matches, near misses (off by one) and the bonus ball. It is compared with a random line (chance about 6.6), and only this part can show a strategy beating luck.
-  - **Shape part (0-40):** the odd/even and low/high split, the sum and the decades of the winning numbers. It is compared with a random line of the same typical shape (about 20.6). Every Goldie strategy builds typical-looking lines, so shape points are earned by design.
-  - See `lotto_closeness.py`.
-- **Consensus vote** is a new strategy, played second after Pattern match. Every strategy ranks all the numbers and each number collects Borda votes. The line uses the top vote-getters that best fit the shape of recent draws.
-- **Key-number wheel** (`lotto_wheel.py`). When the jackpot plan plays 2 or more lines, the lines come from the Consensus vote's top numbers, arranged so that small groups of them share a line:
-  - 3 lines: 7 key numbers, and any 2 drawn sit on one line.
-  - 4 lines: 6 keys with any 3 drawn on one line, or 8 keys with any 2.
-  - 5 lines: 7 keys, and any 3 drawn sit on one line.
-  - 2 lines can't guarantee anything: the best is 14 of 15 pairs from 6 keys. A wheel is played only when its size matches the plan.
-- **Freshness rule.** Each strategy's line changes at least 2 numbers from its previous line. Before this, the Dec 19 Powerball lines were identical to Dec 16's.
-- **Fewer co-winners.** Among lines whose value is within 2% of the best, the one with the fewest popular patterns wins: birthdays, 7 or 11, rows of multiples of 5, runs, even spacing, shared last digits, a past winning line. It doesn't change the odds, only how many people would share a prize.
-- **Past-year check for your numbers.** `picks.json` now carries the last year of draws and the prize table. The extension shows under each of your lines how it would have done over the past year.
+Run from the repository root with the standard library.
 
-Walk-forward backtest, every draw since October 2015 (Powerball, 1,407 draws) and since April 2025 (Mega Millions, 137 draws), one line per strategy per draw:
+```bash
+python3 lotto_predictor.py --no-update --backtest --replay-count 100
+python3 lotto_research.py --trials 1000000
+python3 -m unittest discover -s tests
+```
 
-| Powerball | White matches (chance 0.362) | Number closeness (chance 6.62) | Shape (typical random 20.6) |
-|---|---|---|---|
-| Pattern match | 0.381 | 7.04 (z +2.5) | 20.1 |
-| Balanced profile | 0.372 | 7.00 (z +2.3) | 23.2 |
-| Hot streak | 0.376 | 6.86 (z +1.4) | 20.6 |
-| Consensus vote | 0.362 | 6.85 (z +1.4) | 20.6 |
-| Formula | 0.370 | 6.80 (z +1.1) | 20.6 |
-| Pair affinity | 0.353 | 6.65 (z +0.2) | 20.2 |
-| Overdue gaps | 0.360 | 6.35 (z -1.7) | 20.6 |
-| Random line | 0.345 | 6.49 | 18.1 |
+Replay starts with no prior suggestions at the beginning of the requested window. It carries forward each generated set, retrains only on earlier draws and evaluates selected lines against the same number of independent control lines. The default is 12 draws. Zero requests all available current-matrix history. The current weekly allocation calendar is a scenario for older data. This is a policy simulation, separate from the immutable live record. The paired test uses an exact two-sided binomial test on discordant prize outcomes. Treat repeated exploratory comparisons cautiously.
 
-With 16 strategy tests across the two games, none clears the corrected bar (about z 3). Every strategy is consistent with chance.
+The simulation uses a fixed seed and a fresh synthetic set. It estimates prize frequency, multiple prizes, base-cost recovery, base profit and longest no-prize run. Dollar totals omit jackpots and ticket multipliers. These are base-chart experiments, not actual returns. Use exact odds for jackpots. Research windows show historical frequencies only.
+
+Consensus averages tied ranks, collapses identical signals and discounts positive rank correlation. Pair co-occurrence also contributes to the combination score. Coverage strategies try to change at least two whites versus their prior line. Popularity filters are unverified heuristics. Neither mechanism establishes a predictive edge.
 
 ## Patterns
 
@@ -157,9 +165,9 @@ With 16 strategy tests across the two games, none clears the corrected bar (abou
 
 Each pattern is set beside what a fair draw gives over the same draws. The comparison uses exact binomial and Poisson tails, and the "hottest of 69" style findings are adjusted for being the largest of many. A pattern is marked "stands out" only above a z bar corrected for the roughly 72 patterns checked. On 200 simulated random histories that happened 4% of the time.
 
-**Pattern match** is the first line logged and the first line played. It takes the 20 strongest numbers from the last 10/25/50/100 draws, with extra weight on followers of the latest draw and recurring pairs. From those it picks the 5-number line that best fits the shape of the last 25 draws.
+**Pattern match** leads coverage mode. It takes the 20 strongest numbers from the last 10/25/50/100 draws, with extra weight on followers of the latest draw and recurring pairs. From those it picks the 5-number line that best fits the shape of the last 25 draws.
 
-Walk-forward backtest on every Powerball draw since October 2015 (1,404 draws), one line per draw:
+Historical standalone benchmark before v3 on every Powerball draw since October 2015 (1,404 draws), one line per draw:
 
 | Strategy | Avg white matches (chance 0.362) | z |
 |---|---|---|
@@ -172,12 +180,12 @@ All are within chance. The site's **Patterns** tab shows the current scan and wh
 
 ## How it learns
 
-Every predictor run replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that won (50% is no better than random), and searches a small grid of weights. A new setting is adopted only if it beats the default by z >= 3.01. That bar is Bonferroni-corrected: with 38 settings tried, a flat z >= 2.5 would adopt pure noise about 1 run in 4. Otherwise the default stays. Lottery draws are random, so expect the result to stay near 50%.
+When enabled, each new set replays the last 60 draws using only earlier history, measures how highly the formula ranked the numbers that won (50% is no better than random), and searches a small grid of weights. At least 30 eligible tests are required. A new setting is adopted only if it beats the default by z >= 3.01. That bar is Bonferroni-corrected: with 38 settings tried, a flat z >= 2.5 would adopt pure noise about 1 run in 4. Otherwise the default stays. Lottery draws are random, so expect the result to stay near 50%.
 
 ## Files
 
 - `data/picks_log.csv`: guesses recorded before the draw. Not edited afterward.
 - `data/picks_scored.csv`: those lines after the result is in.
-- `data/learning_log.csv`: written when you run the predictor with learning on. The scheduled job records the same kind of note in the daily report instead.
+- `data/learning_log.csv`: written when you run the predictor with learning on. Both paths store frozen decisions in the pick log.
 - `reports/daily.md`, `reports/scorecard.md`: regenerated each refresh.
 - `output/`: Excel and other generated files, git-ignored. `site/` is too; Actions rebuilds it on each deploy.

@@ -33,15 +33,16 @@ def _seed(folder):
 
 
 class SpendTests(unittest.TestCase):
-    def test_jackpot_ladder(self):
-        self.assertEqual(lotto_report.spend_plan(50_000_000), {"drawings": 1, "lines": 1, "known": True})
-        self.assertEqual(lotto_report.spend_plan(110_000_000)["lines"], 2)
-        self.assertEqual(lotto_report.spend_plan(110_000_000)["drawings"], 1)
-        self.assertEqual(lotto_report.spend_plan(200_000_000), {"drawings": 2, "lines": 2, "known": True})
-        self.assertEqual(lotto_report.spend_plan(499_000_000)["drawings"], 2)
-        self.assertEqual(lotto_report.spend_plan(500_000_000), {"drawings": 3, "lines": 3, "known": True})
-        self.assertEqual(lotto_report.spend_plan(781_000_000)["drawings"], 3)
-        self.assertFalse(lotto_report.spend_plan(None)["known"])
+    def test_jackpot_never_overrides_missing_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            _seed(folder)
+            for pot in (None, 50_000_000, 110_000_000, 200_000_000, 499_000_000, 500_000_000, 781_000_000):
+                payload = lotto_report.build_daily(folder, now=NOW, jackpots={"powerball": {"annuity": pot}})
+                plan = payload["upcoming"][0]["plan"]
+                self.assertEqual(plan["known"], pot is not None)
+                self.assertEqual(plan["drawings"], 1)
+                self.assertEqual(plan["play"], [])
+                self.assertEqual(plan["total"], 0)
 
     def test_jackpot_parsers(self):
         page = (
