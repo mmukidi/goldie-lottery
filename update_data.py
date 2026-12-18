@@ -45,6 +45,8 @@ def main(argv=None):
     if not args.no_score:
         added = lotto_score.score_pending(args.data_dir)
         print(f"Scored {added} new logged line(s).")
+        archived = lotto_score.score_pending(args.data_dir, archived=True)
+        print(f"Scored {archived} archived legacy line(s) separately.")
 
     notes = {}
     if args.log_picks:

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Log picks before the draw, score them after, and write the running scorecard.
 
-The pick log is append-only. A game/draw that already has any line is left
-untouched, and nothing is written at or after 10 PM ET on the draw date
+The pick log is append-only except for the explicit v2 migration, which
+archives the original rows unchanged before replacing the active set. A game/draw
+that already has any line is otherwise left untouched, and nothing is written at or after 10 PM ET on the draw date
 (or once that draw's result is already on disk). Scores go to a separate file
 so the logged numbers are never edited to match the outcome.
 
@@ -16,6 +17,7 @@ import json
 import math
 import os
 import statistics
+import tempfile
 from collections import Counter
 
 import lotto_data
@@ -30,6 +32,19 @@ SCORED_FIELDS = [
     "prize_tier", "base_prize", "scored_at",
 ]
 Z_BAR = 2.5
+MIGRATION_TARGETS = {
+    ("megamillions", "2026-12-18"),
+    ("powerball", "2026-12-19"),
+}
+
+
+def archive_picks_path(data_dir):
+    return os.path.join(data_dir, "picks_legacy_archive.csv")
+
+
+def archive_scored_path(data_dir):
+    return os.path.join(data_dir, "picks_legacy_archive_scored.csv")
+
 
 # (white matches, special-ball hit) -> (tier name, base dollars). None means jackpot,
 # which has no fixed base amount and is not added into the dollar total.
@@ -212,13 +227,13 @@ def draw_index(data_dir):
     return found
 
 
-def score_pending(data_dir, now=None):
+def score_pending(data_dir, now=None, *, archived=False):
     """Score logged lines whose draw is in the history and that are not scored yet.
 
     Returns the number of new score rows. Existing score rows are not rewritten.
     """
-    log_file = picks_path(data_dir)
-    out_file = scored_path(data_dir)
+    log_file = archive_picks_path(data_dir) if archived else picks_path(data_dir)
+    out_file = archive_scored_path(data_dir) if archived else scored_path(data_dir)
     picks = read_picks(log_file)
     already = read_scored(out_file)
     done = {(row["game"], row["target_date"], row["strategy"]) for row in already}
@@ -270,6 +285,54 @@ def format_weights(name, tuned=None):
     return "fixed"
 
 
+def migration_eligible(game, target, rows):
+    """Only the two explicitly authorized pending v2 targets may migrate."""
+    return ((game, str(target)) in MIGRATION_TARGETS and bool(rows)
+            and all(r.get("version") == "2" for r in rows))
+
+
+def migrate_pick_set(data_dir, game, target, new_rows, now, actual_known=False):
+    """Archive the v2 set before replacing it with one validated v3 set.
+
+    The separate archive is excluded from the active log, scorecard and budget.
+    An interrupted archive write can be retried without adding duplicate rows.
+    """
+    import lotto_feedback
+    import lotto_plan
+    path = picks_path(data_dir)
+    key = (game, str(target))
+    existing = read_picks(path)
+    old = [r for r in existing if (r["game"], r["target_date"]) == key]
+    if not migration_eligible(game, target, old):
+        return 0, "exists"
+    if actual_known or logging_closed(target, now):
+        return 0, "cutoff"
+    if any((r["game"], r["target_date"]) == key for r in read_scored(scored_path(data_dir))):
+        return 0, "already scored"
+    if lotto_feedback.validate_set(game, target, old):
+        raise ValueError("Invalid legacy set; migration stopped")
+    if not new_rows or any((r["game"], r["target_date"]) != key or
+                           r.get("version") != lotto_plan.VERSION for r in new_rows):
+        raise ValueError("Migration requires a new v3 set for the same draw")
+    archive_path = archive_picks_path(data_dir)
+    archived = read_picks(archive_path)
+    prior = [r for r in archived if (r["game"], r["target_date"]) == key]
+    if prior and prior != old:
+        raise ValueError("Archived legacy rows differ; migration stopped")
+    with tempfile.TemporaryDirectory(dir=data_dir) as tmp:
+        staged = os.path.join(tmp, "picks.csv")
+        _write_rows(staged, PICK_FIELDS, [r for r in existing if (r["game"], r["target_date"]) != key])
+        added, status = commit_pick_set(staged, new_rows, now=now, actual_known=actual_known)
+        if status != "added":
+            return added, status
+        if not prior:
+            archived_staged = os.path.join(tmp, "archive.csv")
+            _write_rows(archived_staged, PICK_FIELDS, archived + old)
+            os.replace(archived_staged, archive_path)
+        os.replace(staged, path)
+    return added, "migrated"
+
+
 def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window=60):
     """Log the next draw for each game, if the cutoff is still open and nothing is logged.
 
@@ -289,7 +352,9 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
         draws = load_draws(game, data_dir)
         known = any(when == target for when, _, _ in draws)
         existing = read_picks(log_file)
-        if any(row["game"] == game and row["target_date"] == target.isoformat() for row in existing):
+        saved = [row for row in existing if row["game"] == game and row["target_date"] == target.isoformat()]
+        migrate = migration_eligible(game, target, saved)
+        if saved and not migrate:
             messages.append(f"[{cfg['label']}] picks for {target.isoformat()} already logged; left unchanged")
             continue
         if known or logging_closed(target, now):
@@ -304,7 +369,11 @@ def log_next_draws(data_dir, games, now=None, days=365, learn=True, learn_window
             continue
         if tuned:
             notes[game] = predictor.learn_note(tuned)
-        added, status = commit_pick_set(log_file, rows, now=now_et() if live else now, actual_known=known)
+        stamp = now_et() if live else now
+        if migrate:
+            added, status = migrate_pick_set(data_dir, game, target, rows, stamp, actual_known=known)
+        else:
+            added, status = commit_pick_set(log_file, rows, now=stamp, actual_known=known)
         messages.append(f"[{cfg['label']}] logged {added} line(s) for {target.isoformat()} ({status})")
     return messages, notes
 

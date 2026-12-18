@@ -189,3 +189,14 @@ When enabled, each new set replays the last 60 draws using only earlier history,
 - `data/learning_log.csv`: written when you run the predictor with learning on. Both paths store frozen decisions in the pick log.
 - `reports/daily.md`, `reports/scorecard.md`: regenerated each refresh.
 - `output/`: Excel and other generated files, git-ignored. `site/` is too; Actions rebuilds it on each deploy.
+
+### One-time v2 to v3 transition (December 17, 2026)
+
+Only the pending December 18 Mega Millions and December 19 Powerball v2 sets
+are eligible for migration. Before the cutoff, with the preceding result verified,
+the refresh copies each original row unchanged to `data/picks_legacy_archive.csv`
+and replaces that target in the active log with one timestamped v3 set. The archive
+is retained in Git and scored independently in `data/picks_legacy_archive_scored.csv`
+after the draw, never counted in the active plan or its scorecard. Previously
+completed draws and scores are unchanged. A repeat refresh cannot replace the new
+set or double-count archived rows. The weekly allocation remains unchanged.
