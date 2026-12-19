@@ -1,5 +1,5 @@
 {
- "updated": "Friday, December 18, 2026, 9:09 PM ET",
+ "updated": "Saturday, December 19, 2026, 2:54 AM ET",
  "version": 3,
  "draws": [
   {
@@ -1826,8 +1826,8 @@
   {
    "game": "megamillions",
    "label": "Mega Millions",
-   "date": "2026-12-18",
-   "draw_at": "2026-12-18T23:00:00-05:00",
+   "date": "2026-12-22",
+   "draw_at": "2026-12-22T23:00:00-05:00",
    "cutoff": "10:00 PM ET",
    "coverage": {
     "whites": 5,
@@ -1841,20 +1841,31 @@
     "lines": 1,
     "drawings": 1,
     "dates": [
-     "2026-12-18"
+     "2026-12-22"
     ],
     "price": 5,
     "cost_next_draw": 5,
-    "jackpot": "$70 million",
-    "cash": "$29.6 million",
+    "jackpot": "$80 million",
+    "cash": "$33.5 million",
     "jackpot_known": true,
-    "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-15 \u00b7 collecting 0/200",
+    "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-18 \u00b7 collecting 1/200",
     "order": [
      "Pattern match"
     ],
     "wheel": null
    },
    "past_year": [
+    [
+     "2026-12-18",
+     [
+      17,
+      48,
+      50,
+      55,
+      70
+     ],
+     13
+    ],
     [
      "2026-12-15",
      [
@@ -3063,8 +3074,8 @@
       10,
       19,
       33,
-      42,
-      49
+      45,
+      48
      ],
      "bonus": 21,
      "played": true,
