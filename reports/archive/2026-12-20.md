@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Sunday, December 20, 2026, 1:19 AM ET
+Last updated: Sunday, December 20, 2026, 8:18 AM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -47,6 +47,8 @@ Every saved line for this draw:
 
 Saturday, December 19, 2026: **06 50 54 58 66** + Powerball **25**
 
+Power Play **2×** was drawn. Prizes below use the base amount only; this multiplier is not applied.
+
 ### How our picks did
 
 Winning Saturday, December 19, 2026: 06 50 54 58 66 + Powerball 25
@@ -91,7 +93,7 @@ Winning Saturday, December 19, 2026: 06 50 54 58 66 + Powerball 25
 
 Last 10 draws. Best line is the logged strategy with the most white matches; a special-ball hit breaks a tie.
 
-- **Dec 19, 2026** — 06 50 54 58 66 + 25. Best: Balanced profile, Adaptive (self-tuning), 1 white(s), special miss, $0 (none).
+- **Dec 19, 2026** — 06 50 54 58 66 + 25, 2×. Best: Balanced profile, Adaptive (self-tuning), 1 white(s), special miss, $0 (none).
 - **Dec 16, 2026** — 01 12 15 28 67 + 16, 2×. Best: Pattern match, 1 white(s), special miss, $0 (none).
 - **Dec 14, 2026** — 01 02 49 55 56 + 11, 2×. Best: Formula (frequency + due + hot), Hot streak (fast decay), 1 white(s), special miss, $0 (none).
 - **Dec 12, 2026** — 19 33 51 54 55 + 25, 2×. Best: Formula (frequency + due + hot), Hot streak (fast decay), 1 white(s), special miss, $0 (none).
