@@ -1,6 +1,6 @@
 {
-  "updated": "Wednesday, December 23, 2026, 4:57 AM ET",
-  "updated_display": "Wednesday, December 23, 2026, 4:57 AM ET",
+  "updated": "Wednesday, December 23, 2026, 12:16 PM ET",
+  "updated_display": "Wednesday, December 23, 2026, 12:16 PM ET",
   "date": "2026-12-23",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
@@ -13775,8 +13775,8 @@
     ]
   },
   "tuner": {
-    "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.55, needs 3.01); winners ranked in top 50.9% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.85, needs 3.01); winners ranked in top 49.9% on average; random = 50%",
-    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.35, needs 3.01); winners ranked in top 51.4% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.58, needs 3.01); winners ranked in top 55.5% on average; random = 50%"
+    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.35, needs 3.01); winners ranked in top 51.4% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.58, needs 3.01); winners ranked in top 55.5% on average; random = 50%",
+    "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.55, needs 3.01); winners ranked in top 50.9% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.85, needs 3.01); winners ranked in top 49.9% on average; random = 50%"
   },
   "site_url": "https://mmukidi.github.io/goldie-lottery/"
 }
