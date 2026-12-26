@@ -6,8 +6,8 @@
       "source": "powerball.com"
     },
     "megamillions": {
-      "annuity": 90000000,
-      "cash": 37700000,
+      "annuity": 100000000,
+      "cash": 41700000,
       "source": "megamillions.com"
     }
   },
