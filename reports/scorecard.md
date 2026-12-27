@@ -8,22 +8,22 @@ Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Mill
 
 ## Data
 
-- **Powerball:** latest draw 2026-12-23, current through the last expected draw 2026-12-23.
+- **Powerball:** latest draw 2026-12-26, current through the last expected draw 2026-12-26.
 - **Mega Millions:** latest draw 2026-12-25, current through the last expected draw 2026-12-25.
 
 ## By strategy
 
 | Game | Strategy | Draws | White hits | Special ball | Prize vs cost | Best so far |
 |---|---|---:|---|---|---|---|
-| Powerball | Pattern match | 4 | 0.25 vs 0.36, z=-0.40, chance band 0.00 to 1.00 | 0/4 (0.0%) CI 0.0%–60.2% vs 3.9%, z=-0.40 | $0 vs $8 | 1 white(s), special miss, $0 on 2026-12-16 |
-| Powerball | Consensus vote | 3 | 1.00 vs 0.36, z=+1.96, chance band 0.00 to 1.00 | 0/3 (0.0%) CI 0.0%–70.8% vs 3.9%, z=-0.35 | $0 vs $6 | 2 white(s), special miss, $0 on 2026-12-23 |
-| Powerball | Formula (frequency + due + hot) | 9 | 0.22 vs 0.36, z=-0.75, chance band 0.00 to 0.78 | 0/9 (0.0%) CI 0.0%–33.6% vs 3.9%, z=-0.60 | $0 vs $18 | 1 white(s), special miss, $0 on 2026-12-12 |
-| Powerball | Balanced profile | 9 | 0.44 vs 0.36, z=+0.44, chance band 0.00 to 0.78 | 0/9 (0.0%) CI 0.0%–33.6% vs 3.9%, z=-0.60 | $0 vs $18 | 1 white(s), special miss, $0 on 2026-12-07 |
-| Powerball | Overdue gaps | 9 | 0.11 vs 0.36, z=-1.34, chance band 0.00 to 0.78 | 0/9 (0.0%) CI 0.0%–33.6% vs 3.9%, z=-0.60 | $0 vs $18 | 1 white(s), special miss, $0 on 2026-12-21 |
-| Powerball | Hot streak (fast decay) | 9 | 0.33 vs 0.36, z=-0.15, chance band 0.00 to 0.78 | 0/9 (0.0%) CI 0.0%–33.6% vs 3.9%, z=-0.60 | $0 vs $18 | 1 white(s), special miss, $0 on 2026-12-12 |
-| Powerball | Pair affinity | 9 | 0.00 vs 0.36, z=-1.93, chance band 0.00 to 0.78 | 1/9 (11.1%) CI 0.3%–48.2% vs 3.9%, z=+1.13 | $4 vs $18 | 0 white(s), special hit, $4 on 2026-12-19 |
-| Powerball | Adaptive (self-tuning) | 8 | 0.12 vs 0.36, z=-1.19, chance band 0.00 to 0.75 | 0/8 (0.0%) CI 0.0%–36.9% vs 3.9%, z=-0.57 | $0 vs $16 | 1 white(s), special miss, $0 on 2026-12-19 |
-| Powerball | Random quick pick (control) | 4 | 0.50 vs 0.36, z=+0.49, chance band 0.00 to 1.00 | 1/4 (25.0%) CI 0.6%–80.6% vs 3.9%, z=+2.20 | $4 vs $8 | 1 white(s), special miss, $0 on 2026-12-21 |
+| Powerball | Pattern match | 5 | 0.20 vs 0.36, z=-0.65, chance band 0.00 to 1.00 | 0/5 (0.0%) CI 0.0%–52.2% vs 3.9%, z=-0.45 | $0 vs $10 | 1 white(s), special miss, $0 on 2026-12-16 |
+| Powerball | Consensus vote | 4 | 1.00 vs 0.36, z=+2.27, chance band 0.00 to 1.00 | 0/4 (0.0%) CI 0.0%–60.2% vs 3.9%, z=-0.40 | $0 vs $8 | 2 white(s), special miss, $0 on 2026-12-23 |
+| Powerball | Formula (frequency + due + hot) | 10 | 0.20 vs 0.36, z=-0.91, chance band 0.10 to 0.70 | 1/10 (10.0%) CI 0.3%–44.5% vs 3.9%, z=+1.01 | $4 vs $20 | 1 white(s), special miss, $0 on 2026-12-12 |
+| Powerball | Balanced profile | 10 | 0.50 vs 0.36, z=+0.77, chance band 0.10 to 0.70 | 0/10 (0.0%) CI 0.0%–30.8% vs 3.9%, z=-0.63 | $0 vs $20 | 1 white(s), special miss, $0 on 2026-12-07 |
+| Powerball | Overdue gaps | 10 | 0.10 vs 0.36, z=-1.48, chance band 0.10 to 0.70 | 0/10 (0.0%) CI 0.0%–30.8% vs 3.9%, z=-0.63 | $0 vs $20 | 1 white(s), special miss, $0 on 2026-12-21 |
+| Powerball | Hot streak (fast decay) | 10 | 0.30 vs 0.36, z=-0.35, chance band 0.10 to 0.70 | 0/10 (0.0%) CI 0.0%–30.8% vs 3.9%, z=-0.63 | $0 vs $20 | 1 white(s), special miss, $0 on 2026-12-12 |
+| Powerball | Pair affinity | 10 | 0.10 vs 0.36, z=-1.48, chance band 0.10 to 0.70 | 1/10 (10.0%) CI 0.3%–44.5% vs 3.9%, z=+1.01 | $4 vs $20 | 1 white(s), special miss, $0 on 2026-12-26 |
+| Powerball | Adaptive (self-tuning) | 9 | 0.11 vs 0.36, z=-1.34, chance band 0.00 to 0.78 | 0/9 (0.0%) CI 0.0%–33.6% vs 3.9%, z=-0.60 | $0 vs $18 | 1 white(s), special miss, $0 on 2026-12-19 |
+| Powerball | Random quick pick (control) | 5 | 0.40 vs 0.36, z=+0.15, chance band 0.00 to 1.00 | 1/5 (20.0%) CI 0.5%–71.6% vs 3.9%, z=+1.88 | $4 vs $10 | 1 white(s), special miss, $0 on 2026-12-21 |
 | Mega Millions | Pattern match | 3 | 0.00 vs 0.36, z=-1.11, chance band 0.00 to 1.00 | 0/3 (0.0%) CI 0.0%–70.8% vs 4.2%, z=-0.36 | $0 vs $15 | 0 white(s), special miss, $0 on 2026-12-18 |
 | Mega Millions | Consensus vote | 3 | 0.67 vs 0.36, z=+0.96, chance band 0.00 to 1.00 | 0/3 (0.0%) CI 0.0%–70.8% vs 4.2%, z=-0.36 | $0 vs $15 | 1 white(s), special miss, $0 on 2026-12-22 |
 | Mega Millions | Formula (frequency + due + hot) | 7 | 0.29 vs 0.36, z=-0.34, chance band 0.00 to 0.86 | 0/7 (0.0%) CI 0.0%–41.0% vs 4.2%, z=-0.55 | $0 vs $35 | 1 white(s), special miss, $0 on 2026-12-11 |
@@ -34,8 +34,8 @@ Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Mill
 | Mega Millions | Adaptive (self-tuning) | 6 | 0.50 vs 0.36, z=+0.63, chance band 0.00 to 0.83 | 0/6 (0.0%) CI 0.0%–45.9% vs 4.2%, z=-0.51 | $0 vs $30 | 1 white(s), special miss, $0 on 2026-12-11 |
 | Mega Millions | Random quick pick (control) | 3 | 0.00 vs 0.36, z=-1.11, chance band 0.00 to 1.00 | 0/3 (0.0%) CI 0.0%–70.8% vs 4.2%, z=-0.36 | $0 vs $15 | 0 white(s), special miss, $0 on 2026-12-18 |
 
-Hypothetical cost of all experiments, including controls: **$13** in base prizes against **$378** in ticket cost.
-The largest |z| on this card is **2.20**, under the 3.2 bar. That is what chance looks like on this sample.
+Hypothetical cost of all experiments, including controls: **$17** in base prizes against **$396** in ticket cost.
+The largest |z| on this card is **2.27**, under the 3.2 bar. That is what chance looks like on this sample.
 
 ## Closest strategies
 
@@ -47,15 +47,15 @@ Random line: numbers 6.62, shape 20.59 for a random line of typical shape (total
 
 | Rank | Strategy | Draws | Total | Numbers | Shape | Last 10 | Best | Numbers vs luck |
 |---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | Consensus vote | 3 | 30.6 | 14 | 16.6 | 30.6 | 41.6 on 2026-12-23 (6 21 55 57 64 + 14) | fits chance (z +2.07) |
-| 2 | Random quick pick (control) | 4 | 28.5 | 11.2 | 17.2 | 28.5 | 39.6 on 2026-12-19 (49 53 56 57 69 + 25) | fits chance (z +1.50) |
-| 3 | Balanced profile | 9 | 28.0 | 7 | 21.0 | 28.0 | 40.4 on 2026-12-07 (3 18 36 57 64 + 14) | fits chance (z +0.18) |
-| 4 | Hot streak (fast decay) | 9 | 27.9 | 6.4 | 21.5 | 27.9 | 40.5 on 2026-12-12 (1 19 38 60 68 + 19) | fits chance (z -0.09) |
-| 5 | Adaptive (self-tuning) | 8 | 25.3 | 4.8 | 20.6 | 25.3 | 38.1 on 2026-12-14 (3 21 42 44 58 + 23) | fits chance (z -0.86) |
-| 6 | Overdue gaps | 9 | 23.3 | 5.8 | 17.5 | 23.3 | 38.7 on 2026-12-07 (10 20 30 59 63 + 26) | fits chance (z -0.41) |
-| 7 | Formula (frequency + due + hot) | 9 | 22.0 | 4.9 | 17.1 | 22.0 | 36.0 on 2026-12-14 (4 18 51 56 57 + 14) | fits chance (z -0.84) |
-| 8 | Pair affinity | 9 | 21.7 | 4.2 | 17.5 | 21.7 | 31.0 on 2026-12-16 (13 14 16 41 65 + 3) | fits chance (z -1.17) |
-| 9 | Pattern match | 4 | 20.1 | 3.5 | 16.6 | 20.1 | 28.5 on 2026-12-16 (1 19 44 51 60 + 19) | fits chance (z -1.01) |
+| 1 | Consensus vote | 4 | 29.6 | 14 | 15.6 | 29.6 | 41.6 on 2026-12-23 (6 21 55 57 64 + 14) | fits chance (z +2.39) |
+| 2 | Balanced profile | 10 | 28.1 | 7.3 | 20.8 | 28.1 | 40.4 on 2026-12-07 (3 18 36 57 64 + 14) | fits chance (z +0.35) |
+| 3 | Hot streak (fast decay) | 10 | 26.7 | 6.2 | 20.5 | 26.7 | 40.5 on 2026-12-12 (1 19 38 60 68 + 19) | fits chance (z -0.22) |
+| 4 | Adaptive (self-tuning) | 9 | 24.3 | 4.2 | 20.0 | 24.3 | 38.1 on 2026-12-14 (3 21 42 44 58 + 23) | fits chance (z -1.17) |
+| 5 | Random quick pick (control) | 5 | 24.3 | 9 | 15.3 | 24.3 | 39.6 on 2026-12-19 (49 53 56 57 69 + 25) | fits chance (z +0.86) |
+| 6 | Formula (frequency + due + hot) | 10 | 23.8 | 6.2 | 17.6 | 23.8 | 39.9 on 2026-12-26 (5 28 36 63 64 + 3) | fits chance (z -0.22) |
+| 7 | Overdue gaps | 10 | 23.3 | 5.6 | 17.7 | 23.3 | 38.7 on 2026-12-07 (10 20 30 59 63 + 26) | fits chance (z -0.52) |
+| 8 | Pair affinity | 10 | 21.2 | 4.8 | 16.4 | 21.2 | 31.0 on 2026-12-16 (13 14 16 41 65 + 3) | fits chance (z -0.93) |
+| 9 | Pattern match | 5 | 17.3 | 2.8 | 14.5 | 17.3 | 28.5 on 2026-12-16 (1 19 44 51 60 + 19) | fits chance (z -1.38) |
 
 ### Mega Millions
 
@@ -75,22 +75,22 @@ Random line: numbers 6.59, shape 20.65 for a random line of typical shape (total
 
 ## What we missed
 
-### Powerball 2026-12-23
+### Powerball 2026-12-26
 
-Winning numbers: **31 41 46 55 64** + Powerball **19**.
-Closest logged line: **Consensus vote** with 2 white hit(s) and a special-ball miss.
-Winning white balls no logged strategy picked: **46**.
-No logged line had Powerball 19.
+Winning numbers: **27 40 52 65 66** + Powerball **03**.
+Closest logged lines tied at 1 white hit(s) and a special-ball miss: Consensus vote, Balanced profile, Pair affinity.
+Winning white balls no logged strategy picked: **40 66**.
+At least one logged line had Powerball 03.
 
 Where those winning white balls sat in the history *before* this draw (365-day window, current matrix). Buckets are labels for this report, not a change to the picker. Formula rank 1 is the top of the default frequency/due/hot score.
 
 | Ball | Bucket | Half | Decade | Formula rank | z freq | z due | z hot | Picked by any line |
 |---:|---|---|---|---:|---:|---:|---:|---|
-| 31 | mid-frequency | low | 30s | 43 | -0.10 | +0.16 | -0.76 | yes |
-| 41 | mid-frequency | high | 40s | 41 | -0.42 | +0.51 | -0.52 | yes |
-| 46 | cold | high | 40s | 63 | -1.06 | -0.65 | -0.63 | no |
-| 55 | hot | high | 50s | 12 | +1.19 | -0.83 | +1.36 | yes |
-| 64 | overdue | high | 60s | 8 | +1.84 | +0.78 | -0.61 | yes |
+| 27 | mid-frequency | low | 20s | 48 | -0.10 | +0.06 | -1.14 | yes |
+| 40 | mid-frequency | high | 30s | 39 | -0.10 | +0.06 | -0.57 | no |
+| 52 | mid-frequency | high | 50s | 46 | +0.22 | -0.98 | -0.69 | yes |
+| 65 | overdue | high | 60s | 21 | +0.54 | +1.79 | -0.86 | yes |
+| 66 | cold | high | 60s | 65 | -1.38 | -0.89 | -0.41 | no |
 
 ### Mega Millions 2026-12-25
 
@@ -113,7 +113,7 @@ Where those winning white balls sat in the history *before* this draw (365-day w
 
 Do not retune off the last draw. The adaptive strategy already replays earlier draws, searches a small weight grid, and adopts a change only when it beats the default by **z >= 3.01** (corrected for the 38 settings it tries). Logged hits and misses are not an extra training set. If the note below keeps the default, that is the result, not a placeholder.
 
-- **Powerball:** white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.34, needs 3.01); winners ranked in top 51.6% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.76, needs 3.01); winners ranked in top 55.1% on average; random = 50%
+- **Powerball:** white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.37, needs 3.01); winners ranked in top 51.4% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.76, needs 3.01); winners ranked in top 53.7% on average; random = 50%
 - **Mega Millions:** white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.60, needs 3.01); winners ranked in top 51.0% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.65, needs 3.01); winners ranked in top 50.4% on average; random = 50%
 
 On the latest scored draw for each game, the winning balls that nobody picked are spread across the buckets in the table above. One draw's hot or overdue labels are not a reason to add a rule. A cluster would still have to clear the z >= 3.01 bar on the walk-forward tuner before any weight moved.
@@ -122,15 +122,6 @@ On the latest scored draw for each game, the winning balls that nobody picked ar
 
 | Game | Draw | Strategy | Whites | Special |
 |---|---|---|---|---:|
-| Powerball | 2026-12-26 | Pattern match | 1 19 44 55 60 | 25 |
-| Powerball | 2026-12-26 | Consensus vote | 3 18 51 56 65 | 14 |
-| Powerball | 2026-12-26 | Formula (frequency + due + hot) | 5 28 36 63 64 | 3 |
-| Powerball | 2026-12-26 | Balanced profile | 4 27 38 48 59 | 12 |
-| Powerball | 2026-12-26 | Overdue gaps | 14 20 30 53 61 | 26 |
-| Powerball | 2026-12-26 | Hot streak (fast decay) | 15 31 41 46 54 | 19 |
-| Powerball | 2026-12-26 | Pair affinity | 9 17 49 50 52 | 20 |
-| Powerball | 2026-12-26 | Adaptive (self-tuning) | 6 21 42 57 58 | 23 |
-| Powerball | 2026-12-26 | Random quick pick (control) | 5 15 36 47 60 | 10 |
 | Mega Millions | 2026-12-29 | Pattern match | 10 29 33 40 48 | 13 |
 | Mega Millions | 2026-12-29 | Consensus vote | 17 26 34 36 43 | 12 |
 | Mega Millions | 2026-12-29 | Formula (frequency + due + hot) | 2 18 47 51 63 | 6 |
@@ -140,3 +131,12 @@ On the latest scored draw for each game, the winning balls that nobody picked ar
 | Mega Millions | 2026-12-29 | Pair affinity | 5 22 25 52 57 | 21 |
 | Mega Millions | 2026-12-29 | Adaptive (self-tuning) | 13 30 42 49 68 | 16 |
 | Mega Millions | 2026-12-29 | Random quick pick (control) | 16 18 26 41 52 | 8 |
+| Powerball | 2026-12-28 | Pattern match | 3 19 55 60 66 | 19 |
+| Powerball | 2026-12-28 | Consensus vote | 14 21 42 57 59 | 14 |
+| Powerball | 2026-12-28 | Formula (frequency + due + hot) | 5 17 44 56 64 | 3 |
+| Powerball | 2026-12-28 | Balanced profile | 4 28 31 48 65 | 12 |
+| Powerball | 2026-12-28 | Overdue gaps | 20 22 30 37 53 | 26 |
+| Powerball | 2026-12-28 | Hot streak (fast decay) | 1 27 46 52 54 | 25 |
+| Powerball | 2026-12-28 | Pair affinity | 8 25 36 40 49 | 22 |
+| Powerball | 2026-12-28 | Adaptive (self-tuning) | 6 18 51 58 63 | 23 |
+| Powerball | 2026-12-28 | Random quick pick (control) | 21 30 49 63 68 | 4 |
