@@ -1,7 +1,7 @@
 {
-  "updated": "Sunday, December 27, 2026, 6:52 PM ET",
-  "updated_display": "Sunday, December 27, 2026, 6:52 PM ET",
-  "date": "2026-12-27",
+  "updated": "Monday, December 28, 2026, 1:30 AM ET",
+  "updated_display": "Monday, December 28, 2026, 1:30 AM ET",
+  "date": "2026-12-28",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
   "latest": [
@@ -7059,14 +7059,14 @@
       "label": "Powerball",
       "bonus_name": "Powerball",
       "whites": {
-        "start": "2025-12-27",
-        "end": "2026-12-27",
-        "first": "2025-12-27",
+        "start": "2025-12-28",
+        "end": "2026-12-28",
+        "first": "2025-12-29",
         "last": "2026-12-26",
-        "draws": 157,
+        "draws": 156,
         "pool": 69,
         "picks_per_draw": 5,
-        "expected": 11.3768,
+        "expected": 11.3043,
         "recent_draws": 10,
         "rules": {
           "red_hot": 1.5,
@@ -7081,7 +7081,7 @@
             "hits": 8,
             "recent_hits": 2,
             "draws_since": 4,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7090,7 +7090,7 @@
             "hits": 11,
             "recent_hits": 1,
             "draws_since": 5,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7099,25 +7099,25 @@
             "hits": 17,
             "recent_hits": 3,
             "draws_since": 2,
-            "ratio": 1.494,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "ratio": 1.504,
+            "tier": "red_hot",
+            "tier_label": "Red Hot"
           },
           {
             "number": 4,
             "hits": 14,
             "recent_hits": 0,
             "draws_since": 11,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
           {
             "number": 5,
-            "hits": 14,
+            "hits": 13,
             "recent_hits": 0,
             "draws_since": 15,
-            "ratio": 1.231,
+            "ratio": 1.15,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7126,7 +7126,7 @@
             "hits": 15,
             "recent_hits": 3,
             "draws_since": 2,
-            "ratio": 1.318,
+            "ratio": 1.327,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7135,7 +7135,7 @@
             "hits": 9,
             "recent_hits": 0,
             "draws_since": 14,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7144,7 +7144,7 @@
             "hits": 11,
             "recent_hits": 1,
             "draws_since": 9,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7153,7 +7153,7 @@
             "hits": 10,
             "recent_hits": 0,
             "draws_since": 14,
-            "ratio": 0.879,
+            "ratio": 0.885,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7162,7 +7162,7 @@
             "hits": 8,
             "recent_hits": 1,
             "draws_since": 2,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7171,7 +7171,7 @@
             "hits": 11,
             "recent_hits": 1,
             "draws_since": 7,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7180,7 +7180,7 @@
             "hits": 7,
             "recent_hits": 1,
             "draws_since": 4,
-            "ratio": 0.615,
+            "ratio": 0.619,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7189,7 +7189,7 @@
             "hits": 10,
             "recent_hits": 0,
             "draws_since": 20,
-            "ratio": 0.879,
+            "ratio": 0.885,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7198,16 +7198,16 @@
             "hits": 13,
             "recent_hits": 0,
             "draws_since": 34,
-            "ratio": 1.143,
-            "tier": "warm",
-            "tier_label": "Warm"
+            "ratio": 1.15,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 15,
             "hits": 9,
             "recent_hits": 1,
             "draws_since": 4,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7216,25 +7216,25 @@
             "hits": 13,
             "recent_hits": 0,
             "draws_since": 25,
-            "ratio": 1.143,
-            "tier": "warm",
-            "tier_label": "Warm"
+            "ratio": 1.15,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 17,
             "hits": 13,
             "recent_hits": 0,
             "draws_since": 17,
-            "ratio": 1.143,
-            "tier": "warm",
-            "tier_label": "Warm"
+            "ratio": 1.15,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 18,
             "hits": 16,
             "recent_hits": 0,
             "draws_since": 16,
-            "ratio": 1.406,
+            "ratio": 1.415,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7243,16 +7243,16 @@
             "hits": 14,
             "recent_hits": 3,
             "draws_since": 6,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
           {
             "number": 20,
-            "hits": 7,
+            "hits": 6,
             "recent_hits": 0,
             "draws_since": 44,
-            "ratio": 0.615,
+            "ratio": 0.531,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7261,7 +7261,7 @@
             "hits": 16,
             "recent_hits": 0,
             "draws_since": 28,
-            "ratio": 1.406,
+            "ratio": 1.415,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7270,7 +7270,7 @@
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 32,
-            "ratio": 0.439,
+            "ratio": 0.442,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7279,7 +7279,7 @@
             "hits": 8,
             "recent_hits": 0,
             "draws_since": 13,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7288,7 +7288,7 @@
             "hits": 11,
             "recent_hits": 0,
             "draws_since": 30,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7297,7 +7297,7 @@
             "hits": 9,
             "recent_hits": 0,
             "draws_since": 12,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7306,7 +7306,7 @@
             "hits": 7,
             "recent_hits": 0,
             "draws_since": 26,
-            "ratio": 0.615,
+            "ratio": 0.619,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7315,7 +7315,7 @@
             "hits": 12,
             "recent_hits": 1,
             "draws_since": 0,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7324,7 +7324,7 @@
             "hits": 14,
             "recent_hits": 2,
             "draws_since": 2,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7333,7 +7333,7 @@
             "hits": 11,
             "recent_hits": 0,
             "draws_since": 15,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7342,7 +7342,7 @@
             "hits": 12,
             "recent_hits": 0,
             "draws_since": 40,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7351,7 +7351,7 @@
             "hits": 11,
             "recent_hits": 1,
             "draws_since": 1,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7360,7 +7360,7 @@
             "hits": 8,
             "recent_hits": 0,
             "draws_since": 11,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7369,16 +7369,16 @@
             "hits": 8,
             "recent_hits": 1,
             "draws_since": 6,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
           {
             "number": 34,
-            "hits": 9,
+            "hits": 8,
             "recent_hits": 0,
             "draws_since": 10,
-            "ratio": 0.791,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7387,7 +7387,7 @@
             "hits": 8,
             "recent_hits": 0,
             "draws_since": 17,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7396,7 +7396,7 @@
             "hits": 15,
             "recent_hits": 1,
             "draws_since": 9,
-            "ratio": 1.318,
+            "ratio": 1.327,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7405,7 +7405,7 @@
             "hits": 11,
             "recent_hits": 0,
             "draws_since": 21,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7414,16 +7414,16 @@
             "hits": 12,
             "recent_hits": 1,
             "draws_since": 9,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
           {
             "number": 39,
-            "hits": 6,
+            "hits": 5,
             "recent_hits": 0,
             "draws_since": 10,
-            "ratio": 0.527,
+            "ratio": 0.442,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7432,7 +7432,7 @@
             "hits": 12,
             "recent_hits": 1,
             "draws_since": 0,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7441,7 +7441,7 @@
             "hits": 11,
             "recent_hits": 1,
             "draws_since": 1,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7450,7 +7450,7 @@
             "hits": 16,
             "recent_hits": 0,
             "draws_since": 19,
-            "ratio": 1.406,
+            "ratio": 1.415,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7459,7 +7459,7 @@
             "hits": 9,
             "recent_hits": 0,
             "draws_since": 13,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7468,7 +7468,7 @@
             "hits": 14,
             "recent_hits": 1,
             "draws_since": 9,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7477,7 +7477,7 @@
             "hits": 9,
             "recent_hits": 0,
             "draws_since": 15,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7486,7 +7486,7 @@
             "hits": 9,
             "recent_hits": 2,
             "draws_since": 1,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7495,7 +7495,7 @@
             "hits": 12,
             "recent_hits": 1,
             "draws_since": 7,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7504,7 +7504,7 @@
             "hits": 14,
             "recent_hits": 0,
             "draws_since": 17,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7513,7 +7513,7 @@
             "hits": 12,
             "recent_hits": 1,
             "draws_since": 5,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7522,7 +7522,7 @@
             "hits": 14,
             "recent_hits": 1,
             "draws_since": 3,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7531,7 +7531,7 @@
             "hits": 14,
             "recent_hits": 1,
             "draws_since": 6,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7540,16 +7540,16 @@
             "hits": 13,
             "recent_hits": 2,
             "draws_since": 0,
-            "ratio": 1.143,
-            "tier": "warm",
-            "tier_label": "Warm"
+            "ratio": 1.15,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 53,
             "hits": 10,
             "recent_hits": 0,
             "draws_since": 22,
-            "ratio": 0.879,
+            "ratio": 0.885,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7558,7 +7558,7 @@
             "hits": 11,
             "recent_hits": 2,
             "draws_since": 3,
-            "ratio": 0.967,
+            "ratio": 0.973,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7567,7 +7567,7 @@
             "hits": 16,
             "recent_hits": 3,
             "draws_since": 1,
-            "ratio": 1.406,
+            "ratio": 1.415,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7576,16 +7576,16 @@
             "hits": 17,
             "recent_hits": 1,
             "draws_since": 5,
-            "ratio": 1.494,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "ratio": 1.504,
+            "tier": "red_hot",
+            "tier_label": "Red Hot"
           },
           {
             "number": 57,
             "hits": 15,
             "recent_hits": 0,
             "draws_since": 13,
-            "ratio": 1.318,
+            "ratio": 1.327,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7594,16 +7594,16 @@
             "hits": 17,
             "recent_hits": 1,
             "draws_since": 3,
-            "ratio": 1.494,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "ratio": 1.504,
+            "tier": "red_hot",
+            "tier_label": "Red Hot"
           },
           {
             "number": 59,
             "hits": 12,
             "recent_hits": 0,
             "draws_since": 36,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7612,7 +7612,7 @@
             "hits": 14,
             "recent_hits": 2,
             "draws_since": 7,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7621,16 +7621,16 @@
             "hits": 9,
             "recent_hits": 0,
             "draws_since": 21,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
           {
             "number": 62,
-            "hits": 6,
+            "hits": 5,
             "recent_hits": 0,
             "draws_since": 16,
-            "ratio": 0.527,
+            "ratio": 0.442,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7639,7 +7639,7 @@
             "hits": 12,
             "recent_hits": 0,
             "draws_since": 57,
-            "ratio": 1.055,
+            "ratio": 1.062,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7648,7 +7648,7 @@
             "hits": 18,
             "recent_hits": 1,
             "draws_since": 1,
-            "ratio": 1.582,
+            "ratio": 1.592,
             "tier": "red_hot",
             "tier_label": "Red Hot"
           },
@@ -7657,7 +7657,7 @@
             "hits": 14,
             "recent_hits": 1,
             "draws_since": 0,
-            "ratio": 1.231,
+            "ratio": 1.238,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7666,7 +7666,7 @@
             "hits": 8,
             "recent_hits": 2,
             "draws_since": 0,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7675,7 +7675,7 @@
             "hits": 8,
             "recent_hits": 1,
             "draws_since": 4,
-            "ratio": 0.703,
+            "ratio": 0.708,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7684,7 +7684,7 @@
             "hits": 9,
             "recent_hits": 0,
             "draws_since": 11,
-            "ratio": 0.791,
+            "ratio": 0.796,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7693,21 +7693,21 @@
             "hits": 7,
             "recent_hits": 1,
             "draws_since": 8,
-            "ratio": 0.615,
+            "ratio": 0.619,
             "tier": "cold",
             "tier_label": "Cold"
           }
         ]
       },
       "bonus": {
-        "start": "2025-12-27",
-        "end": "2026-12-27",
-        "first": "2025-12-27",
+        "start": "2025-12-28",
+        "end": "2026-12-28",
+        "first": "2025-12-29",
         "last": "2026-12-26",
-        "draws": 157,
+        "draws": 156,
         "pool": 26,
         "picks_per_draw": 1,
-        "expected": 6.0385,
+        "expected": 6.0,
         "recent_draws": 10,
         "rules": {
           "red_hot": 1.5,
@@ -7719,10 +7719,10 @@
         "numbers": [
           {
             "number": 1,
-            "hits": 8,
+            "hits": 7,
             "recent_hits": 0,
             "draws_since": 26,
-            "ratio": 1.325,
+            "ratio": 1.167,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7731,7 +7731,7 @@
             "hits": 8,
             "recent_hits": 0,
             "draws_since": 12,
-            "ratio": 1.325,
+            "ratio": 1.333,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7740,16 +7740,16 @@
             "hits": 9,
             "recent_hits": 1,
             "draws_since": 0,
-            "ratio": 1.49,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "ratio": 1.5,
+            "tier": "red_hot",
+            "tier_label": "Red Hot"
           },
           {
             "number": 4,
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 18,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7758,7 +7758,7 @@
             "hits": 8,
             "recent_hits": 1,
             "draws_since": 7,
-            "ratio": 1.325,
+            "ratio": 1.333,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7767,7 +7767,7 @@
             "hits": 6,
             "recent_hits": 0,
             "draws_since": 76,
-            "ratio": 0.994,
+            "ratio": 1.0,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7776,7 +7776,7 @@
             "hits": 5,
             "recent_hits": 1,
             "draws_since": 9,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7785,7 +7785,7 @@
             "hits": 2,
             "recent_hits": 1,
             "draws_since": 2,
-            "ratio": 0.331,
+            "ratio": 0.333,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7794,7 +7794,7 @@
             "hits": 4,
             "recent_hits": 0,
             "draws_since": 32,
-            "ratio": 0.662,
+            "ratio": 0.667,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7803,7 +7803,7 @@
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 42,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7812,7 +7812,7 @@
             "hits": 5,
             "recent_hits": 1,
             "draws_since": 5,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7821,7 +7821,7 @@
             "hits": 8,
             "recent_hits": 0,
             "draws_since": 13,
-            "ratio": 1.325,
+            "ratio": 1.333,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7830,7 +7830,7 @@
             "hits": 7,
             "recent_hits": 0,
             "draws_since": 25,
-            "ratio": 1.159,
+            "ratio": 1.167,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7839,7 +7839,7 @@
             "hits": 10,
             "recent_hits": 0,
             "draws_since": 36,
-            "ratio": 1.656,
+            "ratio": 1.667,
             "tier": "red_hot",
             "tier_label": "Red Hot"
           },
@@ -7848,7 +7848,7 @@
             "hits": 6,
             "recent_hits": 0,
             "draws_since": 33,
-            "ratio": 0.994,
+            "ratio": 1.0,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7857,7 +7857,7 @@
             "hits": 3,
             "recent_hits": 1,
             "draws_since": 4,
-            "ratio": 0.497,
+            "ratio": 0.5,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7866,7 +7866,7 @@
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 17,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7875,7 +7875,7 @@
             "hits": 4,
             "recent_hits": 0,
             "draws_since": 51,
-            "ratio": 0.662,
+            "ratio": 0.667,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7884,7 +7884,7 @@
             "hits": 5,
             "recent_hits": 2,
             "draws_since": 1,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7893,7 +7893,7 @@
             "hits": 8,
             "recent_hits": 0,
             "draws_since": 24,
-            "ratio": 1.325,
+            "ratio": 1.333,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7902,7 +7902,7 @@
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 21,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7911,7 +7911,7 @@
             "hits": 4,
             "recent_hits": 0,
             "draws_since": 15,
-            "ratio": 0.662,
+            "ratio": 0.667,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7920,7 +7920,7 @@
             "hits": 10,
             "recent_hits": 0,
             "draws_since": 11,
-            "ratio": 1.656,
+            "ratio": 1.667,
             "tier": "red_hot",
             "tier_label": "Red Hot"
           },
@@ -7929,7 +7929,7 @@
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 39,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7938,7 +7938,7 @@
             "hits": 7,
             "recent_hits": 2,
             "draws_since": 3,
-            "ratio": 1.159,
+            "ratio": 1.167,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7947,7 +7947,7 @@
             "hits": 5,
             "recent_hits": 0,
             "draws_since": 93,
-            "ratio": 0.828,
+            "ratio": 0.833,
             "tier": "cold",
             "tier_label": "Cold"
           }
@@ -7959,8 +7959,8 @@
       "label": "Mega Millions",
       "bonus_name": "Mega Ball",
       "whites": {
-        "start": "2025-12-27",
-        "end": "2026-12-27",
+        "start": "2025-12-28",
+        "end": "2026-12-28",
         "first": "2025-12-30",
         "last": "2026-12-25",
         "draws": 104,
@@ -8609,8 +8609,8 @@
         ]
       },
       "bonus": {
-        "start": "2025-12-27",
-        "end": "2026-12-27",
+        "start": "2025-12-28",
+        "end": "2026-12-28",
         "first": "2025-12-30",
         "last": "2026-12-25",
         "draws": 104,
@@ -13729,17 +13729,6 @@
           53
         ],
         21
-      ],
-      [
-        "2025-12-27",
-        [
-          5,
-          20,
-          34,
-          39,
-          62
-        ],
-        1
       ]
     ],
     "megamillions": [
