@@ -1,12 +1,12 @@
 {
- "updated": "Monday, December 28, 2026, 8:53 PM ET",
+ "updated": "Tuesday, December 29, 2026, 4:34 AM ET",
  "version": 3,
  "draws": [
   {
    "game": "powerball",
    "label": "Powerball",
-   "date": "2026-12-28",
-   "draw_at": "2026-12-28T22:59:00-05:00",
+   "date": "2026-12-30",
+   "draw_at": "2026-12-30T22:59:00-05:00",
    "cutoff": "10:00 PM ET",
    "coverage": {
     "whites": 5,
@@ -20,20 +20,31 @@
     "lines": 1,
     "drawings": 1,
     "dates": [
-     "2026-12-28"
+     "2026-12-30"
     ],
     "price": 2,
     "cost_next_draw": 2,
-    "jackpot": "$128 million",
-    "cash": "$53.8 million",
+    "jackpot": "$146 million",
+    "cash": "$61.3 million",
     "jackpot_known": true,
-    "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-26 \u00b7 collecting 4/200",
+    "rule": "v3 \u00b7 coverage \u00b7 results through 2026-12-28 \u00b7 collecting 5/200",
     "order": [
      "Pattern match"
     ],
     "wheel": null
    },
    "past_year": [
+    [
+     "2026-12-28",
+     [
+      12,
+      39,
+      40,
+      43,
+      53
+     ],
+     18
+    ],
     [
      "2026-12-26",
      [
@@ -1811,11 +1822,11 @@
     {
      "strategy": "Pattern match",
      "whites": [
-      3,
+      1,
       19,
+      40,
       55,
-      60,
-      66
+      60
      ],
      "bonus": 19,
      "played": true,

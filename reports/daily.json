@@ -1,7 +1,7 @@
 {
-  "updated": "Monday, December 28, 2026, 8:53 PM ET",
-  "updated_display": "Monday, December 28, 2026, 8:53 PM ET",
-  "date": "2026-12-28",
+  "updated": "Tuesday, December 29, 2026, 4:34 AM ET",
+  "updated_display": "Tuesday, December 29, 2026, 4:34 AM ET",
+  "date": "2026-12-29",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
   "latest": [
@@ -9,16 +9,16 @@
       "game": "powerball",
       "label": "Powerball",
       "bonus_name": "Powerball",
-      "date": "2026-12-26",
-      "pretty": "Saturday, December 26, 2026",
+      "date": "2026-12-28",
+      "pretty": "Monday, December 28, 2026",
       "whites": [
-        27,
+        12,
+        39,
         40,
-        52,
-        65,
-        66
+        43,
+        53
       ],
-      "bonus": 3,
+      "bonus": 18,
       "multiplier": 2,
       "multiplier_name": "Power Play"
     },
@@ -45,119 +45,25 @@
       "game": "powerball",
       "label": "Powerball",
       "bonus_name": "Powerball",
-      "date": "2026-12-26",
-      "pretty": "Saturday, December 26, 2026",
+      "date": "2026-12-28",
+      "pretty": "Monday, December 28, 2026",
       "whites": [
-        27,
+        12,
+        39,
         40,
-        52,
-        65,
-        66
+        43,
+        53
       ],
-      "bonus": 3,
+      "bonus": 18,
       "lines": [
         {
           "strategy": "Pattern match",
           "whites": [
-            1,
-            19,
-            44,
-            55,
-            60
-          ],
-          "bonus": 25,
-          "white_matches": 0,
-          "special_match": false,
-          "hit_whites": [],
-          "prize_tier": "none",
-          "base_prize": 0,
-          "marked": "01 19 44 55 60",
-          "bonus_marked": "25"
-        },
-        {
-          "strategy": "Consensus vote",
-          "whites": [
             3,
-            18,
-            51,
-            56,
-            65
-          ],
-          "bonus": 14,
-          "white_matches": 1,
-          "special_match": false,
-          "hit_whites": [
-            65
-          ],
-          "prize_tier": "none",
-          "base_prize": 0,
-          "marked": "03 18 51 56 **65**",
-          "bonus_marked": "14"
-        },
-        {
-          "strategy": "Formula (frequency + due + hot)",
-          "whites": [
-            5,
-            28,
-            36,
-            63,
-            64
-          ],
-          "bonus": 3,
-          "white_matches": 0,
-          "special_match": true,
-          "hit_whites": [],
-          "prize_tier": "0+PB",
-          "base_prize": 4,
-          "marked": "05 28 36 63 64",
-          "bonus_marked": "**03**"
-        },
-        {
-          "strategy": "Balanced profile",
-          "whites": [
-            4,
-            27,
-            38,
-            48,
-            59
-          ],
-          "bonus": 12,
-          "white_matches": 1,
-          "special_match": false,
-          "hit_whites": [
-            27
-          ],
-          "prize_tier": "none",
-          "base_prize": 0,
-          "marked": "04 **27** 38 48 59",
-          "bonus_marked": "12"
-        },
-        {
-          "strategy": "Overdue gaps",
-          "whites": [
-            14,
-            20,
-            30,
-            53,
-            61
-          ],
-          "bonus": 26,
-          "white_matches": 0,
-          "special_match": false,
-          "hit_whites": [],
-          "prize_tier": "none",
-          "base_prize": 0,
-          "marked": "14 20 30 53 61",
-          "bonus_marked": "26"
-        },
-        {
-          "strategy": "Hot streak (fast decay)",
-          "whites": [
-            15,
-            31,
-            41,
-            46,
-            54
+            19,
+            55,
+            60,
+            66
           ],
           "bonus": 19,
           "white_matches": 0,
@@ -165,37 +71,129 @@
           "hit_whites": [],
           "prize_tier": "none",
           "base_prize": 0,
-          "marked": "15 31 41 46 54",
+          "marked": "03 19 55 60 66",
           "bonus_marked": "19"
+        },
+        {
+          "strategy": "Consensus vote",
+          "whites": [
+            14,
+            21,
+            42,
+            57,
+            59
+          ],
+          "bonus": 14,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "14 21 42 57 59",
+          "bonus_marked": "14"
+        },
+        {
+          "strategy": "Formula (frequency + due + hot)",
+          "whites": [
+            5,
+            17,
+            44,
+            56,
+            64
+          ],
+          "bonus": 3,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "05 17 44 56 64",
+          "bonus_marked": "03"
+        },
+        {
+          "strategy": "Balanced profile",
+          "whites": [
+            4,
+            28,
+            31,
+            48,
+            65
+          ],
+          "bonus": 12,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "04 28 31 48 65",
+          "bonus_marked": "12"
+        },
+        {
+          "strategy": "Overdue gaps",
+          "whites": [
+            20,
+            22,
+            30,
+            37,
+            53
+          ],
+          "bonus": 26,
+          "white_matches": 1,
+          "special_match": false,
+          "hit_whites": [
+            53
+          ],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "20 22 30 37 **53**",
+          "bonus_marked": "26"
+        },
+        {
+          "strategy": "Hot streak (fast decay)",
+          "whites": [
+            1,
+            27,
+            46,
+            52,
+            54
+          ],
+          "bonus": 25,
+          "white_matches": 0,
+          "special_match": false,
+          "hit_whites": [],
+          "prize_tier": "none",
+          "base_prize": 0,
+          "marked": "01 27 46 52 54",
+          "bonus_marked": "25"
         },
         {
           "strategy": "Pair affinity",
           "whites": [
-            9,
-            17,
-            49,
-            50,
-            52
+            8,
+            25,
+            36,
+            40,
+            49
           ],
-          "bonus": 20,
+          "bonus": 22,
           "white_matches": 1,
           "special_match": false,
           "hit_whites": [
-            52
+            40
           ],
           "prize_tier": "none",
           "base_prize": 0,
-          "marked": "09 17 49 50 **52**",
-          "bonus_marked": "20"
+          "marked": "08 25 36 **40** 49",
+          "bonus_marked": "22"
         },
         {
           "strategy": "Adaptive (self-tuning)",
           "whites": [
             6,
-            21,
-            42,
-            57,
-            58
+            18,
+            51,
+            58,
+            63
           ],
           "bonus": 23,
           "white_matches": 0,
@@ -203,26 +201,26 @@
           "hit_whites": [],
           "prize_tier": "none",
           "base_prize": 0,
-          "marked": "06 21 42 57 58",
+          "marked": "06 18 51 58 63",
           "bonus_marked": "23"
         },
         {
           "strategy": "Random quick pick (control)",
           "whites": [
-            5,
-            15,
-            36,
-            47,
-            60
+            21,
+            30,
+            49,
+            63,
+            68
           ],
-          "bonus": 10,
+          "bonus": 4,
           "white_matches": 0,
           "special_match": false,
           "hit_whites": [],
           "prize_tier": "none",
           "base_prize": 0,
-          "marked": "05 15 36 47 60",
-          "bonus_marked": "10"
+          "marked": "21 30 49 63 68",
+          "bonus_marked": "04"
         }
       ]
     },
@@ -417,18 +415,14 @@
       "game": "powerball",
       "label": "Powerball",
       "bonus_name": "Powerball",
-      "date": "2026-12-28",
-      "pretty": "Monday, December 28, 2026",
+      "date": "2026-12-30",
+      "pretty": "Wednesday, December 30, 2026",
       "windows": {
         "10": {
           "draws": 10,
           "frequency": [
             [
               55,
-              3
-            ],
-            [
-              3,
               3
             ],
             [
@@ -440,7 +434,11 @@
               3
             ],
             [
-              52,
+              12,
+              2
+            ],
+            [
+              40,
               2
             ]
           ]
@@ -474,12 +472,12 @@
           "draws": 60,
           "frequency": [
             [
-              55,
+              58,
               8
             ],
             [
-              58,
-              8
+              55,
+              7
             ],
             [
               3,
@@ -546,7 +544,7 @@
           ]
         },
         "current matrix": {
-          "draws": 1451,
+          "draws": 1452,
           "frequency": [
             [
               21,
@@ -571,140 +569,140 @@
           ]
         }
       },
-      "following_pretty": "Wednesday, December 30, 2026",
-      "draw_at": "2026-12-28T22:59:00-05:00",
+      "following_pretty": "Saturday, January 2, 2027",
+      "draw_at": "2026-12-30T22:59:00-05:00",
       "draw_time": "10:59 PM ET",
       "cutoff": "10:00 PM ET",
       "lines": [
         {
           "strategy": "Pattern match",
           "whites": [
-            3,
+            1,
             19,
+            40,
             55,
-            60,
-            66
+            60
           ],
           "bonus": 19,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "fixed;asof=2026-12-26;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "fixed;asof=2026-12-28;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Consensus vote",
           "whites": [
-            14,
+            3,
             21,
             42,
-            57,
-            59
+            44,
+            51
           ],
           "bonus": 14,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "fixed;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "fixed;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Formula (frequency + due + hot)",
           "whites": [
             5,
-            17,
-            44,
+            18,
             56,
+            59,
             64
           ],
           "bonus": 3,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Balanced profile",
           "whites": [
-            4,
-            28,
-            31,
-            48,
+            8,
+            17,
+            36,
+            50,
             65
           ],
           "bonus": 12,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "fixed;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "fixed;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Overdue gaps",
           "whites": [
+            14,
             20,
-            22,
             30,
             37,
-            53
+            61
           ],
           "bonus": 26,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "fixed;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "fixed;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Hot streak (fast decay)",
           "whites": [
-            1,
-            27,
-            46,
-            52,
-            54
+            12,
+            28,
+            39,
+            43,
+            66
           ],
           "bonus": 25,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "fixed;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "fixed;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Pair affinity",
           "whites": [
-            8,
-            25,
-            36,
-            40,
-            49
+            13,
+            16,
+            41,
+            45,
+            48
           ],
-          "bonus": 22,
-          "generated_at": "2026-12-27T02:14:00",
+          "bonus": 13,
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "fixed;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "fixed;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         },
         {
           "strategy": "Adaptive (self-tuning)",
           "whites": [
+            4,
             6,
-            18,
-            51,
+            57,
             58,
             63
           ],
           "bonus": 23,
-          "generated_at": "2026-12-27T02:14:00",
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200;whites_z=2.37104;whites_tests=60;bonus_z=1.76307;bonus_tests=60"
+          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200;whites_z=2.53066;whites_tests=60;bonus_z=1.95575;bonus_tests=60"
         },
         {
           "strategy": "Random quick pick (control)",
           "whites": [
-            21,
-            30,
-            49,
-            63,
-            68
+            8,
+            22,
+            32,
+            46,
+            49
           ],
-          "bonus": 4,
-          "generated_at": "2026-12-27T02:14:00",
+          "bonus": 18,
+          "generated_at": "2026-12-29T04:34:21",
           "version": "3",
-          "weights": "random;asof=2026-12-26;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+          "weights": "random;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         }
       ],
       "plan": {
-        "status": "v3 \u00b7 coverage \u00b7 results through 2026-12-26 \u00b7 collecting 4/200",
+        "status": "v3 \u00b7 coverage \u00b7 results through 2026-12-28 \u00b7 collecting 5/200",
         "weekly_limit": 20,
         "coverage": {
           "whites": 5,
@@ -713,10 +711,10 @@
           "any_prize": 0.040213840499251925,
           "jackpot": 3.4222978130237033e-09
         },
-        "annuity": 128000000,
-        "cash": 53800000,
-        "annuity_label": "$128 million",
-        "cash_label": "$53.8 million",
+        "annuity": 146000000,
+        "cash": 61300000,
+        "annuity_label": "$146 million",
+        "cash_label": "$61.3 million",
         "drawings": 1,
         "lines_per_drawing": 1,
         "known": true,
@@ -724,25 +722,25 @@
         "tonight": 2,
         "total": 2,
         "dates": [
-          "2026-12-28"
+          "2026-12-30"
         ],
         "date_labels": [
-          "Monday, December 28, 2026"
+          "Wednesday, December 30, 2026"
         ],
         "play": [
           {
             "strategy": "Pattern match",
             "whites": [
-              3,
+              1,
               19,
+              40,
               55,
-              60,
-              66
+              60
             ],
             "bonus": 19,
-            "generated_at": "2026-12-27T02:14:00",
+            "generated_at": "2026-12-29T04:34:21",
             "version": "3",
-            "weights": "fixed;asof=2026-12-26;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 4/200"
+            "weights": "fixed;asof=2026-12-28;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
           }
         ],
         "source": "powerball.com"
@@ -1090,6 +1088,199 @@
       "label": "Powerball",
       "bonus_name": "Powerball",
       "rows": [
+        {
+          "date": "2026-12-28",
+          "short": "Dec 28, 2026",
+          "pretty": "Monday, December 28, 2026",
+          "whites": [
+            12,
+            39,
+            40,
+            43,
+            53
+          ],
+          "bonus": 18,
+          "multiplier": 2,
+          "best": {
+            "strategies": [
+              "Overdue gaps",
+              "Pair affinity"
+            ],
+            "white_matches": 1,
+            "special_match": false,
+            "prize_tier": "none",
+            "base_prize": 0
+          },
+          "lines": [
+            {
+              "strategy": "Pattern match",
+              "whites": [
+                3,
+                19,
+                55,
+                60,
+                66
+              ],
+              "bonus": 19,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "03 19 55 60 66",
+              "bonus_marked": "19"
+            },
+            {
+              "strategy": "Consensus vote",
+              "whites": [
+                14,
+                21,
+                42,
+                57,
+                59
+              ],
+              "bonus": 14,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "14 21 42 57 59",
+              "bonus_marked": "14"
+            },
+            {
+              "strategy": "Formula (frequency + due + hot)",
+              "whites": [
+                5,
+                17,
+                44,
+                56,
+                64
+              ],
+              "bonus": 3,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "05 17 44 56 64",
+              "bonus_marked": "03"
+            },
+            {
+              "strategy": "Balanced profile",
+              "whites": [
+                4,
+                28,
+                31,
+                48,
+                65
+              ],
+              "bonus": 12,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "04 28 31 48 65",
+              "bonus_marked": "12"
+            },
+            {
+              "strategy": "Overdue gaps",
+              "whites": [
+                20,
+                22,
+                30,
+                37,
+                53
+              ],
+              "bonus": 26,
+              "white_matches": 1,
+              "special_match": false,
+              "hit_whites": [
+                53
+              ],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "20 22 30 37 **53**",
+              "bonus_marked": "26"
+            },
+            {
+              "strategy": "Hot streak (fast decay)",
+              "whites": [
+                1,
+                27,
+                46,
+                52,
+                54
+              ],
+              "bonus": 25,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "01 27 46 52 54",
+              "bonus_marked": "25"
+            },
+            {
+              "strategy": "Pair affinity",
+              "whites": [
+                8,
+                25,
+                36,
+                40,
+                49
+              ],
+              "bonus": 22,
+              "white_matches": 1,
+              "special_match": false,
+              "hit_whites": [
+                40
+              ],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "08 25 36 **40** 49",
+              "bonus_marked": "22"
+            },
+            {
+              "strategy": "Adaptive (self-tuning)",
+              "whites": [
+                6,
+                18,
+                51,
+                58,
+                63
+              ],
+              "bonus": 23,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "06 18 51 58 63",
+              "bonus_marked": "23"
+            },
+            {
+              "strategy": "Random quick pick (control)",
+              "whites": [
+                21,
+                30,
+                49,
+                63,
+                68
+              ],
+              "bonus": 4,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "21 30 49 63 68",
+              "bonus_marked": "04"
+            }
+          ],
+          "logged": true
+        },
         {
           "date": "2026-12-26",
           "short": "Dec 26, 2026",
@@ -2600,26 +2791,202 @@
             }
           ],
           "logged": true
-        },
-        {
-          "date": "2026-12-05",
-          "short": "Dec 5, 2026",
-          "pretty": "Saturday, December 5, 2026",
-          "whites": [
-            3,
-            8,
-            36,
-            38,
-            44
-          ],
-          "bonus": 7,
-          "multiplier": 2,
-          "best": null,
-          "lines": [],
-          "logged": false
         }
       ],
       "compare": [
+        {
+          "date": "2026-12-28",
+          "short": "Dec 28, 2026",
+          "pretty": "Monday, December 28, 2026",
+          "whites": [
+            12,
+            39,
+            40,
+            43,
+            53
+          ],
+          "bonus": 18,
+          "multiplier": 2,
+          "best": {
+            "strategies": [
+              "Overdue gaps",
+              "Pair affinity"
+            ],
+            "white_matches": 1,
+            "special_match": false,
+            "prize_tier": "none",
+            "base_prize": 0
+          },
+          "lines": [
+            {
+              "strategy": "Pattern match",
+              "whites": [
+                3,
+                19,
+                55,
+                60,
+                66
+              ],
+              "bonus": 19,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "03 19 55 60 66",
+              "bonus_marked": "19"
+            },
+            {
+              "strategy": "Consensus vote",
+              "whites": [
+                14,
+                21,
+                42,
+                57,
+                59
+              ],
+              "bonus": 14,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "14 21 42 57 59",
+              "bonus_marked": "14"
+            },
+            {
+              "strategy": "Formula (frequency + due + hot)",
+              "whites": [
+                5,
+                17,
+                44,
+                56,
+                64
+              ],
+              "bonus": 3,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "05 17 44 56 64",
+              "bonus_marked": "03"
+            },
+            {
+              "strategy": "Balanced profile",
+              "whites": [
+                4,
+                28,
+                31,
+                48,
+                65
+              ],
+              "bonus": 12,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "04 28 31 48 65",
+              "bonus_marked": "12"
+            },
+            {
+              "strategy": "Overdue gaps",
+              "whites": [
+                20,
+                22,
+                30,
+                37,
+                53
+              ],
+              "bonus": 26,
+              "white_matches": 1,
+              "special_match": false,
+              "hit_whites": [
+                53
+              ],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "20 22 30 37 **53**",
+              "bonus_marked": "26"
+            },
+            {
+              "strategy": "Hot streak (fast decay)",
+              "whites": [
+                1,
+                27,
+                46,
+                52,
+                54
+              ],
+              "bonus": 25,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "01 27 46 52 54",
+              "bonus_marked": "25"
+            },
+            {
+              "strategy": "Pair affinity",
+              "whites": [
+                8,
+                25,
+                36,
+                40,
+                49
+              ],
+              "bonus": 22,
+              "white_matches": 1,
+              "special_match": false,
+              "hit_whites": [
+                40
+              ],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "08 25 36 **40** 49",
+              "bonus_marked": "22"
+            },
+            {
+              "strategy": "Adaptive (self-tuning)",
+              "whites": [
+                6,
+                18,
+                51,
+                58,
+                63
+              ],
+              "bonus": 23,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "06 18 51 58 63",
+              "bonus_marked": "23"
+            },
+            {
+              "strategy": "Random quick pick (control)",
+              "whites": [
+                21,
+                30,
+                49,
+                63,
+                68
+              ],
+              "bonus": 4,
+              "white_matches": 0,
+              "special_match": false,
+              "hit_whites": [],
+              "prize_tier": "none",
+              "base_prize": 0,
+              "marked": "21 30 49 63 68",
+              "bonus_marked": "04"
+            }
+          ],
+          "logged": true
+        },
         {
           "date": "2026-12-26",
           "short": "Dec 26, 2026",
@@ -7059,14 +7426,14 @@
       "label": "Powerball",
       "bonus_name": "Powerball",
       "whites": {
-        "start": "2025-12-28",
-        "end": "2026-12-28",
+        "start": "2025-12-29",
+        "end": "2026-12-29",
         "first": "2025-12-29",
-        "last": "2026-12-26",
-        "draws": 156,
+        "last": "2026-12-28",
+        "draws": 157,
         "pool": 69,
         "picks_per_draw": 5,
-        "expected": 11.3043,
+        "expected": 11.3768,
         "recent_draws": 10,
         "rules": {
           "red_hot": 1.5,
@@ -7080,8 +7447,8 @@
             "number": 1,
             "hits": 8,
             "recent_hits": 2,
-            "draws_since": 4,
-            "ratio": 0.708,
+            "draws_since": 5,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7089,26 +7456,26 @@
             "number": 2,
             "hits": 11,
             "recent_hits": 1,
-            "draws_since": 5,
-            "ratio": 0.973,
+            "draws_since": 6,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
           {
             "number": 3,
             "hits": 17,
-            "recent_hits": 3,
-            "draws_since": 2,
-            "ratio": 1.504,
-            "tier": "red_hot",
-            "tier_label": "Red Hot"
+            "recent_hits": 2,
+            "draws_since": 3,
+            "ratio": 1.494,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 4,
             "hits": 14,
             "recent_hits": 0,
-            "draws_since": 11,
-            "ratio": 1.238,
+            "draws_since": 12,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7116,17 +7483,17 @@
             "number": 5,
             "hits": 13,
             "recent_hits": 0,
-            "draws_since": 15,
-            "ratio": 1.15,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "draws_since": 16,
+            "ratio": 1.143,
+            "tier": "warm",
+            "tier_label": "Warm"
           },
           {
             "number": 6,
             "hits": 15,
             "recent_hits": 3,
-            "draws_since": 2,
-            "ratio": 1.327,
+            "draws_since": 3,
+            "ratio": 1.318,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7134,17 +7501,17 @@
             "number": 7,
             "hits": 9,
             "recent_hits": 0,
-            "draws_since": 14,
-            "ratio": 0.796,
+            "draws_since": 15,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
           {
             "number": 8,
             "hits": 11,
-            "recent_hits": 1,
-            "draws_since": 9,
-            "ratio": 0.973,
+            "recent_hits": 0,
+            "draws_since": 10,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7152,8 +7519,8 @@
             "number": 9,
             "hits": 10,
             "recent_hits": 0,
-            "draws_since": 14,
-            "ratio": 0.885,
+            "draws_since": 15,
+            "ratio": 0.879,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7161,8 +7528,8 @@
             "number": 10,
             "hits": 8,
             "recent_hits": 1,
-            "draws_since": 2,
-            "ratio": 0.708,
+            "draws_since": 3,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7170,17 +7537,17 @@
             "number": 11,
             "hits": 11,
             "recent_hits": 1,
-            "draws_since": 7,
-            "ratio": 0.973,
+            "draws_since": 8,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
           {
             "number": 12,
-            "hits": 7,
-            "recent_hits": 1,
-            "draws_since": 4,
-            "ratio": 0.619,
+            "hits": 8,
+            "recent_hits": 2,
+            "draws_since": 0,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7188,8 +7555,8 @@
             "number": 13,
             "hits": 10,
             "recent_hits": 0,
-            "draws_since": 20,
-            "ratio": 0.885,
+            "draws_since": 21,
+            "ratio": 0.879,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7197,17 +7564,17 @@
             "number": 14,
             "hits": 13,
             "recent_hits": 0,
-            "draws_since": 34,
-            "ratio": 1.15,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "draws_since": 35,
+            "ratio": 1.143,
+            "tier": "warm",
+            "tier_label": "Warm"
           },
           {
             "number": 15,
             "hits": 9,
             "recent_hits": 1,
-            "draws_since": 4,
-            "ratio": 0.796,
+            "draws_since": 5,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7215,26 +7582,26 @@
             "number": 16,
             "hits": 13,
             "recent_hits": 0,
-            "draws_since": 25,
-            "ratio": 1.15,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "draws_since": 26,
+            "ratio": 1.143,
+            "tier": "warm",
+            "tier_label": "Warm"
           },
           {
             "number": 17,
             "hits": 13,
             "recent_hits": 0,
-            "draws_since": 17,
-            "ratio": 1.15,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "draws_since": 18,
+            "ratio": 1.143,
+            "tier": "warm",
+            "tier_label": "Warm"
           },
           {
             "number": 18,
             "hits": 16,
             "recent_hits": 0,
-            "draws_since": 16,
-            "ratio": 1.415,
+            "draws_since": 17,
+            "ratio": 1.406,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7242,8 +7609,8 @@
             "number": 19,
             "hits": 14,
             "recent_hits": 3,
-            "draws_since": 6,
-            "ratio": 1.238,
+            "draws_since": 7,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7251,8 +7618,8 @@
             "number": 20,
             "hits": 6,
             "recent_hits": 0,
-            "draws_since": 44,
-            "ratio": 0.531,
+            "draws_since": 45,
+            "ratio": 0.527,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7260,8 +7627,8 @@
             "number": 21,
             "hits": 16,
             "recent_hits": 0,
-            "draws_since": 28,
-            "ratio": 1.415,
+            "draws_since": 29,
+            "ratio": 1.406,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7269,8 +7636,8 @@
             "number": 22,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 32,
-            "ratio": 0.442,
+            "draws_since": 33,
+            "ratio": 0.439,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7278,8 +7645,8 @@
             "number": 23,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 13,
-            "ratio": 0.708,
+            "draws_since": 14,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7287,8 +7654,8 @@
             "number": 24,
             "hits": 11,
             "recent_hits": 0,
-            "draws_since": 30,
-            "ratio": 0.973,
+            "draws_since": 31,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7296,8 +7663,8 @@
             "number": 25,
             "hits": 9,
             "recent_hits": 0,
-            "draws_since": 12,
-            "ratio": 0.796,
+            "draws_since": 13,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7305,8 +7672,8 @@
             "number": 26,
             "hits": 7,
             "recent_hits": 0,
-            "draws_since": 26,
-            "ratio": 0.619,
+            "draws_since": 27,
+            "ratio": 0.615,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7314,8 +7681,8 @@
             "number": 27,
             "hits": 12,
             "recent_hits": 1,
-            "draws_since": 0,
-            "ratio": 1.062,
+            "draws_since": 1,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7323,8 +7690,8 @@
             "number": 28,
             "hits": 14,
             "recent_hits": 2,
-            "draws_since": 2,
-            "ratio": 1.238,
+            "draws_since": 3,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7332,8 +7699,8 @@
             "number": 29,
             "hits": 11,
             "recent_hits": 0,
-            "draws_since": 15,
-            "ratio": 0.973,
+            "draws_since": 16,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7341,8 +7708,8 @@
             "number": 30,
             "hits": 12,
             "recent_hits": 0,
-            "draws_since": 40,
-            "ratio": 1.062,
+            "draws_since": 41,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7350,8 +7717,8 @@
             "number": 31,
             "hits": 11,
             "recent_hits": 1,
-            "draws_since": 1,
-            "ratio": 0.973,
+            "draws_since": 2,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7359,8 +7726,8 @@
             "number": 32,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 11,
-            "ratio": 0.708,
+            "draws_since": 12,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7368,8 +7735,8 @@
             "number": 33,
             "hits": 8,
             "recent_hits": 1,
-            "draws_since": 6,
-            "ratio": 0.708,
+            "draws_since": 7,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7377,8 +7744,8 @@
             "number": 34,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 10,
-            "ratio": 0.708,
+            "draws_since": 11,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7386,17 +7753,17 @@
             "number": 35,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 17,
-            "ratio": 0.708,
+            "draws_since": 18,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
           {
             "number": 36,
             "hits": 15,
-            "recent_hits": 1,
-            "draws_since": 9,
-            "ratio": 1.327,
+            "recent_hits": 0,
+            "draws_since": 10,
+            "ratio": 1.318,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7404,35 +7771,35 @@
             "number": 37,
             "hits": 11,
             "recent_hits": 0,
-            "draws_since": 21,
-            "ratio": 0.973,
+            "draws_since": 22,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
           {
             "number": 38,
             "hits": 12,
-            "recent_hits": 1,
-            "draws_since": 9,
-            "ratio": 1.062,
+            "recent_hits": 0,
+            "draws_since": 10,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
           {
             "number": 39,
-            "hits": 5,
-            "recent_hits": 0,
-            "draws_since": 10,
-            "ratio": 0.442,
+            "hits": 6,
+            "recent_hits": 1,
+            "draws_since": 0,
+            "ratio": 0.527,
             "tier": "cold",
             "tier_label": "Cold"
           },
           {
             "number": 40,
-            "hits": 12,
-            "recent_hits": 1,
+            "hits": 13,
+            "recent_hits": 2,
             "draws_since": 0,
-            "ratio": 1.062,
+            "ratio": 1.143,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7440,8 +7807,8 @@
             "number": 41,
             "hits": 11,
             "recent_hits": 1,
-            "draws_since": 1,
-            "ratio": 0.973,
+            "draws_since": 2,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7449,26 +7816,26 @@
             "number": 42,
             "hits": 16,
             "recent_hits": 0,
-            "draws_since": 19,
-            "ratio": 1.415,
+            "draws_since": 20,
+            "ratio": 1.406,
             "tier": "hot",
             "tier_label": "Hot"
           },
           {
             "number": 43,
-            "hits": 9,
-            "recent_hits": 0,
-            "draws_since": 13,
-            "ratio": 0.796,
-            "tier": "cold",
-            "tier_label": "Cold"
+            "hits": 10,
+            "recent_hits": 1,
+            "draws_since": 0,
+            "ratio": 0.879,
+            "tier": "warm",
+            "tier_label": "Warm"
           },
           {
             "number": 44,
             "hits": 14,
-            "recent_hits": 1,
-            "draws_since": 9,
-            "ratio": 1.238,
+            "recent_hits": 0,
+            "draws_since": 10,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7476,8 +7843,8 @@
             "number": 45,
             "hits": 9,
             "recent_hits": 0,
-            "draws_since": 15,
-            "ratio": 0.796,
+            "draws_since": 16,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7485,8 +7852,8 @@
             "number": 46,
             "hits": 9,
             "recent_hits": 2,
-            "draws_since": 1,
-            "ratio": 0.796,
+            "draws_since": 2,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7494,8 +7861,8 @@
             "number": 47,
             "hits": 12,
             "recent_hits": 1,
-            "draws_since": 7,
-            "ratio": 1.062,
+            "draws_since": 8,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7503,8 +7870,8 @@
             "number": 48,
             "hits": 14,
             "recent_hits": 0,
-            "draws_since": 17,
-            "ratio": 1.238,
+            "draws_since": 18,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7512,8 +7879,8 @@
             "number": 49,
             "hits": 12,
             "recent_hits": 1,
-            "draws_since": 5,
-            "ratio": 1.062,
+            "draws_since": 6,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7521,8 +7888,8 @@
             "number": 50,
             "hits": 14,
             "recent_hits": 1,
-            "draws_since": 3,
-            "ratio": 1.238,
+            "draws_since": 4,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7530,8 +7897,8 @@
             "number": 51,
             "hits": 14,
             "recent_hits": 1,
-            "draws_since": 6,
-            "ratio": 1.238,
+            "draws_since": 7,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7539,17 +7906,17 @@
             "number": 52,
             "hits": 13,
             "recent_hits": 2,
-            "draws_since": 0,
-            "ratio": 1.15,
-            "tier": "hot",
-            "tier_label": "Hot"
+            "draws_since": 1,
+            "ratio": 1.143,
+            "tier": "warm",
+            "tier_label": "Warm"
           },
           {
             "number": 53,
-            "hits": 10,
-            "recent_hits": 0,
-            "draws_since": 22,
-            "ratio": 0.885,
+            "hits": 11,
+            "recent_hits": 1,
+            "draws_since": 0,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7557,8 +7924,8 @@
             "number": 54,
             "hits": 11,
             "recent_hits": 2,
-            "draws_since": 3,
-            "ratio": 0.973,
+            "draws_since": 4,
+            "ratio": 0.967,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7566,8 +7933,8 @@
             "number": 55,
             "hits": 16,
             "recent_hits": 3,
-            "draws_since": 1,
-            "ratio": 1.415,
+            "draws_since": 2,
+            "ratio": 1.406,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7575,17 +7942,17 @@
             "number": 56,
             "hits": 17,
             "recent_hits": 1,
-            "draws_since": 5,
-            "ratio": 1.504,
-            "tier": "red_hot",
-            "tier_label": "Red Hot"
+            "draws_since": 6,
+            "ratio": 1.494,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 57,
             "hits": 15,
             "recent_hits": 0,
-            "draws_since": 13,
-            "ratio": 1.327,
+            "draws_since": 14,
+            "ratio": 1.318,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7593,17 +7960,17 @@
             "number": 58,
             "hits": 17,
             "recent_hits": 1,
-            "draws_since": 3,
-            "ratio": 1.504,
-            "tier": "red_hot",
-            "tier_label": "Red Hot"
+            "draws_since": 4,
+            "ratio": 1.494,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 59,
             "hits": 12,
             "recent_hits": 0,
-            "draws_since": 36,
-            "ratio": 1.062,
+            "draws_since": 37,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7611,8 +7978,8 @@
             "number": 60,
             "hits": 14,
             "recent_hits": 2,
-            "draws_since": 7,
-            "ratio": 1.238,
+            "draws_since": 8,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7620,8 +7987,8 @@
             "number": 61,
             "hits": 9,
             "recent_hits": 0,
-            "draws_since": 21,
-            "ratio": 0.796,
+            "draws_since": 22,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7629,8 +7996,8 @@
             "number": 62,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 16,
-            "ratio": 0.442,
+            "draws_since": 17,
+            "ratio": 0.439,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7638,8 +8005,8 @@
             "number": 63,
             "hits": 12,
             "recent_hits": 0,
-            "draws_since": 57,
-            "ratio": 1.062,
+            "draws_since": 58,
+            "ratio": 1.055,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7647,8 +8014,8 @@
             "number": 64,
             "hits": 18,
             "recent_hits": 1,
-            "draws_since": 1,
-            "ratio": 1.592,
+            "draws_since": 2,
+            "ratio": 1.582,
             "tier": "red_hot",
             "tier_label": "Red Hot"
           },
@@ -7656,8 +8023,8 @@
             "number": 65,
             "hits": 14,
             "recent_hits": 1,
-            "draws_since": 0,
-            "ratio": 1.238,
+            "draws_since": 1,
+            "ratio": 1.231,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7665,8 +8032,8 @@
             "number": 66,
             "hits": 8,
             "recent_hits": 2,
-            "draws_since": 0,
-            "ratio": 0.708,
+            "draws_since": 1,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7674,8 +8041,8 @@
             "number": 67,
             "hits": 8,
             "recent_hits": 1,
-            "draws_since": 4,
-            "ratio": 0.708,
+            "draws_since": 5,
+            "ratio": 0.703,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7683,8 +8050,8 @@
             "number": 68,
             "hits": 9,
             "recent_hits": 0,
-            "draws_since": 11,
-            "ratio": 0.796,
+            "draws_since": 12,
+            "ratio": 0.791,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7692,22 +8059,22 @@
             "number": 69,
             "hits": 7,
             "recent_hits": 1,
-            "draws_since": 8,
-            "ratio": 0.619,
+            "draws_since": 9,
+            "ratio": 0.615,
             "tier": "cold",
             "tier_label": "Cold"
           }
         ]
       },
       "bonus": {
-        "start": "2025-12-28",
-        "end": "2026-12-28",
+        "start": "2025-12-29",
+        "end": "2026-12-29",
         "first": "2025-12-29",
-        "last": "2026-12-26",
-        "draws": 156,
+        "last": "2026-12-28",
+        "draws": 157,
         "pool": 26,
         "picks_per_draw": 1,
-        "expected": 6.0,
+        "expected": 6.0385,
         "recent_draws": 10,
         "rules": {
           "red_hot": 1.5,
@@ -7721,8 +8088,8 @@
             "number": 1,
             "hits": 7,
             "recent_hits": 0,
-            "draws_since": 26,
-            "ratio": 1.167,
+            "draws_since": 27,
+            "ratio": 1.159,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7730,8 +8097,8 @@
             "number": 2,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 12,
-            "ratio": 1.333,
+            "draws_since": 13,
+            "ratio": 1.325,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7739,17 +8106,17 @@
             "number": 3,
             "hits": 9,
             "recent_hits": 1,
-            "draws_since": 0,
-            "ratio": 1.5,
-            "tier": "red_hot",
-            "tier_label": "Red Hot"
+            "draws_since": 1,
+            "ratio": 1.49,
+            "tier": "hot",
+            "tier_label": "Hot"
           },
           {
             "number": 4,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 18,
-            "ratio": 0.833,
+            "draws_since": 19,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7757,8 +8124,8 @@
             "number": 5,
             "hits": 8,
             "recent_hits": 1,
-            "draws_since": 7,
-            "ratio": 1.333,
+            "draws_since": 8,
+            "ratio": 1.325,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7766,17 +8133,17 @@
             "number": 6,
             "hits": 6,
             "recent_hits": 0,
-            "draws_since": 76,
-            "ratio": 1.0,
+            "draws_since": 77,
+            "ratio": 0.994,
             "tier": "warm",
             "tier_label": "Warm"
           },
           {
             "number": 7,
             "hits": 5,
-            "recent_hits": 1,
-            "draws_since": 9,
-            "ratio": 0.833,
+            "recent_hits": 0,
+            "draws_since": 10,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7784,8 +8151,8 @@
             "number": 8,
             "hits": 2,
             "recent_hits": 1,
-            "draws_since": 2,
-            "ratio": 0.333,
+            "draws_since": 3,
+            "ratio": 0.331,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7793,8 +8160,8 @@
             "number": 9,
             "hits": 4,
             "recent_hits": 0,
-            "draws_since": 32,
-            "ratio": 0.667,
+            "draws_since": 33,
+            "ratio": 0.662,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7802,8 +8169,8 @@
             "number": 10,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 42,
-            "ratio": 0.833,
+            "draws_since": 43,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7811,8 +8178,8 @@
             "number": 11,
             "hits": 5,
             "recent_hits": 1,
-            "draws_since": 5,
-            "ratio": 0.833,
+            "draws_since": 6,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7820,8 +8187,8 @@
             "number": 12,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 13,
-            "ratio": 1.333,
+            "draws_since": 14,
+            "ratio": 1.325,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7829,8 +8196,8 @@
             "number": 13,
             "hits": 7,
             "recent_hits": 0,
-            "draws_since": 25,
-            "ratio": 1.167,
+            "draws_since": 26,
+            "ratio": 1.159,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7838,8 +8205,8 @@
             "number": 14,
             "hits": 10,
             "recent_hits": 0,
-            "draws_since": 36,
-            "ratio": 1.667,
+            "draws_since": 37,
+            "ratio": 1.656,
             "tier": "red_hot",
             "tier_label": "Red Hot"
           },
@@ -7847,8 +8214,8 @@
             "number": 15,
             "hits": 6,
             "recent_hits": 0,
-            "draws_since": 33,
-            "ratio": 1.0,
+            "draws_since": 34,
+            "ratio": 0.994,
             "tier": "warm",
             "tier_label": "Warm"
           },
@@ -7856,8 +8223,8 @@
             "number": 16,
             "hits": 3,
             "recent_hits": 1,
-            "draws_since": 4,
-            "ratio": 0.5,
+            "draws_since": 5,
+            "ratio": 0.497,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7865,17 +8232,17 @@
             "number": 17,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 17,
-            "ratio": 0.833,
+            "draws_since": 18,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
           {
             "number": 18,
-            "hits": 4,
-            "recent_hits": 0,
-            "draws_since": 51,
-            "ratio": 0.667,
+            "hits": 5,
+            "recent_hits": 1,
+            "draws_since": 0,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7883,8 +8250,8 @@
             "number": 19,
             "hits": 5,
             "recent_hits": 2,
-            "draws_since": 1,
-            "ratio": 0.833,
+            "draws_since": 2,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7892,8 +8259,8 @@
             "number": 20,
             "hits": 8,
             "recent_hits": 0,
-            "draws_since": 24,
-            "ratio": 1.333,
+            "draws_since": 25,
+            "ratio": 1.325,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7901,8 +8268,8 @@
             "number": 21,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 21,
-            "ratio": 0.833,
+            "draws_since": 22,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7910,8 +8277,8 @@
             "number": 22,
             "hits": 4,
             "recent_hits": 0,
-            "draws_since": 15,
-            "ratio": 0.667,
+            "draws_since": 16,
+            "ratio": 0.662,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7919,8 +8286,8 @@
             "number": 23,
             "hits": 10,
             "recent_hits": 0,
-            "draws_since": 11,
-            "ratio": 1.667,
+            "draws_since": 12,
+            "ratio": 1.656,
             "tier": "red_hot",
             "tier_label": "Red Hot"
           },
@@ -7928,8 +8295,8 @@
             "number": 24,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 39,
-            "ratio": 0.833,
+            "draws_since": 40,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           },
@@ -7937,8 +8304,8 @@
             "number": 25,
             "hits": 7,
             "recent_hits": 2,
-            "draws_since": 3,
-            "ratio": 1.167,
+            "draws_since": 4,
+            "ratio": 1.159,
             "tier": "hot",
             "tier_label": "Hot"
           },
@@ -7946,8 +8313,8 @@
             "number": 26,
             "hits": 5,
             "recent_hits": 0,
-            "draws_since": 93,
-            "ratio": 0.833,
+            "draws_since": 94,
+            "ratio": 0.828,
             "tier": "cold",
             "tier_label": "Cold"
           }
@@ -7959,8 +8326,8 @@
       "label": "Mega Millions",
       "bonus_name": "Mega Ball",
       "whites": {
-        "start": "2025-12-28",
-        "end": "2026-12-28",
+        "start": "2025-12-29",
+        "end": "2026-12-29",
         "first": "2025-12-30",
         "last": "2026-12-25",
         "draws": 104,
@@ -8609,8 +8976,8 @@
         ]
       },
       "bonus": {
-        "start": "2025-12-28",
-        "end": "2026-12-28",
+        "start": "2025-12-29",
+        "end": "2026-12-29",
         "first": "2025-12-30",
         "last": "2026-12-25",
         "draws": 104,
@@ -8866,38 +9233,38 @@
             {
               "key": "consecutive",
               "label": "Draws with two consecutive numbers",
-              "observed": "4 of 10 (40%)",
+              "observed": "5 of 10 (50%)",
               "chance": "27%",
-              "z": 0.64,
-              "lean": false,
+              "z": 1.3,
+              "lean": true,
               "stands_out": false
             },
             {
               "key": "odd",
               "label": "Most common odd/even split",
-              "observed": "3 odd / 2 even in 5 of 10 draws",
+              "observed": "3 odd / 2 even in 6 of 10 draws",
               "chance": "33% of draws",
-              "z": 0.36,
+              "z": 1.1,
               "lean": 3,
               "stands_out": false
             },
             {
               "key": "low",
               "label": "Most common low/high split (low = 1-34)",
-              "observed": "2 low / 3 high in 4 of 10 draws",
-              "chance": "33% of draws",
-              "z": 0.0,
-              "lean": 2,
+              "observed": "1 low / 4 high in 4 of 10 draws",
+              "chance": "16% of draws",
+              "z": 1.2,
+              "lean": 1,
               "stands_out": false
             },
             {
               "key": "sum",
               "label": "Sum of the five whites",
-              "observed": "average 179, middle half 129-234",
+              "observed": "average 184, middle half 157-234",
               "chance": "average 175",
-              "z": 0.27,
+              "z": 0.7,
               "lean": [
-                129,
+                157,
                 234
               ],
               "stands_out": false
@@ -8905,9 +9272,9 @@
             {
               "key": "decades",
               "label": "Most common number of decades in a line",
-              "observed": "4 decades in 5 of 10 draws",
+              "observed": "4 decades in 6 of 10 draws",
               "chance": "52% of draws",
-              "z": -0.43,
+              "z": 0.0,
               "lean": 4,
               "stands_out": false
             },
@@ -8923,9 +9290,9 @@
             {
               "key": "hot_digit",
               "label": "Last digit seen most often",
-              "observed": "ending in 6: 9 times",
+              "observed": "ending in 6: 8 times",
               "chance": "about 5.1",
-              "z": 0.06,
+              "z": 0.0,
               "lean": 6,
               "stands_out": false
             },
@@ -8941,28 +9308,29 @@
             {
               "key": "hot",
               "label": "Most frequent numbers",
-              "observed": "03 (3x), 06 (3x), 19 (3x), 55 (3x), 01 (2x)",
+              "observed": "06 (3x), 19 (3x), 55 (3x), 01 (2x), 03 (2x)",
               "chance": "about 0.7 each",
               "z": 0.0,
               "lean": [
-                3,
                 6,
                 19,
                 55,
-                1
+                1,
+                3
               ],
               "stands_out": false
             },
             {
               "key": "cold",
               "label": "Numbers not drawn at all",
-              "observed": "34 (04, 05, 07, 09, 13, 14, 16, 17, ...)",
+              "observed": "35 (04, 05, 07, 08, 09, 13, 14, 16, ...)",
               "chance": "about 32.5",
-              "z": 0.2,
+              "z": 0.37,
               "lean": [
                 4,
                 5,
                 7,
+                8,
                 9,
                 13,
                 14,
@@ -8981,13 +9349,13 @@
                 32,
                 34,
                 35,
+                36,
                 37,
-                39,
+                38,
                 42,
-                43,
+                44,
                 45,
                 48,
-                53,
                 57,
                 59,
                 61,
@@ -9027,15 +9395,15 @@
             {
               "key": "followers",
               "label": "Drawn most often right after the latest numbers appeared",
-              "observed": "03 (1x), 06 (1x), 10 (1x), 28 (1x), 31 (1x)",
+              "observed": "06 (1x), 12 (1x), 39 (1x), 40 (1x), 43 (1x)",
               "chance": "about 0.1 each",
               "z": 0.0,
               "lean": [
-                3,
                 6,
-                10,
-                28,
-                31
+                12,
+                39,
+                40,
+                43
               ],
               "stands_out": false
             },
@@ -9054,15 +9422,15 @@
             {
               "key": "deltas",
               "label": "Typical gaps between sorted numbers",
-              "observed": "first 4, then 9 / 12 / 7 / 8",
+              "observed": "first 8, then 10 / 8 / 7 / 9",
               "chance": "about 12 each",
               "z": 0.0,
               "lean": [
-                4,
-                9,
-                12,
+                8,
+                10,
+                8,
                 7,
-                8
+                9
               ],
               "stands_out": false
             },
@@ -9091,9 +9459,9 @@
             {
               "key": "bonus_odd",
               "label": "Odd bonus balls",
-              "observed": "8 of 10",
+              "observed": "7 of 10",
               "chance": "50%",
-              "z": 1.6,
+              "z": 0.95,
               "lean": null,
               "stands_out": false
             }
@@ -9105,47 +9473,47 @@
             {
               "key": "repeat",
               "label": "Numbers repeated from the draw before",
-              "observed": "0.56 per draw (52% of draws had one)",
+              "observed": "0.60 per draw (56% of draws had one)",
               "chance": "0.36 per draw (32%)",
-              "z": 1.76,
+              "z": 2.11,
               "lean": 1,
               "stands_out": false
             },
             {
               "key": "consecutive",
               "label": "Draws with two consecutive numbers",
-              "observed": "6 of 25 (24%)",
+              "observed": "7 of 25 (28%)",
               "chance": "27%",
-              "z": -0.02,
+              "z": 0.0,
               "lean": false,
               "stands_out": false
             },
             {
               "key": "odd",
               "label": "Most common odd/even split",
-              "observed": "3 odd / 2 even in 16 of 25 draws",
+              "observed": "3 odd / 2 even in 17 of 25 draws",
               "chance": "33% of draws",
-              "z": 2.8,
+              "z": 3.22,
               "lean": 3,
               "stands_out": false
             },
             {
               "key": "low",
               "label": "Most common low/high split (low = 1-34)",
-              "observed": "2 low / 3 high in 8 of 25 draws",
-              "chance": "33% of draws",
-              "z": -0.47,
-              "lean": 2,
+              "observed": "1 low / 4 high in 9 of 25 draws",
+              "chance": "16% of draws",
+              "z": 2.0,
+              "lean": 1,
               "stands_out": false
             },
             {
               "key": "sum",
               "label": "Sum of the five whites",
-              "observed": "average 182, middle half 148-212",
+              "observed": "average 184, middle half 156-212",
               "chance": "average 175",
-              "z": 0.82,
+              "z": 1.08,
               "lean": [
-                148,
+                156,
                 212
               ],
               "stands_out": false
@@ -9162,10 +9530,10 @@
             {
               "key": "digit",
               "label": "Draws where two numbers share a last digit",
-              "observed": "12 of 25 (48%)",
+              "observed": "13 of 25 (52%)",
               "chance": "65%",
-              "z": -1.54,
-              "lean": false,
+              "z": -1.14,
+              "lean": true,
               "stands_out": false
             },
             {
@@ -9189,7 +9557,7 @@
             {
               "key": "hot",
               "label": "Most frequent numbers",
-              "observed": "01 (5x), 51 (5x), 03 (4x), 44 (4x), 56 (4x)",
+              "observed": "01 (5x), 51 (5x), 03 (4x), 44 (4x), 06 (3x)",
               "chance": "about 1.8 each",
               "z": 0.0,
               "lean": [
@@ -9197,7 +9565,7 @@
                 51,
                 3,
                 44,
-                56
+                6
               ],
               "stands_out": false
             },
@@ -9224,9 +9592,9 @@
             {
               "key": "pairs",
               "label": "Pairs drawn together 2+ times",
-              "observed": "12: 01-28, 01-44, 01-67, 02-56, 03-06, 03-36",
+              "observed": "11: 01-28, 01-44, 01-67, 03-06, 03-36, 19-60",
               "chance": "about 12.0",
-              "z": 0.0,
+              "z": -0.09,
               "lean": [
                 [
                   1,
@@ -9239,10 +9607,6 @@
                 [
                   1,
                   67
-                ],
-                [
-                  2,
-                  56
                 ],
                 [
                   3,
@@ -9267,6 +9631,10 @@
                 [
                   38,
                   44
+                ],
+                [
+                  51,
+                  68
                 ]
               ],
               "stands_out": false
@@ -9283,15 +9651,15 @@
             {
               "key": "followers",
               "label": "Drawn most often right after the latest numbers appeared",
-              "observed": "41 (2x), 03 (1x), 06 (1x), 10 (1x), 15 (1x)",
-              "chance": "about 0.3 each",
+              "observed": "36 (3x), 03 (2x), 38 (2x), 43 (2x), 44 (2x)",
+              "chance": "about 0.5 each",
               "z": 0.0,
               "lean": [
-                41,
+                36,
                 3,
-                6,
-                10,
-                15
+                38,
+                43,
+                44
               ],
               "stands_out": false
             },
@@ -9310,14 +9678,14 @@
             {
               "key": "deltas",
               "label": "Typical gaps between sorted numbers",
-              "observed": "first 7, then 14 / 12 / 8 / 9",
+              "observed": "first 7, then 16 / 7 / 6 / 9",
               "chance": "about 12 each",
               "z": 0.0,
               "lean": [
                 7,
-                14,
-                12,
-                8,
+                16,
+                7,
+                6,
                 9
               ],
               "stands_out": false
@@ -9361,27 +9729,27 @@
             {
               "key": "repeat",
               "label": "Numbers repeated from the draw before",
-              "observed": "0.38 per draw (34% of draws had one)",
+              "observed": "0.40 per draw (36% of draws had one)",
               "chance": "0.36 per draw (32%)",
-              "z": 0.22,
+              "z": 0.47,
               "lean": 0,
               "stands_out": false
             },
             {
               "key": "consecutive",
               "label": "Draws with two consecutive numbers",
-              "observed": "14 of 50 (28%)",
+              "observed": "15 of 50 (30%)",
               "chance": "27%",
-              "z": 0.1,
+              "z": 0.42,
               "lean": false,
               "stands_out": false
             },
             {
               "key": "odd",
               "label": "Most common odd/even split",
-              "observed": "3 odd / 2 even in 22 of 50 draws",
+              "observed": "3 odd / 2 even in 23 of 50 draws",
               "chance": "33% of draws",
-              "z": 1.17,
+              "z": 1.5,
               "lean": 3,
               "stands_out": false
             },
@@ -9399,7 +9767,7 @@
               "label": "Sum of the five whites",
               "observed": "average 172, middle half 141-205",
               "chance": "average 175",
-              "z": -0.55,
+              "z": -0.47,
               "lean": [
                 141,
                 205
@@ -9418,9 +9786,9 @@
             {
               "key": "digit",
               "label": "Draws where two numbers share a last digit",
-              "observed": "30 of 50 (60%)",
+              "observed": "31 of 50 (62%)",
               "chance": "65%",
-              "z": -0.59,
+              "z": -0.3,
               "lean": true,
               "stands_out": false
             },
@@ -9471,9 +9839,9 @@
             {
               "key": "pairs",
               "label": "Pairs drawn together 2+ times",
-              "observed": "51: 01-44 (3x), 01-04, 01-28, 01-51, 01-67, 02-56",
+              "observed": "50: 01-44 (3x), 01-04, 01-28, 01-51, 01-67, 02-56",
               "chance": "about 45.6",
-              "z": 0.74,
+              "z": 0.59,
               "lean": [
                 [
                   1,
@@ -9505,15 +9873,15 @@
                 ],
                 [
                   3,
-                  10
-                ],
-                [
-                  3,
                   36
                 ],
                 [
                   3,
                   37
+                ],
+                [
+                  4,
+                  19
                 ]
               ],
               "stands_out": false
@@ -9551,15 +9919,15 @@
             {
               "key": "followers",
               "label": "Drawn most often right after the latest numbers appeared",
-              "observed": "15 (2x), 19 (2x), 23 (2x), 28 (2x), 41 (2x)",
-              "chance": "about 0.6 each",
-              "z": -0.45,
+              "observed": "36 (3x), 42 (3x), 58 (3x), 03 (2x), 08 (2x)",
+              "chance": "about 0.9 each",
+              "z": 0.0,
               "lean": [
-                15,
-                19,
-                23,
-                28,
-                41
+                36,
+                42,
+                58,
+                3,
+                8
               ],
               "stands_out": false
             },
@@ -9578,14 +9946,14 @@
             {
               "key": "deltas",
               "label": "Typical gaps between sorted numbers",
-              "observed": "first 8, then 10 / 9 / 8 / 9",
+              "observed": "first 8, then 11 / 9 / 7 / 9",
               "chance": "about 12 each",
               "z": 0.0,
               "lean": [
                 8,
-                10,
+                11,
                 9,
-                8,
+                7,
                 9
               ],
               "stands_out": false
@@ -9629,9 +9997,9 @@
             {
               "key": "repeat",
               "label": "Numbers repeated from the draw before",
-              "observed": "0.37 per draw (32% of draws had one)",
+              "observed": "0.38 per draw (33% of draws had one)",
               "chance": "0.36 per draw (32%)",
-              "z": 0.14,
+              "z": 0.31,
               "lean": 0,
               "stands_out": false
             },
@@ -9647,10 +10015,10 @@
             {
               "key": "odd",
               "label": "Most common odd/even split",
-              "observed": "2 odd / 3 even in 31 of 100 draws",
-              "chance": "32% of draws",
-              "z": -0.71,
-              "lean": 2,
+              "observed": "3 odd / 2 even in 31 of 100 draws",
+              "chance": "33% of draws",
+              "z": -0.97,
+              "lean": 3,
               "stands_out": false
             },
             {
@@ -9667,7 +10035,7 @@
               "label": "Sum of the five whites",
               "observed": "average 176, middle half 148-208",
               "chance": "average 175",
-              "z": 0.25,
+              "z": 0.2,
               "lean": [
                 148,
                 208
@@ -9677,9 +10045,9 @@
             {
               "key": "decades",
               "label": "Most common number of decades in a line",
-              "observed": "4 decades in 56 of 100 draws",
+              "observed": "4 decades in 57 of 100 draws",
               "chance": "52% of draws",
-              "z": 0.23,
+              "z": 0.47,
               "lean": 4,
               "stands_out": false
             },
@@ -9737,9 +10105,9 @@
             {
               "key": "pairs",
               "label": "Pairs drawn together 2+ times",
-              "observed": "154: 01-44 (4x), 17-48 (4x), 44-50 (4x), 55-64 (4x), 03-36 (3x), 05-29 (3x)",
+              "observed": "151: 01-44 (4x), 17-48 (4x), 44-50 (4x), 55-64 (4x), 03-36 (3x), 05-29 (3x)",
               "chance": "about 160.4",
-              "z": -0.51,
+              "z": -0.74,
               "lean": [
                 [
                   1,
@@ -9787,9 +10155,9 @@
             {
               "key": "triples",
               "label": "Triples drawn together 2+ times",
-              "observed": "11: 01-04-51, 07-09-58, 10-14-59, 10-58-64",
+              "observed": "10: 01-04-51, 07-09-58, 10-14-59, 10-58-64",
               "chance": "about 9.33",
-              "z": 0.43,
+              "z": 0.11,
               "lean": [
                 [
                   1,
@@ -9822,15 +10190,15 @@
             {
               "key": "followers",
               "label": "Drawn most often right after the latest numbers appeared",
-              "observed": "08 (4x), 15 (4x), 17 (4x), 29 (4x), 41 (4x)",
-              "chance": "about 1.8 each",
-              "z": -1.22,
+              "observed": "50 (6x), 38 (5x), 44 (4x), 58 (4x), 03 (3x)",
+              "chance": "about 1.7 each",
+              "z": 0.38,
               "lean": [
-                8,
-                15,
-                17,
-                29,
-                41
+                50,
+                38,
+                44,
+                58,
+                3
               ],
               "stands_out": false
             },
@@ -9898,19 +10266,19 @@
       "note": "Patterns are counted over the last 10, 25, 50 and 100 draws and set beside what a fair draw gives over the same draws. Most land close to chance, because each draw is independent. Pattern match builds its line from them for fun; the odds stay the same.",
       "aim": [
         "3 odd / 2 even",
-        "2 low (1-34) / 3 high",
-        "sum 148-212",
+        "1 low (1-34) / 4 high",
+        "sum 156-212",
         "no consecutive numbers",
         "1 number from the last draw",
         "4 decades",
-        "no shared last digit",
-        "strongest recent numbers 03, 06, 55, 19, 01, 28",
+        "two numbers sharing a last digit",
+        "strongest recent numbers 55, 19, 06, 03, 01, 40",
         "bonus favourites 19, 25, 16"
       ],
       "game": "powerball",
       "label": "Powerball",
       "bonus_name": "Powerball",
-      "latest": "2026-12-26"
+      "latest": "2026-12-28"
     },
     {
       "bar": 3.39,
@@ -11001,8 +11369,8 @@
     {
       "game": "powerball",
       "label": "Powerball",
-      "latest": "2026-12-26",
-      "expected": "2026-12-26",
+      "latest": "2026-12-28",
+      "expected": "2026-12-28",
       "behind_days": 0
     },
     {
@@ -11015,10 +11383,10 @@
   ],
   "prospective": {
     "powerball": {
-      "draws": 4,
+      "draws": 5,
       "skipped": 0,
       "mode": "prospective",
-      "cost_each": 8,
+      "cost_each": 10,
       "plan": {
         "prize_draws": 0,
         "base_dollars": 0,
@@ -11051,10 +11419,40 @@
   },
   "summary": [
     {
-      "draws": 5,
-      "avg_whites": 0.2,
+      "draws": 6,
+      "avg_whites": 0.1667,
       "random_whites": 0.3623,
-      "z_whites": -0.6454,
+      "z_whites": -0.8521,
+      "ci_whites": [
+        0.0,
+        0.8333
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.4899,
+      "ci_special": [
+        0.0,
+        0.459258
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 12,
+      "best": {
+        "date": "2026-12-16",
+        "whites": 1,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Pattern match"
+    },
+    {
+      "draws": 5,
+      "avg_whites": 0.8,
+      "random_whites": 0.3623,
+      "z_whites": 1.7402,
       "ci_whites": [
         0.0,
         1.0
@@ -11071,36 +11469,6 @@
       "jackpots": 0,
       "cost_dollars": 10,
       "best": {
-        "date": "2026-12-16",
-        "whites": 1,
-        "special": 0,
-        "tier": "none",
-        "prize": 0
-      },
-      "game": "powerball",
-      "strategy": "Pattern match"
-    },
-    {
-      "draws": 4,
-      "avg_whites": 1,
-      "random_whites": 0.3623,
-      "z_whites": 2.2677,
-      "ci_whites": [
-        0.0,
-        1.0
-      ],
-      "special_hits": 0,
-      "special_rate": 0,
-      "random_special": 0.0385,
-      "z_special": -0.4,
-      "ci_special": [
-        0.0,
-        0.602365
-      ],
-      "prize_dollars": 0,
-      "jackpots": 0,
-      "cost_dollars": 8,
-      "best": {
         "date": "2026-12-23",
         "whites": 2,
         "special": 0,
@@ -11111,25 +11479,25 @@
       "strategy": "Consensus vote"
     },
     {
-      "draws": 10,
-      "avg_whites": 0.2,
+      "draws": 11,
+      "avg_whites": 0.1818,
       "random_whites": 0.3623,
-      "z_whites": -0.9127,
+      "z_whites": -1.0645,
       "ci_whites": [
-        0.1,
-        0.7
+        0.0909,
+        0.7273
       ],
       "special_hits": 1,
-      "special_rate": 0.1,
+      "special_rate": 0.0909,
       "random_special": 0.0385,
-      "z_special": 1.0119,
+      "z_special": 0.9045,
       "ci_special": [
-        0.002529,
-        0.445016
+        0.002299,
+        0.41278
       ],
       "prize_dollars": 4,
       "jackpots": 0,
-      "cost_dollars": 20,
+      "cost_dollars": 22,
       "best": {
         "date": "2026-12-12",
         "whites": 1,
@@ -11141,25 +11509,25 @@
       "strategy": "Formula (frequency + due + hot)"
     },
     {
-      "draws": 10,
-      "avg_whites": 0.5,
+      "draws": 11,
+      "avg_whites": 0.4545,
       "random_whites": 0.3623,
-      "z_whites": 0.7742,
+      "z_whites": 0.5439,
       "ci_whites": [
-        0.1,
-        0.7
+        0.0909,
+        0.7273
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
-      "z_special": -0.6325,
+      "z_special": -0.6633,
       "ci_special": [
         0.0,
-        0.308497
+        0.284914
       ],
       "prize_dollars": 0,
       "jackpots": 0,
-      "cost_dollars": 20,
+      "cost_dollars": 22,
       "best": {
         "date": "2026-12-07",
         "whites": 1,
@@ -11171,25 +11539,25 @@
       "strategy": "Balanced profile"
     },
     {
-      "draws": 10,
-      "avg_whites": 0.1,
+      "draws": 11,
+      "avg_whites": 0.1818,
       "random_whites": 0.3623,
-      "z_whites": -1.475,
+      "z_whites": -1.0645,
       "ci_whites": [
-        0.1,
-        0.7
+        0.0909,
+        0.7273
       ],
       "special_hits": 0,
       "special_rate": 0,
       "random_special": 0.0385,
-      "z_special": -0.6325,
+      "z_special": -0.6633,
       "ci_special": [
         0.0,
-        0.308497
+        0.284914
       ],
       "prize_dollars": 0,
       "jackpots": 0,
-      "cost_dollars": 20,
+      "cost_dollars": 22,
       "best": {
         "date": "2026-12-21",
         "whites": 1,
@@ -11201,10 +11569,70 @@
       "strategy": "Overdue gaps"
     },
     {
-      "draws": 10,
-      "avg_whites": 0.3,
+      "draws": 11,
+      "avg_whites": 0.2727,
       "random_whites": 0.3623,
-      "z_whites": -0.3504,
+      "z_whites": -0.5283,
+      "ci_whites": [
+        0.0909,
+        0.7273
+      ],
+      "special_hits": 0,
+      "special_rate": 0,
+      "random_special": 0.0385,
+      "z_special": -0.6633,
+      "ci_special": [
+        0.0,
+        0.284914
+      ],
+      "prize_dollars": 0,
+      "jackpots": 0,
+      "cost_dollars": 22,
+      "best": {
+        "date": "2026-12-12",
+        "whites": 1,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Hot streak (fast decay)"
+    },
+    {
+      "draws": 11,
+      "avg_whites": 0.1818,
+      "random_whites": 0.3623,
+      "z_whites": -1.0645,
+      "ci_whites": [
+        0.0909,
+        0.7273
+      ],
+      "special_hits": 1,
+      "special_rate": 0.0909,
+      "random_special": 0.0385,
+      "z_special": 0.9045,
+      "ci_special": [
+        0.002299,
+        0.41278
+      ],
+      "prize_dollars": 4,
+      "jackpots": 0,
+      "cost_dollars": 22,
+      "best": {
+        "date": "2026-12-26",
+        "whites": 1,
+        "special": 0,
+        "tier": "none",
+        "prize": 0
+      },
+      "game": "powerball",
+      "strategy": "Pair affinity"
+    },
+    {
+      "draws": 10,
+      "avg_whites": 0.1,
+      "random_whites": 0.3623,
+      "z_whites": -1.475,
       "ci_whites": [
         0.1,
         0.7
@@ -11221,66 +11649,6 @@
       "jackpots": 0,
       "cost_dollars": 20,
       "best": {
-        "date": "2026-12-12",
-        "whites": 1,
-        "special": 0,
-        "tier": "none",
-        "prize": 0
-      },
-      "game": "powerball",
-      "strategy": "Hot streak (fast decay)"
-    },
-    {
-      "draws": 10,
-      "avg_whites": 0.1,
-      "random_whites": 0.3623,
-      "z_whites": -1.475,
-      "ci_whites": [
-        0.1,
-        0.7
-      ],
-      "special_hits": 1,
-      "special_rate": 0.1,
-      "random_special": 0.0385,
-      "z_special": 1.0119,
-      "ci_special": [
-        0.002529,
-        0.445016
-      ],
-      "prize_dollars": 4,
-      "jackpots": 0,
-      "cost_dollars": 20,
-      "best": {
-        "date": "2026-12-26",
-        "whites": 1,
-        "special": 0,
-        "tier": "none",
-        "prize": 0
-      },
-      "game": "powerball",
-      "strategy": "Pair affinity"
-    },
-    {
-      "draws": 9,
-      "avg_whites": 0.1111,
-      "random_whites": 0.3623,
-      "z_whites": -1.34,
-      "ci_whites": [
-        0.0,
-        0.7778
-      ],
-      "special_hits": 0,
-      "special_rate": 0,
-      "random_special": 0.0385,
-      "z_special": -0.6,
-      "ci_special": [
-        0.0,
-        0.336267
-      ],
-      "prize_dollars": 0,
-      "jackpots": 0,
-      "cost_dollars": 18,
-      "best": {
         "date": "2026-12-19",
         "whites": 1,
         "special": 0,
@@ -11291,25 +11659,25 @@
       "strategy": "Adaptive (self-tuning)"
     },
     {
-      "draws": 5,
-      "avg_whites": 0.4,
+      "draws": 6,
+      "avg_whites": 0.3333,
       "random_whites": 0.3623,
-      "z_whites": 0.1498,
+      "z_whites": -0.1262,
       "ci_whites": [
         0.0,
-        1.0
+        0.8333
       ],
       "special_hits": 1,
-      "special_rate": 0.2,
+      "special_rate": 0.1667,
       "random_special": 0.0385,
-      "z_special": 1.8783,
+      "z_special": 1.633,
       "ci_special": [
-        0.005051,
-        0.716418
+        0.004211,
+        0.641235
       ],
       "prize_dollars": 4,
       "jackpots": 0,
-      "cost_dollars": 10,
+      "cost_dollars": 12,
       "best": {
         "date": "2026-12-21",
         "whites": 1,
@@ -11591,98 +11959,98 @@
       "strategy": "Random quick pick (control)"
     }
   ],
-  "max_abs_z": 2.2677,
+  "max_abs_z": 1.7402,
   "z_bar": 3.2,
   "z_adopt": 3.01,
   "missed": [
     {
       "game": "powerball",
-      "date": "2026-12-26",
+      "date": "2026-12-28",
       "winning_whites": [
-        27,
+        12,
+        39,
         40,
-        52,
-        65,
-        66
+        43,
+        53
       ],
-      "winning_bonus": 3,
+      "winning_bonus": 18,
       "closest": [
-        "Consensus vote",
-        "Balanced profile",
+        "Overdue gaps",
         "Pair affinity"
       ],
       "closest_whites": 1,
       "closest_special": 0,
       "unpicked_whites": [
-        40,
-        66
+        12,
+        39,
+        43
       ],
-      "special_unpicked": false,
+      "special_unpicked": true,
       "placements": [
         {
-          "number": 27,
-          "bucket": "mid-frequency",
+          "number": 12,
+          "bucket": "cold",
           "half": "low",
-          "decade": "20s",
-          "z_freq": -0.1,
-          "z_due": 0.06,
-          "z_hot": -1.14,
-          "formula_rank": 48,
+          "decade": "10s",
+          "z_freq": -1.35,
+          "z_due": -0.72,
+          "z_hot": -0.63,
+          "formula_rank": 66,
           "pool": 69,
-          "picked_by_any": true
+          "picked_by_any": false
+        },
+        {
+          "number": 39,
+          "bucket": "cold",
+          "half": "high",
+          "decade": "30s",
+          "z_freq": -1.97,
+          "z_due": -0.2,
+          "z_hot": -1.23,
+          "formula_rank": 69,
+          "pool": 69,
+          "picked_by_any": false
         },
         {
           "number": 40,
           "bucket": "mid-frequency",
           "half": "high",
           "decade": "30s",
-          "z_freq": -0.1,
-          "z_due": 0.06,
-          "z_hot": -0.57,
-          "formula_rank": 39,
-          "pool": 69,
-          "picked_by_any": false
-        },
-        {
-          "number": 52,
-          "bucket": "mid-frequency",
-          "half": "high",
-          "decade": "50s",
           "z_freq": 0.22,
-          "z_due": -0.98,
-          "z_hot": -0.69,
-          "formula_rank": 46,
+          "z_due": -1.06,
+          "z_hot": 0.45,
+          "formula_rank": 34,
           "pool": 69,
           "picked_by_any": true
         },
         {
-          "number": 65,
-          "bucket": "overdue",
-          "half": "high",
-          "decade": "60s",
-          "z_freq": 0.54,
-          "z_due": 1.79,
-          "z_hot": -0.86,
-          "formula_rank": 21,
-          "pool": 69,
-          "picked_by_any": true
-        },
-        {
-          "number": 66,
+          "number": 43,
           "bucket": "cold",
           "half": "high",
-          "decade": "60s",
-          "z_freq": -1.38,
-          "z_due": -0.89,
-          "z_hot": -0.41,
-          "formula_rank": 65,
+          "decade": "40s",
+          "z_freq": -0.72,
+          "z_due": 0.06,
+          "z_hot": -0.77,
+          "formula_rank": 56,
           "pool": 69,
           "picked_by_any": false
+        },
+        {
+          "number": 53,
+          "bucket": "overdue",
+          "half": "high",
+          "decade": "50s",
+          "z_freq": -0.41,
+          "z_due": 0.83,
+          "z_hot": -1.27,
+          "formula_rank": 48,
+          "pool": 69,
+          "picked_by_any": true
         }
       ],
       "special": {
-        "number": 3,
-        "picked_by_any": true
+        "number": 18,
+        "picked_by_any": false
       }
     },
     {
@@ -11786,111 +12154,111 @@
       "rows": [
         {
           "strategy": "Consensus vote",
-          "draws": 4,
-          "avg": 29.6,
-          "recent_avg": 29.6,
-          "numbers": 14,
-          "shape": 15.6,
+          "draws": 5,
+          "avg": 30.5,
+          "recent_avg": 30.5,
+          "numbers": 12,
+          "shape": 18.5,
           "best": 41.6,
           "best_date": "2026-12-23",
           "best_line": "6 21 55 57 64 + 14",
-          "z": 2.39
+          "z": 1.95
         },
         {
           "strategy": "Balanced profile",
-          "draws": 10,
-          "avg": 28.1,
+          "draws": 11,
+          "avg": 27.4,
           "recent_avg": 28.1,
-          "numbers": 7.3,
-          "shape": 20.8,
+          "numbers": 6.6,
+          "shape": 20.7,
           "best": 40.4,
           "best_date": "2026-12-07",
           "best_line": "3 18 36 57 64 + 14",
-          "z": 0.35
+          "z": 0.01
         },
         {
           "strategy": "Hot streak (fast decay)",
-          "draws": 10,
-          "avg": 26.7,
-          "recent_avg": 26.7,
-          "numbers": 6.2,
+          "draws": 11,
+          "avg": 26.5,
+          "recent_avg": 26.9,
+          "numbers": 6,
           "shape": 20.5,
           "best": 40.5,
           "best_date": "2026-12-12",
           "best_line": "1 19 38 60 68 + 19",
-          "z": -0.22
-        },
-        {
-          "strategy": "Adaptive (self-tuning)",
-          "draws": 9,
-          "avg": 24.3,
-          "recent_avg": 24.3,
-          "numbers": 4.2,
-          "shape": 20.0,
-          "best": 38.1,
-          "best_date": "2026-12-14",
-          "best_line": "3 21 42 44 58 + 23",
-          "z": -1.17
-        },
-        {
-          "strategy": "Random quick pick (control)",
-          "draws": 5,
-          "avg": 24.3,
-          "recent_avg": 24.3,
-          "numbers": 9,
-          "shape": 15.3,
-          "best": 39.6,
-          "best_date": "2026-12-19",
-          "best_line": "49 53 56 57 69 + 25",
-          "z": 0.86
+          "z": -0.33
         },
         {
           "strategy": "Formula (frequency + due + hot)",
-          "draws": 10,
-          "avg": 23.8,
-          "recent_avg": 23.8,
-          "numbers": 6.2,
-          "shape": 17.6,
+          "draws": 11,
+          "avg": 24.4,
+          "recent_avg": 25.4,
+          "numbers": 6,
+          "shape": 18.4,
           "best": 39.9,
           "best_date": "2026-12-26",
           "best_line": "5 28 36 63 64 + 3",
-          "z": -0.22
+          "z": -0.33
         },
         {
           "strategy": "Overdue gaps",
-          "draws": 10,
-          "avg": 23.3,
-          "recent_avg": 23.3,
-          "numbers": 5.6,
-          "shape": 17.7,
+          "draws": 11,
+          "avg": 24.0,
+          "recent_avg": 25.2,
+          "numbers": 6,
+          "shape": 18.0,
           "best": 38.7,
           "best_date": "2026-12-07",
           "best_line": "10 20 30 59 63 + 26",
-          "z": -0.52
+          "z": -0.33
+        },
+        {
+          "strategy": "Adaptive (self-tuning)",
+          "draws": 10,
+          "avg": 23.9,
+          "recent_avg": 23.9,
+          "numbers": 3.8,
+          "shape": 20.1,
+          "best": 38.1,
+          "best_date": "2026-12-14",
+          "best_line": "3 21 42 44 58 + 23",
+          "z": -1.45
+        },
+        {
+          "strategy": "Random quick pick (control)",
+          "draws": 6,
+          "avg": 22.9,
+          "recent_avg": 22.9,
+          "numbers": 7.5,
+          "shape": 15.4,
+          "best": 39.6,
+          "best_date": "2026-12-19",
+          "best_line": "49 53 56 57 69 + 25",
+          "z": 0.35
         },
         {
           "strategy": "Pair affinity",
-          "draws": 10,
-          "avg": 21.2,
-          "recent_avg": 21.2,
-          "numbers": 4.8,
-          "shape": 16.4,
+          "draws": 11,
+          "avg": 21.7,
+          "recent_avg": 21.7,
+          "numbers": 5.3,
+          "shape": 16.5,
           "best": 31.0,
           "best_date": "2026-12-16",
           "best_line": "13 14 16 41 65 + 3",
-          "z": -0.93
+          "z": -0.72
         },
         {
           "strategy": "Pattern match",
-          "draws": 5,
-          "avg": 17.3,
-          "recent_avg": 17.3,
+          "draws": 6,
+          "avg": 19.1,
+          "recent_avg": 19.1,
           "numbers": 2.8,
-          "shape": 14.5,
+          "shape": 16.2,
           "best": 28.5,
           "best_date": "2026-12-16",
           "best_line": "1 19 44 51 60 + 19",
-          "z": -1.38
+          "z": -1.5
         }
       ]
     },
@@ -12014,6 +12382,17 @@
   },
   "past_year": {
     "powerball": [
+      [
+        "2026-12-28",
+        [
+          12,
+          39,
+          40,
+          43,
+          53
+        ],
+        18
+      ],
       [
         "2026-12-26",
         [
@@ -14879,7 +15258,7 @@
     ]
   },
   "tuner": {
-    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.37, needs 3.01); winners ranked in top 51.4% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.76, needs 3.01); winners ranked in top 53.7% on average; random = 50%",
+    "powerball": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.53, needs 3.01); winners ranked in top 51.9% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=1.96, needs 3.01); winners ranked in top 53.7% on average; random = 50%",
     "megamillions": "white balls: no setting beat the default by a reliable margin (best of 38 settings looked like z=2.60, needs 3.01); winners ranked in top 51.0% on average; random = 50% | bonus ball: no setting beat the default by a reliable margin (best of 38 settings looked like z=0.65, needs 3.01); winners ranked in top 50.4% on average; random = 50%"
   },
   "site_url": "https://mmukidi.github.io/goldie-lottery/"
