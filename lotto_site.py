@@ -348,6 +348,54 @@ def _draw_passed(draw_at, built_at=None):
     return now >= when
 
 
+def _v4_card(section, game):
+    if not section:
+        return ""
+    current, replay = section.get("current"), section.get("replay")
+    chunks = ['<details class="fold"><summary>Goldie v4 · research &amp; backtest · $0 extra</summary>']
+    if current:
+        mode = "Uniform random fallback" if current["uniform"] else "Weighted pattern signals"
+        chunks.append(f'<p><strong>{mode}</strong> · separate from the spending plan</p>')
+        chunks.append(_ball_row(current["whites"], current["bonus"], _bonus_kind(game)))
+        locked = lotto_report.format_pot(current.get("annuity")) or "unknown"
+        cash = lotto_report.format_pot(current.get("cash")) or "unknown"
+        chunks.append(f'<p class="note">Saved {_e(current["generated_at"].replace("T", " "))} ET · '
+                      f'jackpot {_e(locked)} ({_e(current["jackpot_status"])}) · cash {_e(cash)} · '
+                      f'planned cost {_money(current["planned_cost"])}.</p>')
+        for key, label in (("whites", "White balls"), ("bonus", "Special ball")):
+            weights = current["weights"][key]
+            description = ", ".join(f"{name} {weight:.0%}" for name, weight in weights.items())
+            chunks.append(f'<p class="note">{label} · {_e(description or "no qualifying signal")}</p>')
+    else:
+        chunks.append('<p class="note">No v4 line saved for this draw. Logging requires a verified '
+                      'previous result and an open sales window.</p>')
+    if section["settled"]:
+        chunks.append(f'<p>Live research · {section["prizes"]} prize draws out of {section["settled"]} '
+                      f'· {_money(section["base"])} in hypothetical base prizes.</p>')
+    if replay:
+        methods = replay["methods"]
+        n = methods["v4"]["n"]
+        sim = replay["simulation"]
+        lo, hi = sim["prize_draws_95"]
+        chunks.append(f'<p><strong>{n} historical draws</strong> · {_e(replay["start"])} to {_e(replay["end"])}</p>'
+                      f'<p class="note">One line per method per draw · {_money(methods["v4"]["cost"])} '
+                      f'simulated cost each. v4 used uniform picks on {replay["uniform"]} draws.</p>')
+        chunks.append('<div class="tablewrap"><table class="pattable"><thead><tr><th>Method</th>'
+                      '<th>Prize draws</th><th>Base prizes</th></tr></thead><tbody>')
+        for name, label in (("v4", "v4"), ("v3", "v3"), ("random", "Random")):
+            row = methods[name]
+            chunks.append(f'<tr><td>{label}</td><td>{row["prize_draws"]}</td>'
+                          f'<td>{_money(row["base"])}</td></tr>')
+        chunks.append('</tbody></table></div>')
+        chunks.append(f'<p class="note">In {sim["trials"]:,} random simulations the middle 95% had '
+                      f'{lo}–{hi} prize draws. These are historical comparisons only. '
+                      'Base prizes exclude multipliers and jackpots. No proven predictive advantage.</p>')
+        chunks.append(f'<a href="https://github.com/mmukidi/goldie-lottery/blob/main/research/v4/{game}.jsonl">'
+                      'View every replayed pick and result</a>')
+    chunks.append("</details>")
+    return "\n".join(chunks)
+
+
 def _next_card(payload, game, built_at=None):
     cfg = GAMES[game]
     kind = _bonus_kind(game)
@@ -410,6 +458,7 @@ def _next_card(payload, game, built_at=None):
             chunks.append(f'<h3>{_e(line["strategy"])}</h3>')
             chunks.append(_ball_row(line["whites"], line["bonus"], kind))
             chunks.append("</div>")
+    chunks.append(_v4_card(upcoming.get("v4"), game))
     in_cap = {line["strategy"] for line in play}
     windows = upcoming.get("windows", {})
     if windows:
@@ -869,7 +918,7 @@ def render_report(payload, root="", built_at=None):
     <div class="game game-both">
       <p class="kicker">Next picks</p>
       <h2>Both games</h2>
-      <p class="note">The line inside the cap is the one to play. Open every strategy line if you want the full spread. A card flips once its draw time has passed.</p>
+      <p class="note">The plan includes only lines inside the cap. Goldie v4 runs separately at $0 extra.</p>
       {_overview(payload, built_at)}
     </div>
     <div class="game game-powerball">{_game_panel(payload, "powerball", built_at)}</div>
@@ -894,7 +943,7 @@ def render_report(payload, root="", built_at=None):
 <header class="top">
   <h1><a href="{home}">Goldie lottery</a></h1>
   <p class="stamp">Last updated (ET): {_e(payload.get("updated") or "")}</p>
-  <p class="stamp"><a href="{home}">Today</a> · <a href="{archive}">Earlier days</a></p>
+  <p class="stamp"><a href="{home}">Today</a> · <a href="{archive}">Earlier days</a> · <a href="{root}prediction-history.csv" download>Prediction history (CSV)</a></p>
 </header>
 <div class="wrap">
 {body}
@@ -1008,6 +1057,9 @@ def build_site(report_dir, out_dir):
     os.makedirs(os.path.join(out_dir, "archive"), exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(render_report(current, root=""))
+    history = os.path.join(report_dir, "prediction-history.csv")
+    if os.path.exists(history) and os.path.abspath(report_dir) != os.path.abspath(out_dir):
+        shutil.copyfile(history, os.path.join(out_dir, "prediction-history.csv"))
     feed = json.dumps(picks_feed(current), indent=1)
     # Two copies: the site's, and one committed under reports/ that the extension falls
     # back to (raw.githubusercontent.com) if GitHub Pages serves a bad copy.

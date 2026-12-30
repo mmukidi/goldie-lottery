@@ -15,6 +15,7 @@ import lotto_feedback
 import lotto_report
 import lotto_score
 import lotto_site
+import lotto_v4_live
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -47,6 +48,7 @@ def main(argv=None):
         print(f"Scored {added} new logged line(s).")
         archived = lotto_score.score_pending(args.data_dir, archived=True)
         print(f"Scored {archived} archived legacy line(s) separately.")
+        print(f"Settled {lotto_v4_live.settle(args.data_dir)} v4 research draw(s).")
 
     notes = {}
     if args.log_picks:
@@ -62,16 +64,21 @@ def main(argv=None):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write("record_ready=true\n")
 
-    if not args.no_report:
-        paths = lotto_score.write_reports(
-            args.data_dir, args.report_dir, tuner_notes=notes, include_tuner=not args.no_tuner)
+    if args.log_picks or not args.no_report:
         try:
             jackpot_file = lotto_data.refresh_jackpots(args.data_dir)
         except Exception as exc:
             print(f"Jackpots: could not refresh ({type(exc).__name__}: {exc}); using the saved file")
             jackpot_file = lotto_data.load_jackpots(args.data_dir)
+            jackpot_file["errors"] = [f"{g}: cached after refresh failure" for g in lotto_data.GAMES]
         for err in jackpot_file.get("errors") or []:
             print(f"Jackpot: {err}")
+        if args.log_picks:
+            added = lotto_v4_live.log(args.data_dir, games, jackpot_file)
+            print(f"Saved {added} v4 research snapshot(s) at zero extra cost.")
+    if not args.no_report:
+        paths = lotto_score.write_reports(
+            args.data_dir, args.report_dir, tuner_notes=notes, include_tuner=not args.no_tuner)
         daily = lotto_report.write_daily(
             args.data_dir, args.report_dir, jackpots=jackpot_file.get("games") or {})
         site = lotto_site.build_site(args.report_dir, args.site_dir)

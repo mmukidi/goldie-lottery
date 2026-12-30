@@ -14,6 +14,7 @@ import lotto_plan
 import lotto_research
 import lotto_patterns
 import lotto_score
+import lotto_v4_live as live
 from lotto_data import GAMES, load_details
 from lotto_score import read_picks, score_line
 
@@ -269,10 +270,13 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
             found.update(game=game, label=cfg["label"], bonus_name=cfg["bonus_name"],
                          latest=details[0]["date"].isoformat() if details else None)
             patterns.append(found)
+    ledger = live.records(data_dir)
+    settlements = live.records(data_dir, live.SCORES)
     jackpots = jackpots or {}
     for block in upcoming:
         pot = jackpots.get(block["game"]) or {}
         first = dt.date.fromisoformat(block["date"])
+        block["v4"] = live.summary(block["game"], first, ledger, settlements)
         price = lotto_score.ticket_cost(block["game"], first)
         chosen, status = lotto_plan.active(block["game"], first, block["lines"])
         if chosen and not any(r[0] == lotto_plan.predecessor(block["game"], first)
@@ -414,6 +418,12 @@ def _game_md(game, payload):
                 whites = " ".join(f"{n:02d}" for n in line["whites"])
                 lines.append(f"**{line['strategy']}** — {whites} + {line['bonus']:02d}")
                 lines.append("")
+        snapshot = (upcoming.get("v4") or {}).get("current")
+        if snapshot:
+            whites = " ".join(f"{n:02d}" for n in snapshot["whites"])
+            mode = "uniform fallback" if snapshot["uniform"] else "validated signals"
+            lines.extend([f"**Goldie v4 research** · {mode} · $0 extra",
+                          "", f"{whites} + {snapshot['bonus']:02d}", ""])
         if upcoming.get("lines"):
             lines.append("Every saved line for this draw:")
             lines.append("")
@@ -562,4 +572,5 @@ def write_daily(data_dir, report_dir, now=None, scorecard=None, jackpots=None):
     with open(os.path.join(archive, f"{day}.json"), "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2)
         fh.write("\n")
+    live.export(data_dir, report_dir)
     return daily_path, json_path

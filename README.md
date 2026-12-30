@@ -6,6 +6,34 @@ For-fun Powerball and Mega Millions record. No formula predicts lottery draws.
 
 **Website:** [https://mmukidi.github.io/goldie-lottery/](https://mmukidi.github.io/goldie-lottery/) once GitHub Pages is enabled (see below).
 
+## Goldie v4 · Phases 1–3
+
+The daily refresh saves v4 alongside the existing v3 plan. The combined Monday–Sunday ET ceiling remains $20. One line per draw means $2 per Powerball and $5 per Mega Millions, or $16 for a full week. Jackpot size never raises the allocation. Research lines have zero planned spend and stay outside the extension feed. There is no automatic promotion or purchase.
+
+1. **Independent comparison.** Each legacy strategy also runs alone with the full pool and its own previous picks. The unmodified v3 policy remains the historical baseline. The v4 ranker imposes no shape, previous-ball penalty, freshness rule or number blocking. Shape similarity earns no points toward a prize.
+2. **Pattern model.** Use at most 365 days of current-matrix history ending with the preceding draw. Standardize frequency in disjoint draw bands 1–10, 11–25, 26–50 and 51–100. Compare the newest band to earlier bands for trend. Estimate Bayesian marginal and transition log odds using 40 prior draws centered on fair inclusion rates. Transitions use the draws following past draws sharing a number with the latest one. Include gap ranks. For pairs and triples use a binomial upper tail with fair probability C(5,k)/C(pool,k), corrected across all groups and both sizes. Only corrected p below .05 contributes.
+3. **Validation and replay.** On up to 60 earlier dates, build each signal using only prior draws. Require 30 eligible predictions and an exact upper-tail match probability below .05/28 per decision across two games, two pools and up to seven signals. Combine qualifying standardized scores in proportion to negative log p. Use a seeded uniform selection independently for each pool without qualifying evidence. These rolling checks are exploratory and do not establish predictive power over repeated reviews.
+
+Run the frozen comparison with Python 3.9 or newer and default policy settings.
+
+```bash
+python3 lotto_v4_replay.py --through 2026-12-28 --draws 150 --out replay-v4
+python3 -m unittest discover -s tests
+```
+
+The [published replay](research/v4/) uses 150 consecutive draws per game. Powerball runs from January 14 through December 28, 2026. Mega Millions runs from July 22, 2025 through December 25, 2026. The v3 policy starts with empty simulated suggestion history. All methods use one hypothetical line per eligible draw. Only earlier results enter predictions or tuning. The adaptive legacy strategy appears when enough training history exists. Summaries show appearances, distinct balls covered, matches, prize rates with exact intervals, base prizes and costs. Each JSONL row contains picks, winning balls and outcomes ordered as white hits, special hit, tier and base dollars. A jackpot has no fixed dollar value.
+
+| Game | Cost per method | v4 prize draws / base | v3 prize draws / base | Random prize draws / base | Random 95% range of prize draws |
+|---|---:|---:|---:|---:|---:|
+| Powerball | $300 | 3 / $12 | 7 / $28 | 8 / $32 | 2–11 |
+| Mega Millions | $750 | 6 / $41 | 10 / $73 | 5 / $27 | 2–12 |
+
+All 300 v4 lines used the uniform fallback. The primary metric is any-prize draws. Two-sided exact paired tests compare v4 with each baseline, adjusted for four comparisons. No difference was significant. The separate 10,000 simulated histories per game sample the exact random match probabilities. Historical base amounts exclude multipliers and jackpot payouts. These replays are simulations, with no actual spending or assumed historical jackpot amounts.
+
+### Prediction history
+
+The refresh appends one pre-cutoff snapshot per eligible game and draw to `data/v4_predictions.jsonl`. It includes original strategy lines, planned slots, ticket cost, weekly limit, jackpot and cash estimates, source status, validation results and independent research lines. Results append separately to `data/v4_scored.jsonl`. Neither step changes existing pick numbers. The [history CSV](https://mmukidi.github.io/goldie-lottery/prediction-history.csv) includes the original and archived logs. It uses matching earlier archived reports when available. Blank values mean unknown or pending. A zero planned line cost identifies an excluded line. All spending is hypothetical.
+
 ## Run the predictor
 
 ```bash

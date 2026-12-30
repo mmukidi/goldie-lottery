@@ -1,0 +1,199 @@
+{
+  "start": "2025-07-22",
+  "end": "2026-12-25",
+  "uniform": 150,
+  "methods": {
+    "v4": {
+      "n": 150,
+      "white_hits": 60,
+      "bonus_hits": 6,
+      "prize_draws": 6,
+      "jackpots": 0,
+      "base": 41,
+      "cost": 750,
+      "whites": 70,
+      "bonuses": 24,
+      "prize_rate_95": [
+        0.014819,
+        0.085028
+      ]
+    },
+    "v3": {
+      "n": 150,
+      "white_hits": 49,
+      "bonus_hits": 9,
+      "prize_draws": 10,
+      "jackpots": 0,
+      "base": 73,
+      "cost": 750,
+      "whites": 66,
+      "bonuses": 19,
+      "prize_rate_95": [
+        0.03243,
+        0.119184
+      ]
+    },
+    "random": {
+      "n": 150,
+      "white_hits": 58,
+      "bonus_hits": 5,
+      "prize_draws": 5,
+      "jackpots": 0,
+      "base": 27,
+      "cost": 750,
+      "whites": 70,
+      "bonuses": 24,
+      "prize_rate_95": [
+        0.01091,
+        0.076072
+      ]
+    },
+    "Pattern match": {
+      "n": 150,
+      "white_hits": 49,
+      "bonus_hits": 9,
+      "prize_draws": 10,
+      "jackpots": 0,
+      "base": 73,
+      "cost": 750,
+      "whites": 66,
+      "bonuses": 19,
+      "prize_rate_95": [
+        0.03243,
+        0.119184
+      ]
+    },
+    "Consensus vote": {
+      "n": 150,
+      "white_hits": 56,
+      "bonus_hits": 8,
+      "prize_draws": 9,
+      "jackpots": 0,
+      "base": 54,
+      "cost": 750,
+      "whites": 46,
+      "bonuses": 4,
+      "prize_rate_95": [
+        0.0278,
+        0.110842
+      ]
+    },
+    "Formula (frequency + due + hot)": {
+      "n": 150,
+      "white_hits": 49,
+      "bonus_hits": 6,
+      "prize_draws": 6,
+      "jackpots": 0,
+      "base": 37,
+      "cost": 750,
+      "whites": 29,
+      "bonuses": 7,
+      "prize_rate_95": [
+        0.014819,
+        0.085028
+      ]
+    },
+    "Balanced profile": {
+      "n": 150,
+      "white_hits": 49,
+      "bonus_hits": 6,
+      "prize_draws": 6,
+      "jackpots": 0,
+      "base": 36,
+      "cost": 750,
+      "whites": 38,
+      "bonuses": 4,
+      "prize_rate_95": [
+        0.014819,
+        0.085028
+      ]
+    },
+    "Overdue gaps": {
+      "n": 150,
+      "white_hits": 59,
+      "bonus_hits": 6,
+      "prize_draws": 6,
+      "jackpots": 0,
+      "base": 34,
+      "cost": 750,
+      "whites": 57,
+      "bonuses": 7,
+      "prize_rate_95": [
+        0.014819,
+        0.085028
+      ]
+    },
+    "Hot streak (fast decay)": {
+      "n": 150,
+      "white_hits": 56,
+      "bonus_hits": 8,
+      "prize_draws": 8,
+      "jackpots": 0,
+      "base": 48,
+      "cost": 750,
+      "whites": 67,
+      "bonuses": 20,
+      "prize_rate_95": [
+        0.023304,
+        0.102382
+      ]
+    },
+    "Pair affinity": {
+      "n": 150,
+      "white_hits": 58,
+      "bonus_hits": 3,
+      "prize_draws": 3,
+      "jackpots": 0,
+      "base": 17,
+      "cost": 750,
+      "whites": 39,
+      "bonuses": 14,
+      "prize_rate_95": [
+        0.004144,
+        0.057334
+      ]
+    },
+    "Adaptive (self-tuning)": {
+      "n": 149,
+      "white_hits": 49,
+      "bonus_hits": 6,
+      "prize_draws": 6,
+      "jackpots": 0,
+      "base": 37,
+      "cost": 745,
+      "whites": 29,
+      "bonuses": 7,
+      "prize_rate_95": [
+        0.014919,
+        0.085585
+      ]
+    }
+  },
+  "simulation": {
+    "trials": 10000,
+    "seed": "goldie-v4-random:megamillions:150",
+    "prize_draws_95": [
+      2,
+      12
+    ],
+    "base_95": [
+      12,
+      77
+    ],
+    "mean_prize_draws": 6.52
+  },
+  "paired": {
+    "v3": {
+      "v4_only": 6,
+      "other_only": 10,
+      "p": 0.454498,
+      "adjusted_p": 1.0
+    },
+    "random": {
+      "v4_only": 6,
+      "other_only": 5,
+      "p": 1.0,
+      "adjusted_p": 1.0
+    }
+  }
+}
