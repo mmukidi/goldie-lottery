@@ -279,16 +279,20 @@ def build_daily(data_dir, report_dir=None, now=None, scorecard=None, jackpots=No
         block["v4"] = live.summary(block["game"], first, ledger, settlements)
         price = lotto_score.ticket_cost(block["game"], first)
         chosen, status = lotto_plan.active(block["game"], first, block["lines"])
-        if chosen and not any(r[0] == lotto_plan.predecessor(block["game"], first)
-                              for r in lotto_data.load_draws(block["game"], data_dir)):
-            chosen, status = [], "Missing previous result"
+        previous = lotto_plan.predecessor(block["game"], first)
+        waiting = not any(r[0] == previous for r in lotto_data.load_draws(block["game"], data_dir))
+        if waiting:
+            chosen, status = [], f"Waiting for the {_pretty_date(previous)} result"
+        # Between sales cutoff and publication, the feed may quote the earlier draw.
+        # Keep the raw observation distinct from an amount eligible for display.
         block["plan"] = {
             "status": status, "weekly_limit": lotto_plan.settings()[0],
             "coverage": lotto_plan.metrics(block["game"], chosen),
             "annuity": pot.get("annuity"),
             "cash": pot.get("cash"),
-            "annuity_label": format_pot(pot.get("annuity")),
-            "cash_label": format_pot(pot.get("cash")),
+            "waiting_for": str(previous) if waiting else None,
+            "annuity_label": None if waiting else format_pot(pot.get("annuity")),
+            "cash_label": None if waiting else format_pot(pot.get("cash")),
             "drawings": 1, "lines_per_drawing": len(chosen),
             "known": pot.get("annuity") is not None, "price": price,
             "tonight": len(chosen)*price, "total": len(chosen)*price,

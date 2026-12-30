@@ -438,7 +438,9 @@ def _next_card(payload, game, built_at=None):
             f'{lotto_report.count_phrase(fresh["behind_days"], "day")} after the draw that should already have happened '
             f'({_e(fresh.get("expected") or "")}).</p>'
         )
-    if plan.get("known") and plan.get("annuity_label"):
+    if plan.get("waiting_for"):
+        chunks.append('<p class="cash">Next jackpot pending verification.</p>')
+    elif plan.get("known") and plan.get("annuity_label"):
         chunks.append(f'<p class="pot">{_e(plan["annuity_label"])}</p>')
         if plan.get("cash_label"):
             chunks.append(f'<p class="cash">Cash value about {_e(plan["cash_label"])}.</p>')
@@ -1025,7 +1027,7 @@ def picks_feed(payload):
                 "cost_next_draw": plan.get("tonight"),
                 "jackpot": plan.get("annuity_label"),
                 "cash": plan.get("cash_label"),
-                "jackpot_known": bool(plan.get("known")),
+                "jackpot_known": bool(plan.get("known") and not plan.get("waiting_for")),
                 "rule": plan.get("status", "Archived plan"),
                 "order": played,
                 "wheel": wheel,

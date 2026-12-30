@@ -98,6 +98,20 @@ class GoldieV4(unittest.TestCase):
             data.save_draws(GAME, folder, [(TARGET, [1,2,3,4,5], 1)] + self.draws)
             self.assertEqual(live.log(folder, [GAME], {}, CLOCK), 0)
 
+    def test_cutoff_does_not_roll_forward_the_previous_jackpot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data.save_draws(GAME, folder, self.draws)
+            pot = {GAME: {"annuity": 900_000_000, "cash": 400_000_000}}
+            daily = report.build_daily(folder, now=CLOCK.replace(hour=22), jackpots=pot)
+            card = site._next_card(daily, GAME)
+            self.assertIn("December 19, 2026 result", card)
+            self.assertNotIn("$900 million", card)
+            plan_data = site.picks_feed(daily)["draws"][0]["plan"]
+            self.assertIsNone(plan_data["jackpot"])
+            self.assertIsNone(plan_data["cash"])
+            self.assertFalse(plan_data["jackpot_known"])
+            self.assertEqual(plan_data["cost_next_draw"], 0)
+
     def test_published_benchmark(self):
         for game in data.GAMES:
             base = ROOT/"research"/"v4"/game
