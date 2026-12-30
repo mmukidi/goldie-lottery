@@ -1,5 +1,5 @@
 {
- "updated": "Tuesday, December 29, 2026, 10:58 PM ET",
+ "updated": "Tuesday, December 29, 2026, 11:02 PM ET",
  "version": 3,
  "draws": [
   {
@@ -1856,10 +1856,10 @@
     ],
     "price": 5,
     "cost_next_draw": 0,
-    "jackpot": "$100 million",
-    "cash": "$41.7 million",
-    "jackpot_known": true,
-    "rule": "Awaiting a validated draw and a saved set",
+    "jackpot": null,
+    "cash": null,
+    "jackpot_known": false,
+    "rule": "Waiting for the Tuesday, December 29, 2026 result",
     "order": [],
     "wheel": null
    },

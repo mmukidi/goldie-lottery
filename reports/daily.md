@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Tuesday, December 29, 2026, 10:58 PM ET
+Last updated: Tuesday, December 29, 2026, 11:02 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -207,9 +207,9 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 Friday, January 1, 2027. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
 
-Advertised jackpot **$100 million**. Cash value about $41.7 million.
+Jackpot unavailable.
 
-Awaiting a validated draw and a saved set · weekly limit $20 across both games. No proven predictive advantage.
+Waiting for the Tuesday, December 29, 2026 result · weekly limit $20 across both games. No proven predictive advantage.
 Planned cost for this draw **$0**.
 
 **Logged plan vs random**

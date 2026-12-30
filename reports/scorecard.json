@@ -11,8 +11,8 @@
       "game": "megamillions",
       "label": "Mega Millions",
       "latest": "2026-12-25",
-      "expected": "2026-12-25",
-      "behind_days": 0
+      "expected": "2026-12-29",
+      "behind_days": 4
     }
   ],
   "closeness": {
