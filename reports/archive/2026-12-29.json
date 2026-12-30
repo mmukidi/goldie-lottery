@@ -1,6 +1,6 @@
 {
-  "updated": "Tuesday, December 29, 2026, 6:37 PM ET",
-  "updated_display": "Tuesday, December 29, 2026, 6:37 PM ET",
+  "updated": "Tuesday, December 29, 2026, 10:58 PM ET",
+  "updated_display": "Tuesday, December 29, 2026, 10:58 PM ET",
   "date": "2026-12-29",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
@@ -701,6 +701,538 @@
           "weights": "random;asof=2026-12-28;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 5/200"
         }
       ],
+      "v4": {
+        "current": {
+          "version": 4,
+          "game": "powerball",
+          "target_date": "2026-12-30",
+          "asof": "2026-12-28",
+          "history": 156,
+          "weights": {
+            "whites": {},
+            "bonus": {}
+          },
+          "validation": {
+            "whites": {
+              "frequency": {
+                "n": 60,
+                "hits": 22,
+                "p": 0.51034674
+              },
+              "bayes": {
+                "n": 60,
+                "hits": 17,
+                "p": 0.88852335
+              },
+              "trend": {
+                "n": 60,
+                "hits": 25,
+                "p": 0.2575151
+              },
+              "transition": {
+                "n": 60,
+                "hits": 19,
+                "p": 0.76749942
+              },
+              "gap": {
+                "n": 60,
+                "hits": 23,
+                "p": 0.41974143
+              },
+              "pair": {
+                "n": 0,
+                "hits": 0,
+                "p": 1.0
+              },
+              "triple": {
+                "n": 0,
+                "hits": 0,
+                "p": 1.0
+              }
+            },
+            "bonus": {
+              "frequency": {
+                "n": 60,
+                "hits": 1,
+                "p": 0.9049396
+              },
+              "bayes": {
+                "n": 60,
+                "hits": 2,
+                "p": 0.67679464
+              },
+              "trend": {
+                "n": 60,
+                "hits": 0,
+                "p": 1.0
+              },
+              "transition": {
+                "n": 60,
+                "hits": 1,
+                "p": 0.9049396
+              },
+              "gap": {
+                "n": 60,
+                "hits": 3,
+                "p": 0.40758358
+              }
+            }
+          },
+          "signals": {
+            "whites": {
+              "frequency": [
+                3,
+                4,
+                44,
+                55,
+                58
+              ],
+              "bayes": [
+                3,
+                42,
+                56,
+                58,
+                64
+              ],
+              "trend": [
+                6,
+                12,
+                19,
+                52,
+                55
+              ],
+              "transition": [
+                8,
+                38,
+                50,
+                56,
+                58
+              ],
+              "gap": [
+                14,
+                20,
+                30,
+                59,
+                63
+              ]
+            },
+            "bonus": {
+              "frequency": [
+                25
+              ],
+              "bayes": [
+                23
+              ],
+              "trend": [
+                19
+              ],
+              "transition": [
+                10
+              ],
+              "gap": [
+                26
+              ]
+            }
+          },
+          "whites": [
+            7,
+            11,
+            21,
+            47,
+            49
+          ],
+          "bonus": 3,
+          "uniform": true,
+          "independent": {
+            "Pattern match": [
+              [
+                3,
+                19,
+                40,
+                55,
+                60
+              ],
+              19
+            ],
+            "Consensus vote": [
+              [
+                19,
+                21,
+                42,
+                51,
+                60
+              ],
+              14
+            ],
+            "Formula (frequency + due + hot)": [
+              [
+                3,
+                21,
+                44,
+                55,
+                58
+              ],
+              23
+            ],
+            "Balanced profile": [
+              [
+                3,
+                18,
+                36,
+                55,
+                64
+              ],
+              14
+            ],
+            "Overdue gaps": [
+              [
+                14,
+                20,
+                30,
+                59,
+                63
+              ],
+              26
+            ],
+            "Hot streak (fast decay)": [
+              [
+                1,
+                6,
+                40,
+                55,
+                66
+              ],
+              19
+            ],
+            "Pair affinity": [
+              [
+                3,
+                6,
+                55,
+                58,
+                64
+              ],
+              12
+            ],
+            "Adaptive (self-tuning)": [
+              [
+                3,
+                21,
+                44,
+                55,
+                58
+              ],
+              23
+            ]
+          },
+          "weekly_limit": 20,
+          "planned_cost": 2,
+          "price": 2,
+          "research_cost": 0,
+          "annuity": 146000000,
+          "cash": 61300000,
+          "source": "powerball.com",
+          "jackpot_status": "observed",
+          "original": {
+            "Pattern match": [
+              [
+                1,
+                19,
+                40,
+                55,
+                60
+              ],
+              19
+            ],
+            "Consensus vote": [
+              [
+                3,
+                21,
+                42,
+                44,
+                51
+              ],
+              14
+            ],
+            "Formula (frequency + due + hot)": [
+              [
+                5,
+                18,
+                56,
+                59,
+                64
+              ],
+              3
+            ],
+            "Balanced profile": [
+              [
+                8,
+                17,
+                36,
+                50,
+                65
+              ],
+              12
+            ],
+            "Overdue gaps": [
+              [
+                14,
+                20,
+                30,
+                37,
+                61
+              ],
+              26
+            ],
+            "Hot streak (fast decay)": [
+              [
+                12,
+                28,
+                39,
+                43,
+                66
+              ],
+              25
+            ],
+            "Pair affinity": [
+              [
+                13,
+                16,
+                41,
+                45,
+                48
+              ],
+              13
+            ],
+            "Adaptive (self-tuning)": [
+              [
+                4,
+                6,
+                57,
+                58,
+                63
+              ],
+              23
+            ],
+            "Random quick pick (control)": [
+              [
+                8,
+                22,
+                32,
+                46,
+                49
+              ],
+              18
+            ]
+          },
+          "planned": [
+            "Pattern match"
+          ],
+          "generated_at": "2026-12-29T22:58:46"
+        },
+        "replay": {
+          "start": "2026-01-14",
+          "end": "2026-12-28",
+          "uniform": 150,
+          "methods": {
+            "v4": {
+              "n": 150,
+              "white_hits": 53,
+              "bonus_hits": 3,
+              "prize_draws": 3,
+              "jackpots": 0,
+              "base": 12,
+              "cost": 300,
+              "whites": 69,
+              "bonuses": 26,
+              "prize_rate_95": [
+                0.004144,
+                0.057334
+              ]
+            },
+            "v3": {
+              "n": 150,
+              "white_hits": 54,
+              "bonus_hits": 7,
+              "prize_draws": 7,
+              "jackpots": 0,
+              "base": 28,
+              "cost": 300,
+              "whites": 63,
+              "bonuses": 20,
+              "prize_rate_95": [
+                0.018966,
+                0.093786
+              ]
+            },
+            "random": {
+              "n": 150,
+              "white_hits": 42,
+              "bonus_hits": 8,
+              "prize_draws": 8,
+              "jackpots": 0,
+              "base": 32,
+              "cost": 300,
+              "whites": 69,
+              "bonuses": 26,
+              "prize_rate_95": [
+                0.023304,
+                0.102382
+              ]
+            },
+            "Pattern match": {
+              "n": 150,
+              "white_hits": 54,
+              "bonus_hits": 7,
+              "prize_draws": 7,
+              "jackpots": 0,
+              "base": 28,
+              "cost": 300,
+              "whites": 63,
+              "bonuses": 20,
+              "prize_rate_95": [
+                0.018966,
+                0.093786
+              ]
+            },
+            "Consensus vote": {
+              "n": 150,
+              "white_hits": 47,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 24,
+              "cost": 300,
+              "whites": 43,
+              "bonuses": 4,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "Formula (frequency + due + hot)": {
+              "n": 150,
+              "white_hits": 48,
+              "bonus_hits": 5,
+              "prize_draws": 5,
+              "jackpots": 0,
+              "base": 20,
+              "cost": 300,
+              "whites": 33,
+              "bonuses": 6,
+              "prize_rate_95": [
+                0.01091,
+                0.076072
+              ]
+            },
+            "Balanced profile": {
+              "n": 150,
+              "white_hits": 50,
+              "bonus_hits": 8,
+              "prize_draws": 8,
+              "jackpots": 0,
+              "base": 35,
+              "cost": 300,
+              "whites": 36,
+              "bonuses": 2,
+              "prize_rate_95": [
+                0.023304,
+                0.102382
+              ]
+            },
+            "Overdue gaps": {
+              "n": 150,
+              "white_hits": 54,
+              "bonus_hits": 5,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 27,
+              "cost": 300,
+              "whites": 62,
+              "bonuses": 6,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "Hot streak (fast decay)": {
+              "n": 150,
+              "white_hits": 54,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 24,
+              "cost": 300,
+              "whites": 61,
+              "bonuses": 21,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "Pair affinity": {
+              "n": 150,
+              "white_hits": 61,
+              "bonus_hits": 7,
+              "prize_draws": 7,
+              "jackpots": 0,
+              "base": 28,
+              "cost": 300,
+              "whites": 40,
+              "bonuses": 14,
+              "prize_rate_95": [
+                0.018966,
+                0.093786
+              ]
+            },
+            "Adaptive (self-tuning)": {
+              "n": 150,
+              "white_hits": 49,
+              "bonus_hits": 5,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 27,
+              "cost": 300,
+              "whites": 35,
+              "bonuses": 6,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            }
+          },
+          "simulation": {
+            "trials": 10000,
+            "seed": "goldie-v4-random:powerball:150",
+            "prize_draws_95": [
+              2,
+              11
+            ],
+            "base_95": [
+              8,
+              52
+            ],
+            "mean_prize_draws": 6.05
+          },
+          "paired": {
+            "v3": {
+              "v4_only": 3,
+              "other_only": 7,
+              "p": 0.34375,
+              "adjusted_p": 1.0
+            },
+            "random": {
+              "v4_only": 2,
+              "other_only": 7,
+              "p": 0.179688,
+              "adjusted_p": 0.71875
+            }
+          }
+        },
+        "settled": 0,
+        "prizes": 0,
+        "base": 0
+      },
       "plan": {
         "status": "v3 \u00b7 coverage \u00b7 results through 2026-12-28 \u00b7 collecting 5/200",
         "weekly_limit": 20,
@@ -750,8 +1282,8 @@
       "game": "megamillions",
       "label": "Mega Millions",
       "bonus_name": "Mega Ball",
-      "date": "2026-12-29",
-      "pretty": "Tuesday, December 29, 2026",
+      "date": "2027-01-01",
+      "pretty": "Friday, January 1, 2027",
       "windows": {
         "10": {
           "draws": 10,
@@ -854,18 +1386,18 @@
           ]
         },
         "365 days": {
-          "draws": 104,
+          "draws": 103,
           "frequency": [
             [
               30,
               13
             ],
             [
-              49,
-              13
+              48,
+              12
             ],
             [
-              48,
+              49,
               12
             ],
             [
@@ -904,180 +1436,243 @@
           ]
         }
       },
-      "following_pretty": "Friday, January 1, 2027",
-      "draw_at": "2026-12-29T23:00:00-05:00",
+      "following_pretty": "Tuesday, January 5, 2027",
+      "draw_at": "2027-01-01T23:00:00-05:00",
       "draw_time": "11:00 PM ET",
       "cutoff": "10:00 PM ET",
-      "lines": [
-        {
-          "strategy": "Pattern match",
-          "whites": [
-            10,
-            29,
-            33,
-            40,
-            48
-          ],
-          "bonus": 13,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "fixed;asof=2026-12-25;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
+      "lines": [],
+      "v4": {
+        "current": null,
+        "replay": {
+          "start": "2025-07-22",
+          "end": "2026-12-25",
+          "uniform": 150,
+          "methods": {
+            "v4": {
+              "n": 150,
+              "white_hits": 60,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 41,
+              "cost": 750,
+              "whites": 70,
+              "bonuses": 24,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "v3": {
+              "n": 150,
+              "white_hits": 49,
+              "bonus_hits": 9,
+              "prize_draws": 10,
+              "jackpots": 0,
+              "base": 73,
+              "cost": 750,
+              "whites": 66,
+              "bonuses": 19,
+              "prize_rate_95": [
+                0.03243,
+                0.119184
+              ]
+            },
+            "random": {
+              "n": 150,
+              "white_hits": 58,
+              "bonus_hits": 5,
+              "prize_draws": 5,
+              "jackpots": 0,
+              "base": 27,
+              "cost": 750,
+              "whites": 70,
+              "bonuses": 24,
+              "prize_rate_95": [
+                0.01091,
+                0.076072
+              ]
+            },
+            "Pattern match": {
+              "n": 150,
+              "white_hits": 49,
+              "bonus_hits": 9,
+              "prize_draws": 10,
+              "jackpots": 0,
+              "base": 73,
+              "cost": 750,
+              "whites": 66,
+              "bonuses": 19,
+              "prize_rate_95": [
+                0.03243,
+                0.119184
+              ]
+            },
+            "Consensus vote": {
+              "n": 150,
+              "white_hits": 56,
+              "bonus_hits": 8,
+              "prize_draws": 9,
+              "jackpots": 0,
+              "base": 54,
+              "cost": 750,
+              "whites": 46,
+              "bonuses": 4,
+              "prize_rate_95": [
+                0.0278,
+                0.110842
+              ]
+            },
+            "Formula (frequency + due + hot)": {
+              "n": 150,
+              "white_hits": 49,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 37,
+              "cost": 750,
+              "whites": 29,
+              "bonuses": 7,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "Balanced profile": {
+              "n": 150,
+              "white_hits": 49,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 36,
+              "cost": 750,
+              "whites": 38,
+              "bonuses": 4,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "Overdue gaps": {
+              "n": 150,
+              "white_hits": 59,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 34,
+              "cost": 750,
+              "whites": 57,
+              "bonuses": 7,
+              "prize_rate_95": [
+                0.014819,
+                0.085028
+              ]
+            },
+            "Hot streak (fast decay)": {
+              "n": 150,
+              "white_hits": 56,
+              "bonus_hits": 8,
+              "prize_draws": 8,
+              "jackpots": 0,
+              "base": 48,
+              "cost": 750,
+              "whites": 67,
+              "bonuses": 20,
+              "prize_rate_95": [
+                0.023304,
+                0.102382
+              ]
+            },
+            "Pair affinity": {
+              "n": 150,
+              "white_hits": 58,
+              "bonus_hits": 3,
+              "prize_draws": 3,
+              "jackpots": 0,
+              "base": 17,
+              "cost": 750,
+              "whites": 39,
+              "bonuses": 14,
+              "prize_rate_95": [
+                0.004144,
+                0.057334
+              ]
+            },
+            "Adaptive (self-tuning)": {
+              "n": 149,
+              "white_hits": 49,
+              "bonus_hits": 6,
+              "prize_draws": 6,
+              "jackpots": 0,
+              "base": 37,
+              "cost": 745,
+              "whites": 29,
+              "bonuses": 7,
+              "prize_rate_95": [
+                0.014919,
+                0.085585
+              ]
+            }
+          },
+          "simulation": {
+            "trials": 10000,
+            "seed": "goldie-v4-random:megamillions:150",
+            "prize_draws_95": [
+              2,
+              12
+            ],
+            "base_95": [
+              12,
+              77
+            ],
+            "mean_prize_draws": 6.52
+          },
+          "paired": {
+            "v3": {
+              "v4_only": 6,
+              "other_only": 10,
+              "p": 0.454498,
+              "adjusted_p": 1.0
+            },
+            "random": {
+              "v4_only": 6,
+              "other_only": 5,
+              "p": 1.0,
+              "adjusted_p": 1.0
+            }
+          }
         },
-        {
-          "strategy": "Consensus vote",
-          "whites": [
-            17,
-            26,
-            34,
-            36,
-            43
-          ],
-          "bonus": 12,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "fixed;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        },
-        {
-          "strategy": "Formula (frequency + due + hot)",
-          "whites": [
-            2,
-            18,
-            47,
-            51,
-            63
-          ],
-          "bonus": 6,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        },
-        {
-          "strategy": "Balanced profile",
-          "whites": [
-            3,
-            16,
-            38,
-            55,
-            62
-          ],
-          "bonus": 17,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "fixed;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        },
-        {
-          "strategy": "Overdue gaps",
-          "whites": [
-            1,
-            12,
-            39,
-            54,
-            69
-          ],
-          "bonus": 9,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "fixed;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        },
-        {
-          "strategy": "Hot streak (fast decay)",
-          "whites": [
-            19,
-            32,
-            45,
-            50,
-            58
-          ],
-          "bonus": 1,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "fixed;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        },
-        {
-          "strategy": "Pair affinity",
-          "whites": [
-            5,
-            22,
-            25,
-            52,
-            57
-          ],
-          "bonus": 21,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "fixed;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        },
-        {
-          "strategy": "Adaptive (self-tuning)",
-          "whites": [
-            13,
-            30,
-            42,
-            49,
-            68
-          ],
-          "bonus": 16,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "w=0.45/0.25/0.30/h20;b=0.45/0.25/0.30/h20;adopted_w=0;adopted_b=0;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200;whites_z=2.60002;whites_tests=60;bonus_z=0.652712;bonus_tests=60"
-        },
-        {
-          "strategy": "Random quick pick (control)",
-          "whites": [
-            16,
-            18,
-            26,
-            41,
-            52
-          ],
-          "bonus": 8,
-          "generated_at": "2026-12-26T04:57:10",
-          "version": "3",
-          "weights": "random;asof=2026-12-25;mode=coverage;slot=0;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-        }
-      ],
+        "settled": 0,
+        "prizes": 0,
+        "base": 0
+      },
       "plan": {
-        "status": "v3 \u00b7 coverage \u00b7 results through 2026-12-25 \u00b7 collecting 3/200",
+        "status": "Awaiting a validated draw and a saved set",
         "weekly_limit": 20,
         "coverage": {
-          "whites": 5,
-          "bonuses": 1,
+          "whites": 0,
+          "bonuses": 0,
           "repeated_whites": 0,
-          "any_prize": 0.04333945247026897,
-          "jackpot": 3.4426686333393206e-09
+          "any_prize": 0.0,
+          "jackpot": 0.0
         },
         "annuity": 100000000,
         "cash": 41700000,
         "annuity_label": "$100 million",
         "cash_label": "$41.7 million",
         "drawings": 1,
-        "lines_per_drawing": 1,
+        "lines_per_drawing": 0,
         "known": true,
         "price": 5,
-        "tonight": 5,
-        "total": 5,
+        "tonight": 0,
+        "total": 0,
         "dates": [
-          "2026-12-29"
+          "2027-01-01"
         ],
         "date_labels": [
-          "Tuesday, December 29, 2026"
+          "Friday, January 1, 2027"
         ],
-        "play": [
-          {
-            "strategy": "Pattern match",
-            "whites": [
-              10,
-              29,
-              33,
-              40,
-              48
-            ],
-            "bonus": 13,
-            "generated_at": "2026-12-26T04:57:10",
-            "version": "3",
-            "weights": "fixed;asof=2026-12-25;mode=coverage;slot=1;days=365;window=60;learn=1;popularity=1;limit=20;count=1;size=9;tuned=1;decision=collecting 3/200"
-          }
-        ],
+        "play": [],
         "source": "megamillions.com"
       }
     }

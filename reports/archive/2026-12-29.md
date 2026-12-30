@@ -1,6 +1,6 @@
 # Daily report
 
-Last updated: Tuesday, December 29, 2026, 6:37 PM ET
+Last updated: Tuesday, December 29, 2026, 10:58 PM ET
 
 [Website](https://mmukidi.github.io/goldie-lottery/) · [Full scorecard](scorecard.md)
 
@@ -30,6 +30,10 @@ Coverage assigns distinct numbers in this order before testing the single-line s
 Lines inside the cap:
 
 **Pattern match** — 01 19 40 55 60 + 19
+
+**Goldie v4 research** · uniform fallback · $0 extra
+
+07 11 21 47 49 + 03
 
 Every saved line for this draw:
 
@@ -201,12 +205,12 @@ Every combination has the same odds. This is a record of guesses logged before t
 
 ### Next draw
 
-Tuesday, December 29, 2026. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
+Friday, January 1, 2027. Draw at 11:00 PM ET. Sales cutoff **10:00 PM ET**.
 
 Advertised jackpot **$100 million**. Cash value about $41.7 million.
 
-v3 · coverage · results through 2026-12-25 · collecting 3/200 · weekly limit $20 across both games. 5 distinct whites, 0 repeats, 1 special balls. Any prize 4.3339% · jackpot 1 in 290,472,336. No proven predictive advantage.
-Planned cost for this draw **$5**.
+Awaiting a validated draw and a saved set · weekly limit $20 across both games. No proven predictive advantage.
+Planned cost for this draw **$0**.
 
 **Logged plan vs random**
 
@@ -216,21 +220,7 @@ The Monday–Sunday limit covers both games. Each draw gets one line if affordab
 
 Coverage assigns distinct numbers in this order before testing the single-line strategy: Pattern match, Consensus vote, Adaptive (self-tuning), Formula (frequency + due + hot), Balanced profile, Overdue gaps, Hot streak (fast decay), Pair affinity. Random mode samples uniform lines. Wheel mode shares key numbers. Two whites alone pay no prize.
 
-Lines inside the cap:
-
-**Pattern match** — 10 29 33 40 48 + 13
-
-Every saved line for this draw:
-
-- Pattern match: 10 29 33 40 48 + 13
-- Consensus vote: 17 26 34 36 43 + 12
-- Formula (frequency + due + hot): 02 18 47 51 63 + 06
-- Balanced profile: 03 16 38 55 62 + 17
-- Overdue gaps: 01 12 39 54 69 + 09
-- Hot streak (fast decay): 19 32 45 50 58 + 01
-- Pair affinity: 05 22 25 52 57 + 21
-- Adaptive (self-tuning): 13 30 42 49 68 + 16
-- Random quick pick (control): 16 18 26 41 52 + 08
+No active recommendation for this draw.
 
 ### Latest winning draw
 
