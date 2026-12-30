@@ -106,6 +106,10 @@ class GoldieV4(unittest.TestCase):
             card = site._next_card(daily, GAME)
             self.assertIn("December 19, 2026 result", card)
             self.assertNotIn("$900 million", card)
+            delayed = report.build_daily(folder, now=CLOCK.replace(hour=23), jackpots=pot)
+            card = site._next_card(delayed, GAME)
+            self.assertIn("Latest saved result · 2026-12-16", card)
+            self.assertIn("2026-12-19 result is pending verification", card)
             plan_data = site.picks_feed(daily)["draws"][0]["plan"]
             self.assertIsNone(plan_data["jackpot"])
             self.assertIsNone(plan_data["cash"])

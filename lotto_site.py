@@ -434,9 +434,8 @@ def _next_card(payload, game, built_at=None):
     )
     if fresh.get("behind_days"):
         chunks.append(
-            f'<p class="warn">Saved history is behind. Latest draw {_e(fresh.get("latest") or "unknown")}, '
-            f'{lotto_report.count_phrase(fresh["behind_days"], "day")} after the draw that should already have happened '
-            f'({_e(fresh.get("expected") or "")}).</p>'
+            f'<p class="warn">Latest saved result · {_e(fresh.get("latest") or "unknown")}. '
+            f'The {_e(fresh.get("expected") or "latest")} result is pending verification.</p>'
         )
     if plan.get("waiting_for"):
         chunks.append('<p class="cash">Next jackpot pending verification.</p>')
