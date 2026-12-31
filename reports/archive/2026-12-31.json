@@ -1,6 +1,6 @@
 {
-  "updated": "Thursday, December 31, 2026, 5:53 AM ET",
-  "updated_display": "Thursday, December 31, 2026, 5:53 AM ET",
+  "updated": "Thursday, December 31, 2026, 1:45 PM ET",
+  "updated_display": "Thursday, December 31, 2026, 1:45 PM ET",
   "date": "2026-12-31",
   "honesty": "Every combination has the same odds. This is a record of guesses logged before the draw, not a forecast. A result is treated as chance unless it clears a z bar corrected for how many results were tested (about z >= 3).",
   "prize_note": "Base prizes only. Power Play is not part of the $2 Powerball line. The Mega Millions $5 ticket includes a 2x-10x multiplier that is not in the draw feed, so it is not applied. Jackpots have no fixed base amount and are counted separately from the dollar total.",
@@ -1251,10 +1251,10 @@
           "jackpot": 3.4222978130237033e-09
         },
         "annuity": 165000000,
-        "cash": 69300000,
+        "cash": 68400000,
         "waiting_for": null,
         "annuity_label": "$165 million",
-        "cash_label": "$69.3 million",
+        "cash_label": "$68.4 million",
         "drawings": 1,
         "lines_per_drawing": 1,
         "known": true,
