@@ -156,24 +156,24 @@ megamillions,2026-12-29,2026-12-26T04:57:10,v3,Hot streak (fast decay),19 32 45 
 megamillions,2026-12-29,2026-12-26T04:57:10,v3,Pair affinity,5 22 25 52 57,21,100000000,41700000,archive 2026-12-26,0,20,2 8 28 52 55,5,1,0,none,0
 megamillions,2026-12-29,2026-12-26T04:57:10,v3,Adaptive (self-tuning),13 30 42 49 68,16,100000000,41700000,archive 2026-12-26,0,20,2 8 28 52 55,5,0,0,none,0
 megamillions,2026-12-29,2026-12-26T04:57:10,v3,Random quick pick (control),16 18 26 41 52,8,100000000,41700000,archive 2026-12-26,0,20,2 8 28 52 55,5,1,0,none,0
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Pattern match,1 19 40 55 60,19,146000000,61300000,observed,2,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Consensus vote,3 21 42 44 51,14,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Formula (frequency + due + hot),5 18 56 59 64,3,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Balanced profile,8 17 36 50 65,12,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Overdue gaps,14 20 30 37 61,26,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Hot streak (fast decay),12 28 39 43 66,25,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Pair affinity,13 16 41 45 48,13,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Adaptive (self-tuning),4 6 57 58 63,23,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T04:34:21,v3,Random quick pick (control),8 22 32 46 49,18,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Uniform fallback,7 11 21 47 49,3,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Pattern match,3 19 40 55 60,19,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Consensus vote,19 21 42 51 60,14,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Formula (frequency + due + hot),3 21 44 55 58,23,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Balanced profile,3 18 36 55 64,14,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Overdue gaps,14 20 30 59 63,26,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Hot streak (fast decay),1 6 40 55 66,19,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Pair affinity,3 6 55 58 64,12,146000000,61300000,observed,0,20,,,,,,
-powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Adaptive (self-tuning),3 21 44 55 58,23,146000000,61300000,observed,0,20,,,,,,
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Pattern match,1 19 40 55 60,19,146000000,61300000,observed,2,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Consensus vote,3 21 42 44 51,14,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Formula (frequency + due + hot),5 18 56 59 64,3,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Balanced profile,8 17 36 50 65,12,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Overdue gaps,14 20 30 37 61,26,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Hot streak (fast decay),12 28 39 43 66,25,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Pair affinity,13 16 41 45 48,13,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Adaptive (self-tuning),4 6 57 58 63,23,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T04:34:21,v3,Random quick pick (control),8 22 32 46 49,18,146000000,61300000,observed,0,20,8 11 22 30 58,10,2,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Uniform fallback,7 11 21 47 49,3,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Pattern match,3 19 40 55 60,19,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Consensus vote,19 21 42 51 60,14,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Formula (frequency + due + hot),3 21 44 55 58,23,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Balanced profile,3 18 36 55 64,14,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Overdue gaps,14 20 30 59 63,26,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Hot streak (fast decay),1 6 40 55 66,19,146000000,61300000,observed,0,20,8 11 22 30 58,10,0,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Pair affinity,3 6 55 58 64,12,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
+powerball,2026-12-30,2026-12-29T22:58:46,v4 research,Adaptive (self-tuning),3 21 44 55 58,23,146000000,61300000,observed,0,20,8 11 22 30 58,10,1,0,none,0
 megamillions,2027-01-01,2026-12-30T01:23:38,v3,Pattern match,10 17 33 48 50,6,110000000,45300000,observed,5,20,,,,,,
 megamillions,2027-01-01,2026-12-30T01:23:38,v3,Consensus vote,5 26 34 36 51,12,110000000,45300000,observed,0,20,,,,,,
 megamillions,2027-01-01,2026-12-30T01:23:38,v3,Formula (frequency + due + hot),13 22 42 43 47,3,110000000,45300000,observed,0,20,,,,,,
@@ -192,3 +192,21 @@ megamillions,2027-01-01,2026-12-30T01:23:39,v4 research,Overdue gaps,1 6 36 39 6
 megamillions,2027-01-01,2026-12-30T01:23:39,v4 research,Hot streak (fast decay),10 17 33 42 55,6,110000000,45300000,observed,0,20,,,,,,
 megamillions,2027-01-01,2026-12-30T01:23:39,v4 research,Pair affinity,10 22 33 48 49,18,110000000,45300000,observed,0,20,,,,,,
 megamillions,2027-01-01,2026-12-30T01:23:39,v4 research,Adaptive (self-tuning),10 30 33 48 49,12,110000000,45300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Pattern match,1 19 28 55 58,25,165000000,69300000,observed,2,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Consensus vote,3 18 21 51 56,14,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Formula (frequency + due + hot),4 14 59 63 64,3,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Balanced profile,5 27 36 48 60,12,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Overdue gaps,20 24 26 37 61,26,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Hot streak (fast decay),8 11 40 43 66,19,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Pair affinity,13 16 50 54 65,1,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Adaptive (self-tuning),6 17 42 44 57,23,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:08,v3,Random quick pick (control),26 30 33 50 54,5,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Uniform fallback,6 11 14 27 34,22,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Pattern match,1 19 28 55 58,25,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Consensus vote,3 19 28 51 58,14,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Formula (frequency + due + hot),3 6 55 56 58,23,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Balanced profile,3 14 42 55 64,14,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Overdue gaps,20 21 24 59 63,26,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Hot streak (fast decay),1 3 40 55 58,19,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Pair affinity,4 18 19 51 56,14,165000000,69300000,observed,0,20,,,,,,
+powerball,2027-01-02,2026-12-31T05:53:09,v4 research,Adaptive (self-tuning),3 6 55 56 58,23,165000000,69300000,observed,0,20,,,,,,

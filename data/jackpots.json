@@ -1,8 +1,8 @@
 {
   "games": {
     "powerball": {
-      "annuity": 146000000,
-      "cash": 61300000,
+      "annuity": 165000000,
+      "cash": 69300000,
       "source": "powerball.com"
     },
     "megamillions": {
